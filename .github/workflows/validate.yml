@@ -38,10 +38,11 @@ jobs:
           cache-dependency-path: |
             requirements-dev.txt
             requirements-notebooks.txt
+            requirements-site.txt
 
-      - name: Install pinned dependencies (tools + notebook libraries, CPU torch)
+      - name: Install pinned dependencies (tools, site generator for its unit tests, notebook libraries, CPU torch)
         run: |
-          python -m pip install -r requirements-dev.txt
+          python -m pip install -r requirements-dev.txt -r requirements-site.txt
           python -m pip install -r requirements-notebooks.txt --extra-index-url https://download.pytorch.org/whl/cpu
 
       - name: Unit tests

@@ -46,6 +46,8 @@ def page_assets(site_dir: Path, page: Path) -> list[Path]:
 
 
 def measure(site_dir: Path) -> list[dict]:
+    # Resolve first: asset paths found in pages are absolute, so a relative build dir (as CI passes) must be too.
+    site_dir = Path(site_dir).resolve()
     rows = []
     for page in sorted(site_dir.rglob("*.html")):
         rel = page.relative_to(site_dir).as_posix()

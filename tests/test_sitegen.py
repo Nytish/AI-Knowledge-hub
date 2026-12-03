@@ -277,3 +277,14 @@ def test_slim_search_index(tmp_path):
 def test_objective_prefix_not_repeated():
     assert render.objective_text("You will be able to explain a variable.") == "Explain a variable."
     assert render.objective_text("Explain a variable.") == "Explain a variable."
+
+
+def test_measure_accepts_relative_site_dir(tmp_path, monkeypatch):
+    # CI builds with a relative --build-dir; the report must not crash on it.
+    site = tmp_path / "build" / "site"
+    (site / "assets").mkdir(parents=True)
+    (site / "assets" / "app.css").write_text("body{}", encoding="utf-8")
+    (site / "index.html").write_text('<link rel="stylesheet" href="assets/app.css">', encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    rows = measure(Path("build/site"))
+    assert rows[0]["assets"] == ["assets/app.css"]
