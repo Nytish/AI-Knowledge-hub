@@ -1,5 +1,5 @@
 # Pinned tool dependencies for validation and CI (review monthly; see docs/MAINTENANCE.md).
-PyYAML==6.0.3
+PyYAML==6.0.4
 jsonschema==4.26.0
 referencing==0.37.0
 nbformat==5.11.1
