@@ -142,6 +142,6 @@ def test_workflows_parse_and_are_safe():
     dep = yaml.safe_load((ROOT / ".github/workflows/deploy-pages.yml").read_text())
     assert list(dep[True] if True in dep else dep["on"]) == ["workflow_dispatch"]
     for j in dep["jobs"].values():
-        assert "PAGES_ENABLED == 'true'" in j["if"]
+        assert j["if"] == "${{ github.ref == 'refs/heads/main' }}"
     assert dep["jobs"]["deploy"]["environment"]["name"] == "github-pages"
     yaml.safe_load((ROOT / ".github/dependabot.yml").read_text())

@@ -1,6 +1,6 @@
 # GitHub Pages deployment. It can NEVER run by accident:
 #  1. trigger is workflow_dispatch only (no push, no schedule, no pull_request);
-#  2. the job runs only if repository variable PAGES_ENABLED is exactly 'true';
+#  2. (removed 2026-12-03, D-075: the PAGES_ENABLED variable gate; the owner's environment approval remains);
 #  3. the job runs only on refs/heads/main;
 #  4. it targets the `github-pages` environment, where the owner configures required reviewers.
 # See docs/DEVOPS.md for the five owner steps to enable it.
@@ -21,7 +21,7 @@ env:
 
 jobs:
   build:
-    if: ${{ vars.PAGES_ENABLED == 'true' && github.ref == 'refs/heads/main' }}
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -72,7 +72,7 @@ jobs:
 
   deploy:
     needs: build
-    if: ${{ vars.PAGES_ENABLED == 'true' && github.ref == 'refs/heads/main' }}
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

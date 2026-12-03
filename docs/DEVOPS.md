@@ -14,11 +14,11 @@ Work order WO-D1. Decisions: D-009 (CI scope), D-021 (tag-pinned actions), D-030
 All workflows: `permissions: contents: read` by default, `persist-credentials: false`, job timeouts, concurrency groups, no secrets, safe for fork PRs. Event values are passed through `env:` rather than interpolated into shell.
 
 ## Enabling GitHub Pages deployment (owner, 5 steps)
-Deployment is impossible by accident: it triggers only on `workflow_dispatch`, only on `main`, only when the repository variable `PAGES_ENABLED` is exactly `true`, and only through the `github-pages` environment.
+Deployment is impossible by accident: it triggers only on `workflow_dispatch`, only on `main`, and only through the `github-pages` environment, where the owner approves each deployment (the earlier `PAGES_ENABLED` variable gate was removed, D-075).
 1. Push the repository to GitHub and make sure `main` is the default branch (and, ideally, protected).
 2. Settings, Pages: set Source to "GitHub Actions".
 3. Settings, Environments, `github-pages`: add **Required reviewers** (yourself) and restrict deployment branches to `main`.
-4. Settings, Secrets and variables, Actions, Variables: create `PAGES_ENABLED` = `true` (delete or set to anything else to disable again).
+4. (No longer needed, D-075.) The `PAGES_ENABLED` variable is not used any more; to stop deployments, disable the `deploy-pages` workflow in the Actions tab.
 5. Run the `deploy-pages` workflow from the Actions tab (Run workflow on `main`) and approve the environment prompt. It builds the site, runs `privacy-check` and `scan-secrets`, uploads and deploys.
 Before step 4 the release checklist (`templates/release-checklist.md`, G3) must be complete and the owner approval recorded.
 
