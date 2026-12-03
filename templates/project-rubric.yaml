@@ -1,0 +1,36 @@
+# Project rubric template (schemas/rubric.schema.json). Copy next to a project brief and adapt.
+# Example values are illustrative; each project defines its own criteria and threshold.
+project_id: PRJ-M04
+tier: portfolio
+pass_threshold: 8
+criteria:
+  - id: problem
+    name: Problem framing and data understanding
+    levels:
+      - {score: 0, descriptor: "Problem or target variable unclear; data not described."}
+      - {score: 1, descriptor: "Problem stated; basic description of the data and its source."}
+      - {score: 2, descriptor: "Clear problem, data source and licence noted, limitations discussed."}
+  - id: method
+    name: Method and correctness
+    levels:
+      - {score: 0, descriptor: "Code does not run end to end, or leaks test data into training."}
+      - {score: 1, descriptor: "Runs end to end with a reasonable baseline model."}
+      - {score: 2, descriptor: "Sound validation, compared with a baseline, choices justified."}
+  - id: evaluation
+    name: Evaluation and interpretation
+    levels:
+      - {score: 0, descriptor: "No metric, or metric inappropriate for the task."}
+      - {score: 1, descriptor: "Appropriate metric reported on held-out data."}
+      - {score: 2, descriptor: "Metric explained in plain words; errors and limitations analysed."}
+  - id: communication
+    name: Documentation and reproducibility
+    levels:
+      - {score: 0, descriptor: "No README; others cannot reproduce."}
+      - {score: 1, descriptor: "README explains how to run it."}
+      - {score: 2, descriptor: "README explains purpose, data, results, limitations; runs in fresh Colab."}
+  - id: responsibility
+    name: Responsible practice
+    levels:
+      - {score: 0, descriptor: "Personal or unlicensed data used without care."}
+      - {score: 1, descriptor: "Data licence and privacy considered."}
+      - {score: 2, descriptor: "Fairness/misuse risks discussed where relevant; data handled appropriately."}

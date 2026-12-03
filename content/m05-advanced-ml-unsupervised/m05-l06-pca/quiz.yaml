@@ -1,0 +1,56 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: M05-L06
+questions:
+- id: q1
+  type: single-choice
+  prompt: What is the first principal component?
+  options:
+  - The original column with the largest values
+  - The direction in which the data are spread out the most
+  - The direction that best separates the class labels
+  - The row with the highest variance
+  answer: 1
+  explanation: The first principal component is the direction of greatest variance (spread). PCA never uses class labels, and a component is a mix of all columns, not one original column.
+  objective: 1
+- id: q2
+  type: predict-output
+  prompt: Four points lie almost on a straight line. What does this print?
+  code: 'import numpy as np
+
+    from sklearn.decomposition import PCA
+
+    X = np.array([[1.0, 2.0], [2.0, 4.1], [3.0, 5.9], [4.0, 8.2]])
+
+    print(round(PCA().fit(X).explained_variance_ratio_.sum(), 6))'
+  answer: '1.0'
+  explanation: 'With all components kept (here two), the explained variance ratios add up to 1.0: together the components describe all of the variance.'
+  objective: 1
+- id: q3
+  type: single-choice
+  prompt: The cumulative explained variance for components 1 to 4 is [0.40, 0.70, 0.85, 0.93]. How many components keep at least 90% of the variance?
+  options:
+  - '2'
+  - '3'
+  - '4'
+  - '1'
+  answer: 2
+  explanation: Count how many components it takes for the cumulative share to reach 0.90. Three components give 0.85, which falls short; four give 0.93, which is enough.
+  objective: 2
+- id: q4
+  type: single-choice
+  prompt: Why does unscaled wine data give one component that holds almost all of the variance?
+  options:
+  - Wine is special
+  - One column is measured in much larger numbers, so it has by far the largest variance and dominates the direction of greatest spread
+  - PCA always puts most variance in the first component
+  - The data have no noise
+  answer: 1
+  explanation: PCA maximises variance, and variance depends on units. A column with large numbers has a large variance. After standardising, every column has variance 1 and the share spreads out.
+  objective: 3
+- id: q5
+  type: true-false
+  prompt: 'True or false: PCA uses the class labels to find its components.'
+  answer: false
+  explanation: 'PCA is unsupervised: it follows only the spread of the data. Its directions need not separate the classes.'
+  objective: 3

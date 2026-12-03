@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="gd-title gd-desc">
+  <title id="gd-title">Walking downhill on a loss curve</title>
+  <desc id="gd-desc">A bowl-shaped curve. The horizontal axis is the parameter w and the vertical axis is the loss. Four round markers numbered 0 to 3 sit on the left slope of the bowl, each one lower and closer to the bottom than the last, joined by short arrows pointing right and down. The steps get shorter as the slope gets flatter. The lowest point of the bowl is marked "minimum: slope is 0". A note says each step moves w against the slope: new w = old w - step size x slope.</desc>
+  <style>text{font:14px sans-serif;fill:#1a1a1a}.small{font:12px sans-serif}</style>
+  <rect width="640" height="360" fill="#ffffff"/>
+  <line x1="70" y1="300" x2="590" y2="300" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="70" y1="300" x2="70" y2="30" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="300" y="335">parameter w</text>
+  <text x="14" y="24">loss (average squared miss)</text>
+  <polyline points="80.0,68.8 88.1,83.6 96.3,97.9 104.4,111.6 112.5,124.9 120.7,137.6 128.8,149.8 136.9,161.5 145.1,172.7 153.2,183.4 161.4,193.6 169.5,203.3 177.6,212.4 185.8,221.1 193.9,229.2 202.0,236.9 210.2,244.0 218.3,250.6 226.4,256.7 234.6,262.3 242.7,267.4 250.8,272.0 259.0,276.1 267.1,279.6 275.3,282.7 283.4,285.2 291.5,287.3 299.7,288.8 307.8,289.8 315.9,290.3 324.1,290.3 332.2,289.8 340.3,288.8 348.5,287.3 356.6,285.2 364.7,282.7 372.9,279.6 381.0,276.1 389.2,272.0 397.3,267.4 405.4,262.3 413.6,256.7 421.7,250.6 429.8,244.0 438.0,236.9 446.1,229.2 454.2,221.1 462.4,212.4 470.5,203.3 478.6,193.6 486.8,183.4 494.9,172.7 503.1,161.5 511.2,149.8 519.3,137.6 527.5,124.9 535.6,111.6 543.7,97.9 551.9,83.6 560.0,68.8" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker></defs>
+  <line x1="116.0" y1="118.8" x2="177.5" y2="212.7" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ah)"/>
+  <line x1="189.5" y1="216.7" x2="225.3" y2="254.1" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ah)"/>
+  <line x1="237.3" y1="258.1" x2="256.3" y2="271.6" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ah)"/>
+  <circle cx="110.0" cy="120.8" r="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="106.0" y="125.3" class="small">0</text>
+  <circle cx="183.5" cy="218.7" r="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="179.5" y="223.2" class="small">1</text>
+  <circle cx="231.3" cy="260.1" r="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="227.3" y="264.6" class="small">2</text>
+  <circle cx="262.3" cy="277.6" r="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="258.3" y="282.1" class="small">3</text>
+  <circle cx="320.0" cy="290.4" r="5" fill="#1a1a1a"/>
+  <text x="258.0" y="316.4" class="small">minimum: slope is 0</text>
+  <text x="330" y="70">new w = old w - step size x slope</text>
+  <text x="330" y="92" class="small">steep slope: big step. flat slope: small step.</text>
+</svg>

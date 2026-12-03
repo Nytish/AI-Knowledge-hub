@@ -1,0 +1,40 @@
+# Rubric for PRJ-M04 (schemas/rubric.schema.json). Self-assessment or optional peer review.
+project_id: PRJ-M04
+tier: portfolio
+pass_threshold: 9          # out of 15
+criteria:
+  - id: problem
+    name: Problem framing and data understanding
+    levels:
+      - {score: 0, descriptor: "The task, the target or the intended user is unclear; columns are used without asking when they would be known."}
+      - {score: 1, descriptor: "Task and target are stated, but no reasoning about which columns exist at decision time."}
+      - {score: 2, descriptor: "Clear one-sentence task and user; at least one leaking or useless column found and removed, with the reason."}
+      - {score: 3, descriptor: "As level 2, plus the cost of each kind of mistake is stated and used later, and the data's origin, licence and limits (synthetic, small) are written down."}
+  - id: method
+    name: Method and correctness (no leakage)
+    levels:
+      - {score: 0, descriptor: "Test data influence training or model choice (for example scaling before splitting, or choosing by test score), or the notebook does not run."}
+      - {score: 1, descriptor: "Runs end to end; a held-out set exists but preprocessing or model choice is not kept inside the training data."}
+      - {score: 2, descriptor: "Split first; preprocessing inside a Pipeline; at least two models compared by cross-validation on the training rows against a baseline."}
+      - {score: 3, descriptor: "As level 2, plus the decision threshold is chosen from training-side (out-of-fold) predictions, choices are justified, and the work is seeded and repeatable."}
+  - id: evaluation
+    name: Evaluation and interpretation
+    levels:
+      - {score: 0, descriptor: "Only accuracy is reported on an imbalanced target, or the metric is computed on training data."}
+      - {score: 1, descriptor: "An appropriate metric (such as average precision) is reported on held-out data, without a baseline or explanation."}
+      - {score: 2, descriptor: "Metric explained in plain words, compared with the baseline, test set used once; recall and precision at the chosen threshold reported."}
+      - {score: 3, descriptor: "As level 2, plus a cost-based threshold, recall compared across groups, and an honest statement of how uncertain the numbers are (for example how many defaulted loans each group recall rests on)."}
+  - id: communication
+    name: Communication and reproducibility
+    levels:
+      - {score: 0, descriptor: "No explanation; another person cannot run or understand the work."}
+      - {score: 1, descriptor: "Code runs top to bottom, with little explanation of choices."}
+      - {score: 2, descriptor: "A README or text cells state task, data, method, result and how to run it; runs in a fresh Colab session in minutes."}
+      - {score: 3, descriptor: "As level 2, plus a model card (intended use, data, metric, limits, not-for) written with the real numbers, understandable by a non-specialist."}
+  - id: responsible
+    name: Responsible practice
+    levels:
+      - {score: 0, descriptor: "Real personal data used or published; no thought about harm."}
+      - {score: 1, descriptor: "Only synthetic or licensed data; harm and misuse not discussed."}
+      - {score: 2, descriptor: "Group-wise error rates examined; says the model supports a human reviewer and must not decide alone."}
+      - {score: 3, descriptor: "As level 2, plus names what would need checking before any real use (real data, fairness review, legal rules) and what the model must not be used for."}

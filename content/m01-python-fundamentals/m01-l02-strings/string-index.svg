@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-labelledby="si-title si-desc">
+  <title id="si-title">Positive and negative indices of the string MH12AB1234</title>
+  <desc id="si-desc">The made-up registration number MH12AB1234 drawn as ten boxes, one character per box. Above each box is its index, from 0 for M to 9 for the last 4. Below each box is its negative index, from -10 for M to -1 for the last 4. Brackets under the boxes mark three parts: the state code MH (index 0 and 1, slice [0:2]), the district 12 (index 2 and 3, slice [2:4]) and the last four digits 1234 (index 6 to 9, slice [-4:]).</desc>
+  <style>
+    .box { fill: #f2f2f2; stroke: #1a1a1a; stroke-width: 2; }
+    .ch { font: bold 26px monospace; fill: #1a1a1a; text-anchor: middle; }
+    .idx { font: 16px monospace; fill: #1a1a1a; text-anchor: middle; }
+    .head { font: bold 15px sans-serif; fill: #1a1a1a; }
+    .lab { font: 15px sans-serif; fill: #1a1a1a; text-anchor: middle; }
+    .br { stroke: #1a1a1a; stroke-width: 2; fill: none; }
+  </style>
+  <rect width="640" height="260" fill="#ffffff"/>
+  <text x="40" y="30" class="head">index (counting from 0)</text>
+  <text x="68.0" y="62" class="idx">0</text>
+  <rect x="40" y="72" width="56" height="56" class="box"/>
+  <text x="68.0" y="110" class="ch">M</text>
+  <text x="68.0" y="154" class="idx">-10</text>
+  <text x="124.0" y="62" class="idx">1</text>
+  <rect x="96" y="72" width="56" height="56" class="box"/>
+  <text x="124.0" y="110" class="ch">H</text>
+  <text x="124.0" y="154" class="idx">-9</text>
+  <text x="180.0" y="62" class="idx">2</text>
+  <rect x="152" y="72" width="56" height="56" class="box"/>
+  <text x="180.0" y="110" class="ch">1</text>
+  <text x="180.0" y="154" class="idx">-8</text>
+  <text x="236.0" y="62" class="idx">3</text>
+  <rect x="208" y="72" width="56" height="56" class="box"/>
+  <text x="236.0" y="110" class="ch">2</text>
+  <text x="236.0" y="154" class="idx">-7</text>
+  <text x="292.0" y="62" class="idx">4</text>
+  <rect x="264" y="72" width="56" height="56" class="box"/>
+  <text x="292.0" y="110" class="ch">A</text>
+  <text x="292.0" y="154" class="idx">-6</text>
+  <text x="348.0" y="62" class="idx">5</text>
+  <rect x="320" y="72" width="56" height="56" class="box"/>
+  <text x="348.0" y="110" class="ch">B</text>
+  <text x="348.0" y="154" class="idx">-5</text>
+  <text x="404.0" y="62" class="idx">6</text>
+  <rect x="376" y="72" width="56" height="56" class="box"/>
+  <text x="404.0" y="110" class="ch">1</text>
+  <text x="404.0" y="154" class="idx">-4</text>
+  <text x="460.0" y="62" class="idx">7</text>
+  <rect x="432" y="72" width="56" height="56" class="box"/>
+  <text x="460.0" y="110" class="ch">2</text>
+  <text x="460.0" y="154" class="idx">-3</text>
+  <text x="516.0" y="62" class="idx">8</text>
+  <rect x="488" y="72" width="56" height="56" class="box"/>
+  <text x="516.0" y="110" class="ch">3</text>
+  <text x="516.0" y="154" class="idx">-2</text>
+  <text x="572.0" y="62" class="idx">9</text>
+  <rect x="544" y="72" width="56" height="56" class="box"/>
+  <text x="572.0" y="110" class="ch">4</text>
+  <text x="572.0" y="154" class="idx">-1</text>
+  <text x="40" y="244" class="head">negative index (counting from the end) is the lower row</text>
+  <path d="M44 172 L44 182 L148 182 L148 172" class="br"/>
+  <text x="96.0" y="204" class="lab">state code [0:2]</text>
+  <path d="M156 172 L156 182 L260 182 L260 172" class="br"/>
+  <text x="208.0" y="204" class="lab">district [2:4]</text>
+  <path d="M380 172 L380 182 L596 182 L596 172" class="br"/>
+  <text x="488.0" y="204" class="lab">last four [-4:]</text>
+</svg>

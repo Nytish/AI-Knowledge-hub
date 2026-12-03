@@ -1,0 +1,42 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: "M05-L06"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "Fit PCA on a stretched cloud"
+    objective: 1
+    solution: |
+
+      rng_w = np.random.default_rng(0)
+      a_w = rng_w.standard_normal(200)
+      b_w = 0.8 * a_w + 0.3 * rng_w.standard_normal(200)
+      stretched = np.column_stack([a_w, b_w])
+
+      pca_w = PCA(n_components=2).fit(stretched)
+      ratios_w = pca_w.explained_variance_ratio_
+      len_first = float(np.linalg.norm(pca_w.components_[0]))
+  - id: practice-1
+    level: practice
+    title: "How many components keep 90% of the digits' variance?"
+    objective: 2
+    solution: |
+
+      pca_all = PCA().fit(X_dig)
+      cum_var = np.cumsum(pca_all.explained_variance_ratio_)
+      n_90 = int(np.searchsorted(cum_var, 0.90) + 1)
+  - id: challenge-1
+    level: challenge
+    title: "Wine: scaling, reconstruction and information lost"
+    objective: 3
+    solution: |
+
+      wine_X = load_wine().data
+
+      first_unscaled = PCA().fit(wine_X).explained_variance_ratio_[0]
+      wine_Z = StandardScaler().fit_transform(wine_X)
+      first_scaled = PCA().fit(wine_Z).explained_variance_ratio_[0]
+      pca_w2 = PCA(n_components=2).fit(wine_Z)
+      recon_mse = ((wine_Z - pca_w2.inverse_transform(pca_w2.transform(wine_Z))) ** 2).mean()
+      kept_by_two = pca_w2.explained_variance_ratio_.sum()
+      recon_vs_kept = bool(np.isclose(recon_mse, 1 - kept_by_two))

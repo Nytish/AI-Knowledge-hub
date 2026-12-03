@@ -1,0 +1,295 @@
+# Proposed catalogue entries from work order WO-A2 (M02 and M03 lesson briefs).
+# Status of every entry: UNVERIFIED. Not integrated into resources/catalogue.yaml (the orchestrator integrates).
+# Pre-check only (not a verification): on 2026-11-20 each URL below returned HTTP 200 to a plain curl request from
+# the research container, and the HTML <title> matched the title given here. No licence was checked, no browser was
+# used, and page content was not reviewed. "expected licence" in notes is an expectation to be verified.
+# Catalogue IDs reused by the briefs (already in resources/catalogue.yaml, not repeated here):
+#   RES-NUMPY-DOCS, RES-PANDAS-DOCS, RES-MATPLOTLIB-DOCS, RES-SEABORN-TUTORIAL, RES-SKLEARN-DOCS (not used).
+
+# ---------------------------------------------------------------- M02 NumPy and Pandas
+- id: RES-NUMPY-BROADCASTING
+  title: "NumPy user guide: Broadcasting"
+  provider: NumPy Developers
+  url: https://numpy.org/doc/stable/user/basics.broadcasting.html
+  kind: documentation
+  topics: [numpy, broadcasting, vectorization]
+  level: beginner
+  languages: [en]
+  lessons: [M02-L01]
+  notes: "expected licence BSD-3-Clause (repository licence, as for RES-NUMPY-DOCS); link-only until a docs-specific statement is checked."
+
+- id: RES-NUMPY-INDEXING
+  title: "NumPy user guide: Indexing on ndarrays"
+  provider: NumPy Developers
+  url: https://numpy.org/doc/stable/user/basics.indexing.html
+  kind: documentation
+  topics: [numpy, indexing, boolean-masks]
+  level: intermediate
+  languages: [en]
+  lessons: [M02-L01]
+  notes: "expected licence BSD-3-Clause (repository licence); link-only. Page goes deeper than the lesson; point learners to the basic-slicing and boolean-indexing sections."
+
+- id: RES-PANDAS-INTRO-TABLES
+  title: "pandas getting started tutorials: What kind of data does pandas handle?"
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/getting_started/intro_tutorials/01_table_oriented.html
+  kind: documentation
+  topics: [pandas, dataframes, series]
+  level: beginner
+  languages: [en]
+  lessons: [M02-L02]
+  notes: "expected licence BSD-3-Clause (repository licence, as for RES-PANDAS-DOCS); link-only."
+
+- id: RES-PANDAS-INTRO-READ-WRITE
+  title: "pandas getting started tutorials: How do I read and write tabular data?"
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/getting_started/intro_tutorials/02_read_write.html
+  kind: documentation
+  topics: [pandas, read_csv, dtypes, inspection]
+  level: beginner
+  languages: [en]
+  lessons: [M02-L02]
+  notes: "expected licence BSD-3-Clause; link-only. The page reads a CSV from the pandas repository data folder; our notebook does not download anything (D-050)."
+
+- id: RES-PANDAS-MISSING-DATA
+  title: "pandas user guide: Working with missing data"
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/user_guide/missing_data.html
+  kind: documentation
+  topics: [pandas, missing-values, data-cleaning]
+  level: intermediate
+  languages: [en]
+  lessons: [M02-L03]
+  notes: "expected licence BSD-3-Clause; link-only. Documents pandas 3.x behaviour; check wording against the Colab pandas version."
+
+- id: RES-PANDAS-INTRO-SUBSET
+  title: "pandas getting started tutorials: How do I select a subset of a DataFrame?"
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/getting_started/intro_tutorials/03_subset_data.html
+  kind: documentation
+  topics: [pandas, filtering, boolean-masks, loc]
+  level: beginner
+  languages: [en]
+  lessons: [M02-L03, M02-L04]
+  notes: "expected licence BSD-3-Clause; link-only."
+
+- id: RES-PANDAS-GROUPBY
+  title: "pandas user guide: Group by: split-apply-combine"
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/user_guide/groupby.html
+  kind: documentation
+  topics: [pandas, groupby, aggregation]
+  level: intermediate
+  languages: [en]
+  lessons: [M02-L04]
+  notes: "expected licence BSD-3-Clause; link-only. Long reference page; point learners to the split-apply-combine introduction and aggregation sections."
+
+- id: RES-PANDAS-INTRO-COMBINE
+  title: "pandas getting started tutorials: How to combine data from multiple tables"
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/getting_started/intro_tutorials/08_combine_dataframes.html
+  kind: documentation
+  topics: [pandas, merge, concat, joins]
+  level: beginner
+  languages: [en]
+  lessons: [M02-L05]
+  notes: "expected licence BSD-3-Clause; link-only."
+
+- id: RES-PANDAS-MERGING
+  title: "pandas user guide: Merge, join, concatenate and compare"
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/user_guide/merging.html
+  kind: documentation
+  topics: [pandas, merge, joins, validate]
+  level: intermediate
+  languages: [en]
+  lessons: [M02-L05]
+  notes: "expected licence BSD-3-Clause; link-only."
+
+- id: RES-PYDOCS-SQLITE3
+  title: "Python documentation: sqlite3 -- DB-API 2.0 interface for SQLite databases"
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/library/sqlite3.html
+  kind: documentation
+  topics: [sql, sqlite, python-stdlib, placeholders]
+  level: intermediate
+  languages: [en]
+  lessons: [M02-L06]
+  notes: "expected licence PSF-2.0 for documentation (as for RES-PYDOCS-TUTORIAL-INTRO); point learners to the tutorial section and the placeholders (SQL injection) section."
+
+- id: RES-SQLITE-SELECT
+  title: "SQLite documentation: SELECT"
+  provider: SQLite project
+  url: https://www.sqlite.org/lang_select.html
+  kind: documentation
+  topics: [sql, sqlite, select, group-by, joins]
+  level: intermediate
+  languages: [en]
+  lessons: [M02-L06]
+  notes: "expected licence public domain (SQLite states its code and documentation are public domain; to be verified on sqlite.org/copyright.html). Reference-style page with syntax diagrams; the diagrams need their text alternative (the grammar) for screen-reader users."
+
+- id: RES-PANDAS-COMPARISON-SQL
+  title: "pandas documentation: Comparison with SQL"
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html
+  kind: documentation
+  topics: [pandas, sql, groupby, merge]
+  level: intermediate
+  languages: [en]
+  lessons: [M02-L06]
+  notes: "expected licence BSD-3-Clause; link-only. Bridges M02-L04/L05 (pandas) and M02-L06 (SQL)."
+
+# ---------------------------------------------------------------- M03 Statistics, visualisation and ML workflow
+- id: RES-PANDAS-INTRO-STATS
+  title: "pandas getting started tutorials: How to calculate summary statistics"
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/getting_started/intro_tutorials/06_calculate_statistics.html
+  kind: documentation
+  topics: [pandas, descriptive-statistics, describe, groupby]
+  level: beginner
+  languages: [en]
+  lessons: [M03-L01]
+  notes: "expected licence BSD-3-Clause; link-only."
+
+- id: RES-PYDOCS-STATISTICS
+  title: "Python documentation: statistics -- Mathematical statistics functions"
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/library/statistics.html
+  kind: documentation
+  topics: [statistics, mean, median, standard-deviation, python-stdlib]
+  level: intermediate
+  languages: [en]
+  lessons: [M03-L01]
+  notes: "expected licence PSF-2.0 for documentation. Useful for the sample (n-1) vs population (n) standard deviation distinction (stdev vs pstdev)."
+
+- id: RES-MATPLOTLIB-QUICK-START
+  title: "Matplotlib documentation: Quick start guide"
+  provider: Matplotlib Development Team
+  url: https://matplotlib.org/stable/users/explain/quick_start.html
+  kind: documentation
+  topics: [matplotlib, figure, axes, object-oriented-interface]
+  level: beginner
+  languages: [en]
+  lessons: [M03-L02]
+  notes: "expected licence Matplotlib License (PSF-style, covers documentation; as for RES-MATPLOTLIB-DOCS); explains Figure/Axes and the explicit (object-oriented) vs pyplot interfaces."
+
+- id: RES-MATPLOTLIB-COLORMAPS
+  title: "Matplotlib documentation: Choosing Colormaps in Matplotlib"
+  provider: Matplotlib Development Team
+  url: https://matplotlib.org/stable/users/explain/colors/colormaps.html
+  kind: documentation
+  topics: [matplotlib, colour, colormaps, accessibility, colour-vision-deficiency]
+  level: intermediate
+  languages: [en]
+  lessons: [M03-L02, M03-L07]
+  notes: "expected licence Matplotlib License; covers perceptually uniform colormaps and colour-vision deficiency."
+
+- id: RES-MATPLOTLIB-ANNOTATIONS
+  title: "Matplotlib documentation: Annotations"
+  provider: Matplotlib Development Team
+  url: https://matplotlib.org/stable/users/explain/text/annotations.html
+  kind: documentation
+  topics: [matplotlib, annotations, storytelling]
+  level: intermediate
+  languages: [en]
+  lessons: [M03-L07]
+  notes: "expected licence Matplotlib License. Long page; point learners to the basic annotate() section."
+
+- id: RES-SEABORN-DISTRIBUTIONS
+  title: "seaborn tutorial: Visualizing distributions of data"
+  provider: Michael Waskom
+  url: https://seaborn.pydata.org/tutorial/distributions.html
+  kind: documentation
+  topics: [seaborn, histograms, kde, distributions]
+  level: beginner
+  languages: [en]
+  lessons: [M03-L03]
+  notes: "expected licence BSD-3-Clause (repository licence, as for RES-SEABORN-TUTORIAL); link-only. The tutorial's examples call sns.load_dataset, which downloads data at run time -- our notebook must not (D-050)."
+
+- id: RES-SEABORN-CATEGORICAL
+  title: "seaborn tutorial: Visualizing categorical data"
+  provider: Michael Waskom
+  url: https://seaborn.pydata.org/tutorial/categorical.html
+  kind: documentation
+  topics: [seaborn, box-plots, bar-plots, categorical]
+  level: beginner
+  languages: [en]
+  lessons: [M03-L03]
+  notes: "expected licence BSD-3-Clause; link-only. Same sns.load_dataset caveat as RES-SEABORN-DISTRIBUTIONS."
+
+- id: RES-SEABORN-PALETTES
+  title: "seaborn tutorial: Choosing color palettes"
+  provider: Michael Waskom
+  url: https://seaborn.pydata.org/tutorial/color_palettes.html
+  kind: documentation
+  topics: [seaborn, colour, palettes, accessibility]
+  level: intermediate
+  languages: [en]
+  lessons: [M03-L03, M03-L07]
+  notes: "expected licence BSD-3-Clause; link-only."
+
+- id: RES-SKLEARN-PREPROCESSING
+  title: "scikit-learn User Guide: Preprocessing data"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/preprocessing.html
+  kind: documentation
+  topics: [scikit-learn, scaling, standardisation, one-hot-encoding]
+  level: intermediate
+  languages: [en]
+  lessons: [M03-L04]
+  notes: "expected licence BSD-3-Clause (repository licence, as for RES-SKLEARN-DOCS); link-only. Section numbering in the page title (8.3) changes between releases; the URL does not."
+
+- id: RES-SKLEARN-SCALING-EXAMPLE
+  title: "scikit-learn examples: Importance of Feature Scaling"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html
+  kind: documentation
+  topics: [scikit-learn, scaling, knn, pca]
+  level: intermediate
+  languages: [en]
+  lessons: [M03-L04]
+  notes: "expected licence BSD-3-Clause; link-only. Uses the bundled wine dataset and models not yet taught (KNN, PCA); offered as optional further reading."
+
+- id: RES-SKLEARN-TRAIN-TEST-SPLIT
+  title: "scikit-learn API reference: train_test_split"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html
+  kind: documentation
+  topics: [scikit-learn, train-test-split, stratify, random-state]
+  level: intermediate
+  languages: [en]
+  lessons: [M03-L05]
+  notes: "expected licence BSD-3-Clause; link-only."
+
+- id: RES-SKLEARN-PITFALLS
+  title: "scikit-learn User Guide: Common pitfalls and recommended practices"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/common_pitfalls.html
+  kind: documentation
+  topics: [scikit-learn, data-leakage, preprocessing, pipelines, randomness]
+  level: intermediate
+  languages: [en]
+  lessons: [M03-L05, M03-L06]
+  notes: "expected licence BSD-3-Clause; link-only. Directly covers leakage during preprocessing and how pipelines prevent it."
+
+- id: RES-SKLEARN-COMPOSE
+  title: "scikit-learn User Guide: Pipelines and composite estimators"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/compose.html
+  kind: documentation
+  topics: [scikit-learn, pipeline, columntransformer]
+  level: intermediate
+  languages: [en]
+  lessons: [M03-L06]
+  notes: "expected licence BSD-3-Clause; link-only."
+
+- id: RES-SKLEARN-CROSS-VALIDATION
+  title: "scikit-learn User Guide: Cross-validation: evaluating estimator performance"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/cross_validation.html
+  kind: documentation
+  topics: [scikit-learn, cross-validation, model-evaluation]
+  level: intermediate
+  languages: [en]
+  lessons: [M03-L06]
+  notes: "expected licence BSD-3-Clause; link-only. Its first figure shows the train/validation/test workflow; needs a text alternative when referenced."

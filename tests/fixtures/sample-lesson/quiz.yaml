@@ -1,0 +1,7 @@
+lesson_id: M00-L01
+questions:
+  - {id: q1, type: single-choice, prompt: "2 + 3?", options: ["4", "5"], answer: 1, explanation: "Addition.", objective: 1}
+  - {id: q2, type: predict-output, prompt: "Output?", code: "print(2 + 3)", answer: "5", explanation: "Prints 5.", objective: 1}
+  - {id: q3, type: true-false, prompt: "7 * 2 is 14", answer: true, explanation: "Yes.", objective: 2}
+  - {id: q4, type: multiple-choice, prompt: "Even numbers?", options: ["2", "3", "4"], answer: [0, 2], explanation: "2 and 4.", objective: 2}
+  - {id: q5, type: single-choice, prompt: "Label?", options: ["sum=5", "sum5"], answer: 0, explanation: "Exact text.", objective: 3}

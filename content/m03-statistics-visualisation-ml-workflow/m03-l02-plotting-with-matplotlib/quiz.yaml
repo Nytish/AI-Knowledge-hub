@@ -1,0 +1,65 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: M03-L02
+questions:
+- id: q1
+  type: single-choice
+  prompt: After `fig, axes = plt.subplots(1, 2)`, which call draws a line on the second (right-hand) plot?
+  options:
+  - '`plt.plot(x, y)`'
+  - '`axes[1].plot(x, y)`'
+  - '`axes[2].plot(x, y)`'
+  - '`fig.plot(x, y)`'
+  answer: 1
+  explanation: '`axes` holds the two Axes; counting starts at 0, so the right-hand one is `axes[1]`. `plt.plot` draws on whichever Axes pyplot thinks is current, which is easy to get wrong. `axes[2]` does not exist (IndexError), and a Figure has no `plot` method.'
+  objective: 1
+- id: q2
+  type: single-choice
+  prompt: Which chart type best answers "How did a shop's monthly sales change over one year?"
+  options:
+  - A line chart with the months in order on the x-axis
+  - A histogram of the 12 monthly sales values
+  - A scatter plot of sales against the shop's name
+  - A bar chart with the months sorted from highest to lowest sales
+  answer: 0
+  explanation: The question is about a trend over time, and a line connects values in their time order. A histogram shows how the values are distributed but loses the order of the months. Sorting the bars by size also destroys the time order.
+  objective: 3
+- id: q3
+  type: single-choice
+  prompt: Two lines on a chart are drawn in red and green, the same style otherwise. Which change makes them distinguishable for readers who cannot tell these colours apart?
+  options:
+  - Make both lines thicker
+  - Give the lines different line styles or markers, use colours from a colour-blind-safe palette, and label each line
+  - Add a background grid
+  - Use a brighter red and a brighter green
+  answer: 1
+  explanation: Never let colour carry the information alone. A different line style (solid, dashed) or marker (circle, triangle) still works in greyscale, a palette such as Okabe-Ito avoids colour pairs that are hard to tell apart, and labels say which line is which. Thicker lines, grids or brighter colours do not separate red from green.
+  objective: 2
+- id: q4
+  type: predict-output
+  prompt: What does this code print?
+  code: 'import matplotlib
+
+    matplotlib.use("Agg")
+
+    import matplotlib.pyplot as plt
+
+    fig, ax = plt.subplots()
+
+    ax.bar(["A", "B", "C"], [1, 2, 3])
+
+    print(len(ax.patches))'
+  answer: '3'
+  explanation: '`ax.bar` draws one rectangle (a patch) per category, so three categories give three patches. (`matplotlib.use("Agg")` only chooses a backend that draws without a screen.)'
+  objective: 1
+- id: q5
+  type: single-choice
+  prompt: A chart shows two lines (two cities). Its title is "Temperature", the x-label is "Month" and the y-label is "Temperature". What is missing?
+  options:
+  - Nothing; the chart is complete
+  - A unit on the y-axis (for example °C) and a legend that says which line is which city
+  - A second title
+  - Grid lines and a thicker frame
+  answer: 1
+  explanation: Without a unit the reader cannot tell 30 °C from 30 °F, and without a legend (or direct labels) the two lines cannot be told apart. Grid lines and frames are optional decoration.
+  objective: 2

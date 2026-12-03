@@ -1,0 +1,55 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: "M02-L05"
+questions:
+  - id: q1
+    type: single-choice
+    prompt: "The left table has 5 rows with 5 different keys. The right table has 3 rows; each of its keys matches exactly one left row. How many rows do an inner join and a left join give?"
+    options:
+      - "inner 5, left 5"
+      - "inner 3, left 3"
+      - "inner 3, left 5"
+      - "inner 5, left 3"
+    answer: 2
+    explanation: "An inner join keeps only keys found in both tables: 3 rows. A left join keeps every row of the left table: 5 rows, and the 2 rows without a match get NaN in the right table's columns. Neither join adds rows here, because every key appears at most once on the right."
+    objective: 1
+  - id: q2
+    type: predict-output
+    prompt: "What does this code print?"
+    code: "import pandas as pd\norders = pd.DataFrame({\"product_id\": [1, 2, 2]})\nproducts = pd.DataFrame({\"product_id\": [1, 2, 2], \"name\": [\"pen\", \"cup\", \"cup\"]})\nprint(len(pd.merge(orders, products, on=\"product_id\")))"
+    answer: "5"
+    explanation: "Each left row is paired with every matching right row. Product 1: 1 x 1 = 1 row. Product 2: 2 orders x 2 product rows = 4 rows. Total 5 rows from 3 orders: the duplicate key multiplied the rows. validate=\"many_to_one\" would have stopped this merge with a MergeError."
+    objective: 2
+  - id: q3
+    type: single-choice
+    prompt: "You merge with `validate=\"one_to_one\"`, and one key appears twice in the right table. What happens?"
+    options:
+      - "pandas keeps the first copy and merges normally"
+      - "pandas stops with a MergeError that says the keys are not unique"
+      - "the duplicate row gets NaN"
+      - "nothing: validate only prints a warning"
+    answer: 1
+    explanation: "validate= is a check, not a fix. If the keys do not have the promised shape, pandas raises pandas.errors.MergeError and produces no result. You then decide how to fix the data, for example with drop_duplicates() when the second row is an exact copy."
+    objective: 2
+  - id: q4
+    type: single-choice
+    prompt: "You have two files, `sales_jan` and `sales_feb`, with exactly the same columns, and you want one table with all the rows. What do you use?"
+    options:
+      - "`pd.merge(sales_jan, sales_feb, on=\"order_id\")`"
+      - "`pd.concat([sales_jan, sales_feb], ignore_index=True)`"
+      - "`pd.merge(sales_jan, sales_feb, on=\"order_id\", how=\"outer\")`"
+      - "`sales_jan + sales_feb`"
+    answer: 1
+    explanation: "Stacking rows from tables with the same columns is concat. ignore_index=True numbers the new rows 0, 1, 2, ... A merge matches rows by key and puts columns side by side: January and February orders share no order ids, so an inner merge gives no rows. Option C matches by `order_id` and puts the two months side by side, with `_x` and `_y` columns and NaN everywhere else: still not one stacked table. `+` adds numbers cell by cell; it does not stack rows."
+    objective: 3
+  - id: q5
+    type: single-choice
+    prompt: "`left[\"id\"]` holds the numbers 1, 2, 3 (int64). `right[\"id\"]` holds the same codes as text: `\"1\"`, `\"2\"`, `\"3\"`. What does `pd.merge(left, right, on=\"id\")` do?"
+    options:
+      - "It matches 1 with \"1\" and so on, and gives 3 rows"
+      - "It stops with a ValueError because the two key columns have different dtypes; give them the same dtype first"
+      - "It gives an empty table, because a number never equals a text"
+      - "It keeps both key columns, named id_x and id_y"
+    answer: 1
+    explanation: "pandas refuses to merge a number key with a text key: it raises a ValueError (`You are trying to merge on int64 and str columns for key 'id'` in pandas 3; pandas 2 writes `object` instead of `str`). It does not quietly return an empty table or rename the keys. The fix, as in Step 4, is the same dtype on both sides, for example `right[\"id\"] = right[\"id\"].astype(int)`. If the key columns also have different names, add `left_on=` and `right_on=`."
+    objective: 2

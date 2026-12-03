@@ -1,0 +1,37 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: CX-L01
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: Predict two commits
+  objective: 1
+  solution: |
+    first_commit = {"clean.py": "v1"}
+    second_commit = {"clean.py": "v1", "notes.md": "v1"}
+- id: practice-1
+  level: practice
+  title: Order the commands for a team change
+  objective: 2
+  solution: |
+    steps = {
+        "A": "git push -u origin fix-typo",
+        "B": "git clone https://github.com/example-org/weather-notes.git",
+        "C": 'git commit -m "Fix typo in installation steps"',
+        "D": "git switch -c fix-typo",
+        "E": "git add README.md",
+        "F": "(edit README.md in your text editor and save it)",
+        "G": "cd weather-notes",
+        "H": "(on GitHub) open a pull request from fix-typo into main",
+        "X": "git init",
+    }
+    order = ["B", "G", "D", "F", "E", "C", "A", "H"]
+- id: challenge-1
+  level: challenge
+  title: Write a .gitignore for a data project
+  objective: 3
+  solution: |
+    paths = [".env", "config/.env", "data/sales.csv", "data/stations.csv", "data/sample.csv",
+             "data/README.md", "README.md", "src/app.py", "src/old_helpers.pyc",
+             "src/__pycache__/app.cpython-312.pyc", "results/metrics.csv", "notebooks/analysis.ipynb"]
+    gitignore_lines = [".env", "data/*.csv", "!data/sample.csv", "__pycache__/", "*.pyc"]

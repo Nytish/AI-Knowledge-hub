@@ -1,0 +1,55 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: "M05-L03"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "One boosting round on ten points"
+    objective: 1
+    solution: |
+
+      xw = np.arange(1, 11, dtype=float).reshape(-1, 1)
+      yw = np.array([3.0, 4.0, 3.0, 5.0, 6.0, 8.0, 9.0, 9.0, 11.0, 12.0])
+
+      start_pred = np.full(len(yw), yw.mean())
+      residuals = yw - start_pred
+      stump_w = DecisionTreeRegressor(max_depth=1).fit(xw, residuals)
+      new_pred = start_pred + 0.5 * stump_w.predict(xw)
+      mse_before = np.mean((yw - start_pred) ** 2)
+      mse_after = np.mean((yw - new_pred) ** 2)
+  - id: practice-1
+    level: practice
+    title: "XGBoost with early stopping"
+    objective: 2
+    solution: |
+
+      Xb, yb = load_breast_cancer(return_X_y=True)
+      Xb_rest, Xb_te, yb_rest, yb_te = train_test_split(Xb, yb, test_size=0.2, random_state=0, stratify=yb)
+      Xb_tr, Xb_val, yb_tr, yb_val = train_test_split(Xb_rest, yb_rest, test_size=0.25, random_state=0, stratify=yb_rest)
+
+      xgb_b = XGBClassifier(n_estimators=500, learning_rate=0.05, max_depth=3, early_stopping_rounds=20,
+                            random_state=0, n_jobs=1, verbosity=0)
+      xgb_b.fit(Xb_tr, yb_tr, eval_set=[(Xb_val, yb_val)], verbose=False)
+      best_trees = xgb_b.best_iteration + 1
+      test_acc = xgb_b.score(Xb_te, yb_te)
+  - id: challenge-1
+    level: challenge
+    title: "A fair three-library comparison"
+    objective: 3
+    solution: |
+
+      skf_b = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
+      contenders = {
+          "HistGradientBoosting": HistGradientBoostingClassifier(max_iter=100, early_stopping=False, random_state=0),
+          "XGBoost": XGBClassifier(n_estimators=100, learning_rate=0.1, max_depth=3, random_state=0, n_jobs=1, verbosity=0),
+          "LightGBM": LGBMClassifier(n_estimators=100, learning_rate=0.1, num_leaves=8, random_state=0, n_jobs=1, verbose=-1),
+      }
+
+      results = {}
+      seconds = {}
+      for name, model in contenders.items():
+          t0 = time.perf_counter()
+          results[name] = cross_val_score(model, Xb, yb, cv=skf_b).mean()
+          seconds[name] = time.perf_counter() - t0
+      spread = max(results.values()) - min(results.values())
+      clear_winner = spread > 0.02

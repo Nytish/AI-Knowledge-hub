@@ -1,0 +1,40 @@
+# Rubric for PRJ-M06 (schemas/rubric.schema.json). Self-assessment or optional peer review.
+project_id: PRJ-M06
+tier: portfolio
+pass_threshold: 9          # out of 15
+criteria:
+  - id: problem
+    name: Problem framing and data understanding
+    levels:
+      - {score: 0, descriptor: "The text source, its licence and the kind of question the assistant should answer are not stated."}
+      - {score: 1, descriptor: "The text source is stated; the licence is mentioned but not checked."}
+      - {score: 2, descriptor: "Source and licence checked on the book's own page; kinds of question the assistant answers and kinds it must refuse are listed."}
+      - {score: 3, descriptor: "As level 2, plus a question set with answerable and unanswerable questions, split into dev and test before looking at any results."}
+  - id: method
+    name: Method and correctness (no leakage)
+    levels:
+      - {score: 0, descriptor: "The system invents text, or tuning uses the test questions."}
+      - {score: 1, descriptor: "Retrieval and an answer step exist, but the answer is not tied to retrieved text."}
+      - {score: 2, descriptor: "Chunking, retriever and a generator that only quotes retrieved text with a citation; a refusal rule; settings chosen on dev questions."}
+      - {score: 3, descriptor: "As level 2, plus the retriever is fitted on the book only, one setting is varied on purpose (for example chunk size) and compared on dev data, and the test set is used once."}
+  - id: evaluation
+    name: Evaluation and interpretation
+    levels:
+      - {score: 0, descriptor: "Judged by trying two or three questions by hand."}
+      - {score: 1, descriptor: "A metric such as hit rate is computed, but only for answerable questions."}
+      - {score: 2, descriptor: "Retrieval measured (hit@k, MRR) and the refusal behaviour measured on unanswerable questions; test results reported as source accuracy (right paragraph cited) and answer accuracy (the quoted sentence answers the question)."}
+      - {score: 3, descriptor: "As level 2, plus every test failure explained from the real words (retrieval miss, threshold, word form, wrong sentence) and the closest calls identified, with a plan that is not tuned on the test set."}
+  - id: communication
+    name: Communication and reproducibility
+    levels:
+      - {score: 0, descriptor: "Cannot be run without keys, downloads or hidden files."}
+      - {score: 1, descriptor: "Runs, with little explanation."}
+      - {score: 2, descriptor: "Runs top to bottom without keys or downloads in seconds; README gives purpose, data, method, results and limits; a chart has a takeaway title and alt text with numbers."}
+      - {score: 3, descriptor: "As level 2, plus a local demo (a function or small command-line loop) that a person can try, and a clear description of how to swap in a larger book or a real model."}
+  - id: responsible
+    name: Responsible practice
+    levels:
+      - {score: 0, descriptor: "Copyrighted text is copied into a public repository, or answers are presented as true without sources."}
+      - {score: 1, descriptor: "Licence mentioned; no discussion of wrong answers."}
+      - {score: 2, descriptor: "Every answer shows its source; the assistant refuses rather than guesses; the licence and credit for the text are handled correctly."}
+      - {score: 3, descriptor: "As level 2, plus the README warns that a wrong or missing answer is possible, says the assistant is not advice (medical, legal, financial), and explains why no personal data are stored."}

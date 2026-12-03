@@ -1,0 +1,53 @@
+name: Content error
+description: Report a mistake in a lesson, notebook, quiz, exercise or link.
+title: "[Error] <lesson ID>: <short description>"
+labels: ["content-error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping fix the course.
+        **Privacy:** issues are public and show your GitHub username. Please do not include
+        your name, email or any other personal data. Every field except the first two is optional.
+        Security problems (for example a leaked key) must be reported privately: see SECURITY.md.
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson ID or page
+      description: For example M01-L01, or the page title.
+      placeholder: M01-L01
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where is the error?
+      options:
+        - Lesson text
+        - Notebook code or output
+        - Quiz question or answer
+        - Exercise or its check
+        - Link or resource
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: Quote the text or paste the error message if you can.
+    validations:
+      required: false
+  - type: textarea
+    id: expected
+    attributes:
+      label: What do you think is correct?
+    validations:
+      required: false
+  - type: input
+    id: environment
+    attributes:
+      label: Where did you run it? (optional)
+      description: For example free Google Colab, or local Python 3.12.
+    validations:
+      required: false

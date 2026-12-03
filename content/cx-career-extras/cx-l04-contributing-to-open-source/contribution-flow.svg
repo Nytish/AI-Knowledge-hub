@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" role="img" aria-labelledby="cf-title cf-desc">
+  <title id="cf-title">The path of a first open-source contribution</title>
+  <desc id="cf-desc">Eight steps in two rows. Top row, left to right: 1 read CONTRIBUTING, code of conduct and licence; 2 find or open an issue and ask first; 3 fork and clone; 4 create a branch. Bottom row, right to left: 5 write a failing test, then fix; 6 commit and push to your fork; 7 open a pull request with a description; 8 review: answer comments politely, then the maintainers merge or close. A dashed arrow from step 8 back to step 5 shows that review often asks for changes, and you repeat steps 5 to 7.</desc>
+  <style>
+    .box { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .alt { fill: #f2f2f2; stroke: #1a1a1a; stroke-width: 2; }
+    .num { font-family: sans-serif; font-size: 15px; font-weight: bold; fill: #1a1a1a; }
+    .body { font-family: sans-serif; font-size: 12px; fill: #1a1a1a; }
+    .arrow { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#cf-ah); }
+    .dash { stroke: #1a1a1a; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; marker-end: url(#cf-ah); }
+  </style>
+  <defs>
+    <marker id="cf-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect width="700" height="250" fill="#ffffff"/>
+  <rect x="10" y="15" width="150" height="80" rx="8" class="alt"/>
+  <text x="20" y="38" class="num">1. Read the rules</text>
+  <text x="20" y="58" class="body">CONTRIBUTING, code</text>
+  <text x="20" y="76" class="body">of conduct, licence</text>
+  <path d="M162 55 L186 55" class="arrow"/>
+  <rect x="188" y="15" width="150" height="80" rx="8" class="alt"/>
+  <text x="198" y="38" class="num">2. Ask first</text>
+  <text x="198" y="58" class="body">comment on an issue</text>
+  <text x="198" y="76" class="body">or open one</text>
+  <path d="M340 55 L364 55" class="arrow"/>
+  <rect x="366" y="15" width="150" height="80" rx="8" class="box"/>
+  <text x="376" y="38" class="num">3. Fork, clone</text>
+  <text x="376" y="58" class="body">a copy on GitHub,</text>
+  <text x="376" y="76" class="body">then on your laptop</text>
+  <path d="M518 55 L542 55" class="arrow"/>
+  <rect x="544" y="15" width="146" height="80" rx="8" class="box"/>
+  <text x="554" y="38" class="num">4. Branch</text>
+  <text x="554" y="58" class="body">one branch for</text>
+  <text x="554" y="76" class="body">this one change</text>
+  <path d="M617 97 L617 133" class="arrow"/>
+
+  <rect x="544" y="135" width="146" height="80" rx="8" class="box"/>
+  <text x="554" y="158" class="num">5. Test, then fix</text>
+  <text x="554" y="178" class="body">a test that fails,</text>
+  <text x="554" y="196" class="body">then make it pass</text>
+  <path d="M542 175 L518 175" class="arrow"/>
+  <rect x="366" y="135" width="150" height="80" rx="8" class="box"/>
+  <text x="376" y="158" class="num">6. Commit, push</text>
+  <text x="376" y="178" class="body">to the branch on</text>
+  <text x="376" y="196" class="body">your fork</text>
+  <path d="M364 175 L340 175" class="arrow"/>
+  <rect x="188" y="135" width="150" height="80" rx="8" class="box"/>
+  <text x="198" y="158" class="num">7. Pull request</text>
+  <text x="198" y="178" class="body">summary, motivation,</text>
+  <text x="198" y="196" class="body">changes, testing</text>
+  <path d="M186 175 L162 175" class="arrow"/>
+  <rect x="10" y="135" width="150" height="80" rx="8" class="alt"/>
+  <text x="20" y="158" class="num">8. Review</text>
+  <text x="20" y="178" class="body">answer politely; they</text>
+  <text x="20" y="196" class="body">merge or close</text>
+  <path d="M85 217 Q85 242 350 242 Q600 242 610 219" class="dash"/>
+  <text x="250" y="236" class="body">changes requested? repeat 5 to 7</text>
+</svg>

@@ -1,0 +1,83 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: CX-L02
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: List the headings
+  objective: 3
+  solution: |
+    def headings(markdown):
+        """Return the text of every '## ' heading, in order."""
+        return [line[3:].strip() for line in markdown.split("\n") if line.startswith("## ")]
+- id: practice-1
+  level: practice
+  title: Report the problems in a README
+  objective: 3
+  solution: |
+    def sections(markdown):
+        """Return {heading text: [non-blank lines below it]} for every '## ' heading, in order."""
+        result = {}
+        current = None
+        for line in markdown.split("\n"):
+            if line.startswith("## "):
+                current = line[3:].strip()
+                result[current] = []
+            elif line.startswith("# "):
+                current = None
+            elif current is not None and line.strip():
+                result[current].append(line.strip())
+        return result
+
+    rain_readme = """# rain-stats
+    Some scripts for rain data.
+
+    ## Installation
+
+    ## usage
+    TODO: explain how to run
+    ## Results
+    Lorem ipsum dolor sit amet.
+    """
+    required = ["Installation", "Usage", "Data", "Results", "License"]
+
+    def readme_report(markdown, required):
+        found = sections(markdown)
+        names = [name.lower() for name in found]
+        missing = [name for name in required if name.lower() not in names]
+        empty = [name for name, lines in found.items() if not lines]
+        placeholders = [line.strip() for line in markdown.split("\n")
+                        if "todo" in line.lower() or "lorem" in line.lower()]
+        return {"missing": missing, "empty": empty, "placeholders": placeholders}
+- id: challenge-1
+  level: challenge
+  title: Rewrite the weather README until it passes
+  objective: 2
+  solution: |
+    required = ["Installation", "Usage", "Data", "Results", "License"]
+    weather_readme = """# weather-averages
+
+    Monthly temperature and rainfall averages from a daily weather file, for anyone learning data analysis.
+
+    ## Installation
+    You need Python 3.10 or newer. No other packages are needed.
+
+    ## Usage
+    From the project folder, run:
+
+    ```bash
+    python weather.py daily_weather.csv
+    ```
+
+    ## Data
+    `daily_weather.csv` is synthetic: `make_data.py` generated it with a fixed seed. It has one row per day with the date, the temperature in degrees Celsius and the rainfall in millimetres.
+
+    ## Results
+    Status: prints monthly averages for the sample file. Not tested on real station data yet.
+
+    ## License
+    Code: MIT License (see `LICENSE`). The synthetic data: CC0.
+
+    ## Contributing
+    Open an issue first. Python help: [The Python Tutorial](https://docs.python.org/3/tutorial/).
+    """

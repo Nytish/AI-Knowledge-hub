@@ -1,0 +1,61 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: M03-L02
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: Two cities, two lines
+  objective: 1
+  solution: |
+    fig, ax = plt.subplots(figsize=(6.4, 3.2))
+    for city, style in [("Port Asha", "-"), ("Toren", "--")]:
+        rows = climate[climate["city"] == city]
+        ax.plot(rows["month"], rows["temp_c"], linestyle=style, marker="o", label=city)
+    ax.set_title("Monthly average temperature in two cities")
+    ax.set_xlabel("Month")
+    ax.set_ylabel("Temperature (°C)")
+    ax.legend()
+    plt.show()
+- id: practice-1
+  level: practice
+  title: Rainfall bars and a passenger histogram
+  objective: 3
+  solution: |
+    rain_total = climate.groupby("city")["rain_mm"].sum()
+
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.4))
+    axes[0].bar(rain_total.index, rain_total.values, color=[OKABE_ITO[0], OKABE_ITO[4]])
+    axes[0].set_title("Total rainfall in one year")
+    axes[0].set_ylabel("Rainfall (mm)")
+    axes[1].hist(metro["passengers"], bins=10, color=OKABE_ITO[1], edgecolor="black")
+    axes[1].set_title("Daily passengers, 30 days")
+    axes[1].set_xlabel("Passengers per day")
+    axes[1].set_ylabel("Number of days")
+    fig.tight_layout()
+    plt.show()
+- id: challenge-1
+  level: challenge
+  title: Weekdays against weekends
+  objective: 2
+  solution: |
+    def plot_weekday_weekend(df):
+        """Plot passengers by day, weekdays and weekends as two different series; return (fig, ax)."""
+        fig, ax = plt.subplots(figsize=(6.4, 3.4))
+        weekday = df[~df["is_weekend"]]
+        weekend = df[df["is_weekend"]]
+        ax.plot(weekday["day"], weekday["passengers"], linestyle="none", marker="o",
+                color=OKABE_ITO[4], label="weekday")
+        ax.plot(weekend["day"], weekend["passengers"], linestyle="none", marker="s",
+                color=OKABE_ITO[0], label="weekend")
+        ax.set_title("Daily passengers at the station")
+        ax.set_xlabel("Day of the month")
+        ax.set_ylabel("Passengers per day")
+        ax.legend()
+        return fig, ax
+
+    fig, ax = plot_weekday_weekend(metro)
+    plt.show()
+    weekday_mean = metro.loc[~metro["is_weekend"], "passengers"].mean()
+    weekend_mean = metro.loc[metro["is_weekend"], "passengers"].mean()
+    alt_text = (f"Dot chart of daily passengers over 30 days: weekdays (circles) average "
+                f"{round(weekday_mean)} passengers, weekends (squares) {round(weekend_mean)}.")

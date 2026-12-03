@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="mr-title mr-desc">
+  <title id="mr-title">Two flats that differ in only one feature</title>
+  <desc id="mr-desc">Two boxes side by side describe flat A and flat B. Both have the same area (900 square feet) and the same number of bedrooms (2). Flat A is 2 km from the metro station and flat B is 6 km away. An arrow from A to B is labelled "only metro distance changed: +4 km". Below the arrow, the price difference is described as the metro coefficient times 4 km.</desc>
+  <style>text{font:15px sans-serif;fill:#1a1a1a}.b{font:bold 16px sans-serif}.m{font:14px monospace}</style>
+  <rect width="640" height="300" fill="#ffffff"/>
+  <rect x="30" y="30" width="220" height="150" rx="8" fill="#f2f2f2" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="45" y="58" class="b">Flat A</text>
+  <text x="45" y="88" class="m">area: 900 sq ft</text>
+  <text x="45" y="112" class="m">bedrooms: 2</text>
+  <text x="45" y="136" class="m">metro: 2 km</text>
+  <text x="45" y="164" class="m">price: predicted</text>
+  <rect x="390" y="30" width="220" height="150" rx="8" fill="#f2f2f2" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="405" y="58" class="b">Flat B</text>
+  <text x="405" y="88" class="m">area: 900 sq ft</text>
+  <text x="405" y="112" class="m">bedrooms: 2</text>
+  <text x="405" y="136" class="m">metro: 6 km</text>
+  <text x="405" y="164" class="m">price: predicted</text>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker></defs>
+  <line x1="256" y1="105" x2="384" y2="105" stroke="#1a1a1a" stroke-width="3" marker-end="url(#ah)"/>
+  <text x="262" y="92" style="font:13px sans-serif">only metro</text>
+  <text x="262" y="126" style="font:13px sans-serif">distance: +4 km</text>
+  <text x="30" y="225" class="b">Price difference B - A = (metro coefficient) x 4 km</text>
+  <text x="30" y="252">Each coefficient answers: "how much does the prediction change when</text>
+  <text x="30" y="274">this one feature rises by 1 unit and all the others stay the same?"</text>
+</svg>

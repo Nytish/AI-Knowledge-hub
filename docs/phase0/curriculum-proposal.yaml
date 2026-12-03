@@ -1,0 +1,188 @@
+# HISTORICAL Milestone 0 proposal. Superseded by curriculum/manifest.yaml (the canonical manifest).
+# Derived only from docs/inputs/BUILD_PLAN.md ("Syllabus coverage map"). The source gives module-level
+# topics and lesson COUNTS, not lesson titles. Lesson titles/groupings below are this proposal's own
+# allocation of the source topics to the source lesson counts, pending owner approval.
+# syllabus_mapping for every outcome is "source-plan-claim; unverified" (the IITR syllabus is not in the repo).
+status: proposed
+source: docs/inputs/BUILD_PLAN.md
+modules:
+- id: M00
+  title: Foundations
+  origin: plan-new
+  planned_lessons: 5
+  project: null
+  lessons:
+  - {id: M00-L01, title: "How programs run and setting up Colab"}
+  - {id: M00-L02, title: "Algebra and functions"}
+  - {id: M00-L03, title: "Vectors and matrices"}
+  - {id: M00-L04, title: "Probability"}
+  - {id: M00-L05, title: "Slopes and derivatives (intuition only)"}
+- id: M01
+  title: Python fundamentals
+  origin: iitr-mapped
+  planned_lessons: 8
+  project: "Expense tracker CLI"
+  lessons:
+  - {id: M01-L01, title: "Variables and data types", note: "PILOT LESSON"}
+  - {id: M01-L02, title: "Strings"}
+  - {id: M01-L03, title: "Lists and tuples"}
+  - {id: M01-L04, title: "Dictionaries and sets"}
+  - {id: M01-L05, title: "Conditionals and loops"}
+  - {id: M01-L06, title: "Functions"}
+  - {id: M01-L07, title: "Files, errors and exceptions"}
+  - {id: M01-L08, title: "Modules and reading others' code"}
+- id: M02
+  title: NumPy and Pandas
+  origin: iitr-mapped
+  planned_lessons: 6
+  project: "Clean a real public dataset (e.g. data.gov.in)"
+  lessons:
+  - {id: M02-L01, title: "NumPy arrays and vectorization"}
+  - {id: M02-L02, title: "Importing and inspecting DataFrames"}
+  - {id: M02-L03, title: "Cleaning missing values"}
+  - {id: M02-L04, title: "Filtering and grouping"}
+  - {id: M02-L05, title: "Merging and joining"}
+  - {id: M02-L06, title: "SQL basics with SQLite"}
+- id: M03
+  title: Statistics, visualisation and ML workflow
+  origin: iitr-mapped
+  planned_lessons: 7
+  project: "Exploratory analysis report"
+  lessons:
+  - {id: M03-L01, title: "Descriptive statistics"}
+  - {id: M03-L02, title: "Plotting with Matplotlib"}
+  - {id: M03-L03, title: "Statistical plots with Seaborn"}
+  - {id: M03-L04, title: "Scaling and feature engineering"}
+  - {id: M03-L05, title: "Train/validation/test splits and data leakage"}
+  - {id: M03-L06, title: "ML pipelines with scikit-learn"}
+  - {id: M03-L07, title: "Storytelling with charts"}
+- id: M04
+  title: Supervised learning
+  origin: iitr-mapped
+  planned_lessons: 7
+  project: "House-price or loan-default model"
+  lessons:
+  - {id: M04-L01, title: "Linear regression"}
+  - {id: M04-L02, title: "Multiple regression, MSE and R-squared"}
+  - {id: M04-L03, title: "Gradient descent from scratch"}
+  - {id: M04-L04, title: "Logistic regression"}
+  - {id: M04-L05, title: "Decision trees"}
+  - {id: M04-L06, title: "KNN and SVM"}
+  - {id: M04-L07, title: "Classification metrics: confusion matrix, precision, recall, F1"}
+- id: M05
+  title: Advanced ML and unsupervised learning
+  origin: iitr-mapped
+  planned_lessons: 6
+  project: "Customer segmentation"
+  lessons:
+  - {id: M05-L01, title: "Bias-variance and cross-validation"}
+  - {id: M05-L02, title: "Random forests"}
+  - {id: M05-L03, title: "Gradient boosting, XGBoost and LightGBM"}
+  - {id: M05-L04, title: "Hyperparameter tuning and class imbalance"}
+  - {id: M05-L05, title: "K-means clustering"}
+  - {id: M05-L06, title: "PCA"}
+- id: M05B
+  title: Neural networks bridge
+  origin: plan-new
+  planned_lessons: 4
+  project: "Digit classifier"
+  lessons:
+  - {id: M05B-L01, title: "From perceptron to MLP"}
+  - {id: M05B-L02, title: "Training a network in PyTorch"}
+  - {id: M05B-L03, title: "Embeddings"}
+  - {id: M05B-L04, title: "Transformer intuition"}
+- id: M06
+  title: Generative AI
+  origin: iitr-mapped
+  planned_lessons: 7
+  project: "RAG chatbot over a free textbook"
+  lessons:
+  - {id: M06-L01, title: "Foundation models (GPT, Gemini, Llama)"}
+  - {id: M06-L02, title: "Prompting: chain-of-thought and few-shot"}
+  - {id: M06-L03, title: "Embeddings and vector databases"}
+  - {id: M06-L04, title: "Retrieval-augmented generation (RAG)"}
+  - {id: M06-L05, title: "Agents: planning and tools"}
+  - {id: M06-L06, title: "LLM evaluation, cost/latency, safety and responsible AI"}
+  - {id: M06-L07, title: "Running open models locally"}
+- id: M07
+  title: Capstone
+  origin: iitr-mapped
+  planned_lessons: 4
+  project: "End-to-end project with public demo"
+  lessons:
+  - {id: M07-L01, title: "Scoping, data sourcing and preparation"}
+  - {id: M07-L02, title: "Model selection and evaluation"}
+  - {id: M07-L03, title: "Documentation, GitHub portfolio and presenting results"}
+  - {id: M07-L04, title: "Deploying a demo on Hugging Face Spaces"}
+- id: CX
+  title: Career extras
+  origin: plan-new
+  planned_lessons: 4
+  project: null
+  lessons:
+  - {id: CX-L01, title: "Git and GitHub"}
+  - {id: CX-L02, title: "Writing a README"}
+  - {id: CX-L03, title: "Interview preparation"}
+  - {id: CX-L04, title: "Contributing to open source"}
+outcomes:  # origin: iitr-outcome = named in the plan's "Covers IITR outcomes" column; extension = "Beyond IITR" or new-module topic
+- {id: OUT-M00-01, text: "How programs run; Colab setup", origin: extension, lessons: [M00-L01]}
+- {id: OUT-M00-02, text: "Algebra and functions", origin: extension, lessons: [M00-L02]}
+- {id: OUT-M00-03, text: "Vectors and matrices", origin: extension, lessons: [M00-L03]}
+- {id: OUT-M00-04, text: "Probability", origin: extension, lessons: [M00-L04]}
+- {id: OUT-M00-05, text: "Slopes and derivatives (intuition only)", origin: extension, lessons: [M00-L05]}
+- {id: OUT-M01-01, text: "Data types, variables, strings", origin: iitr-outcome, lessons: [M01-L01, M01-L02]}
+- {id: OUT-M01-02, text: "Lists, dicts, tuples, sets", origin: iitr-outcome, lessons: [M01-L03, M01-L04]}
+- {id: OUT-M01-03, text: "if/else, loops", origin: iitr-outcome, lessons: [M01-L05]}
+- {id: OUT-M01-04, text: "Functions", origin: iitr-outcome, lessons: [M01-L06]}
+- {id: OUT-M01-05, text: "Files", origin: extension, lessons: [M01-L07]}
+- {id: OUT-M01-06, text: "Errors and exceptions", origin: extension, lessons: [M01-L07]}
+- {id: OUT-M01-07, text: "Modules", origin: extension, lessons: [M01-L08]}
+- {id: OUT-M01-08, text: "Reading others' code", origin: extension, lessons: [M01-L08]}
+- {id: OUT-M02-01, text: "Vectorization", origin: iitr-outcome, lessons: [M02-L01]}
+- {id: OUT-M02-02, text: "DataFrame import and inspection", origin: iitr-outcome, lessons: [M02-L02]}
+- {id: OUT-M02-03, text: "Cleaning missing values", origin: iitr-outcome, lessons: [M02-L03]}
+- {id: OUT-M02-04, text: "Group, filter, merge", origin: iitr-outcome, lessons: [M02-L04, M02-L05]}
+- {id: OUT-M02-05, text: "SQL basics with SQLite", origin: extension, lessons: [M02-L06]}
+- {id: OUT-M03-01, text: "Descriptive statistics", origin: iitr-outcome, lessons: [M03-L01]}
+- {id: OUT-M03-02, text: "Matplotlib/Seaborn", origin: iitr-outcome, lessons: [M03-L02, M03-L03]}
+- {id: OUT-M03-03, text: "Scaling and feature engineering", origin: iitr-outcome, lessons: [M03-L04]}
+- {id: OUT-M03-04, text: "ML pipelines", origin: iitr-outcome, lessons: [M03-L06]}
+- {id: OUT-M03-05, text: "Train/validation/test split", origin: iitr-outcome, lessons: [M03-L05]}
+- {id: OUT-M03-06, text: "Data leakage", origin: extension, lessons: [M03-L05]}
+- {id: OUT-M03-07, text: "sklearn Pipelines", origin: extension, lessons: [M03-L06]}
+- {id: OUT-M03-08, text: "Storytelling with charts", origin: extension, lessons: [M03-L07]}
+- {id: OUT-M04-01, text: "Linear and multiple regression", origin: iitr-outcome, lessons: [M04-L01, M04-L02]}
+- {id: OUT-M04-02, text: "MSE, R-squared", origin: iitr-outcome, lessons: [M04-L02]}
+- {id: OUT-M04-03, text: "Logistic regression, decision trees", origin: iitr-outcome, lessons: [M04-L04, M04-L05]}
+- {id: OUT-M04-04, text: "Confusion matrix, precision, recall, F1", origin: iitr-outcome, lessons: [M04-L07]}
+- {id: OUT-M04-05, text: "Gradient descent from scratch", origin: extension, lessons: [M04-L03]}
+- {id: OUT-M04-06, text: "KNN, SVM", origin: extension, lessons: [M04-L06]}
+- {id: OUT-M05-01, text: "Bias-variance, cross-validation", origin: iitr-outcome, lessons: [M05-L01]}
+- {id: OUT-M05-02, text: "Random forests, gradient boosting", origin: iitr-outcome, lessons: [M05-L02, M05-L03]}
+- {id: OUT-M05-03, text: "Hyperparameter tuning", origin: iitr-outcome, lessons: [M05-L04]}
+- {id: OUT-M05-04, text: "K-means", origin: iitr-outcome, lessons: [M05-L05]}
+- {id: OUT-M05-05, text: "XGBoost/LightGBM", origin: extension, lessons: [M05-L03]}
+- {id: OUT-M05-06, text: "PCA", origin: extension, lessons: [M05-L06]}
+- {id: OUT-M05-07, text: "Class imbalance", origin: extension, lessons: [M05-L04]}
+- {id: OUT-M05B-01, text: "Perceptron to MLP", origin: extension, lessons: [M05B-L01]}
+- {id: OUT-M05B-02, text: "Training in PyTorch", origin: extension, lessons: [M05B-L02]}
+- {id: OUT-M05B-03, text: "Embeddings", origin: extension, lessons: [M05B-L03]}
+- {id: OUT-M05B-04, text: "Transformer intuition", origin: extension, lessons: [M05B-L04]}
+- {id: OUT-M06-01, text: "Foundation models (GPT, Gemini, Llama)", origin: iitr-outcome, lessons: [M06-L01]}
+- {id: OUT-M06-02, text: "Chain-of-thought and few-shot prompting", origin: iitr-outcome, lessons: [M06-L02]}
+- {id: OUT-M06-03, text: "RAG", origin: iitr-outcome, lessons: [M06-L04]}
+- {id: OUT-M06-04, text: "Agents with planning and tools", origin: iitr-outcome, lessons: [M06-L05]}
+- {id: OUT-M06-05, text: "Embeddings and vector DBs", origin: iitr-outcome, lessons: [M06-L03]}
+- {id: OUT-M06-06, text: "LLM evaluation, cost/latency", origin: extension, lessons: [M06-L06]}
+- {id: OUT-M06-07, text: "Safety and responsible AI", origin: extension, lessons: [M06-L06]}
+- {id: OUT-M06-08, text: "Running open models locally", origin: extension, lessons: [M06-L07]}
+- {id: OUT-M07-01, text: "Scoping, data sourcing and prep", origin: iitr-outcome, lessons: [M07-L01]}
+- {id: OUT-M07-02, text: "Model selection", origin: iitr-outcome, lessons: [M07-L02]}
+- {id: OUT-M07-03, text: "Evaluation and documentation", origin: iitr-outcome, lessons: [M07-L02, M07-L03]}
+- {id: OUT-M07-04, text: "Deploy on Hugging Face Spaces", origin: extension, lessons: [M07-L04]}
+- {id: OUT-M07-05, text: "GitHub portfolio", origin: extension, lessons: [M07-L03]}
+- {id: OUT-M07-06, text: "Presenting results", origin: extension, lessons: [M07-L03]}
+- {id: OUT-CX-01, text: "Git/GitHub", origin: extension, lessons: [CX-L01]}
+- {id: OUT-CX-02, text: "Writing a README", origin: extension, lessons: [CX-L02]}
+- {id: OUT-CX-03, text: "Interview prep", origin: extension, lessons: [CX-L03]}
+- {id: OUT-CX-04, text: "Contributing to open source", origin: extension, lessons: [CX-L04]}

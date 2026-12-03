@@ -1,0 +1,64 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). The same questions appear in lesson.md and notebook.ipynb.
+lesson_id: M04-L05
+questions:
+- id: q1
+  type: single-choice
+  prompt: Here is a printed decision tree for loan decisions. Which prediction does it give for a borrower with 3 missed EMIs, income 9 lakh and loan 12 lakh?
+  code: |-
+    |--- missed_emis <= 2.00
+    |   |--- income_lakh <= 4.00
+    |   |   |--- class: review
+    |   |--- income_lakh >  4.00
+    |   |   |--- class: approve
+    |--- missed_emis >  2.00
+    |   |--- loan_lakh <= 8.00
+    |   |   |--- class: review
+    |   |--- loan_lakh >  8.00
+    |   |   |--- class: reject
+  options:
+  - approve
+  - review
+  - reject
+  - It cannot be told without the borrower's age
+  answer: 2
+  explanation: 'Start at the root: 3 missed EMIs is more than 2, so take the lower block. There the question is about the loan: 12 is more than 8, so the path ends in the leaf class: reject. The income was not asked about on this path, and age is not a feature of this tree.'
+  objective: 1
+- id: q2
+  type: predict-output
+  prompt: A group has 4 borrowers who repaid and 1 who defaulted. What does this code print?
+  code: |-
+    counts = [4, 1]
+    total = sum(counts)
+    shares = [c / total for c in counts]
+    print(round(1 - sum(s ** 2 for s in shares), 3))
+  answer: '0.32'
+  explanation: The shares are 0.8 and 0.2. The squares are 0.64 and 0.04, which add to 0.68, and 1 - 0.68 = 0.32 (rounded to 3 decimals, Python shows 0.32). The group is quite pure, so the impurity is well below 0.5.
+  objective: 2
+- id: q3
+  type: single-choice
+  prompt: A tree can ask one of two questions about a group of 100 borrowers. Split P divides them into two groups that are each 50% repaid and 50% defaulted. Split Q divides them into one group of all-repaid borrowers and one group of all-defaulted borrowers. Which split will the tree prefer, and why?
+  options:
+  - Split P, because its two groups are the same size as each other
+  - Split Q, because its weighted Gini impurity is lower (0 against 0.5)
+  - Split Q, because it makes more groups of repaid borrowers
+  - 'Neither: a tree prefers the question that was asked first'
+  answer: 1
+  explanation: A tree picks the split with the lowest weighted impurity. Pure groups have impurity 0, while 50/50 groups have the maximum, 0.5, so Split Q is far better; Split P has not helped at all. The sizes of the groups matter only for the weighting, and a tree has no order of preference for questions.
+  objective: 2
+- id: q4
+  type: single-choice
+  prompt: 'Made-up numbers: a tree with no depth limit scores 1.00 on the training data and 0.88 on validation data. A tree limited to depth 4 scores 0.95 on training and 0.93 on validation. Which tree do you choose, and why?'
+  options:
+  - The unlimited tree, because its training accuracy is perfect
+  - The depth-4 tree, because it has the higher validation accuracy and a smaller gap, so it overfits less
+  - The unlimited tree, because 0.88 is close to 0.93
+  - 'Neither: only the test set can tell'
+  answer: 1
+  explanation: 'Choose by validation accuracy: 0.93 beats 0.88. The unlimited tree''s perfect training score is a warning sign (memorising), not a strength. The test set is kept for the final report, not for this choice.'
+  objective: 3
+- id: q5
+  type: true-false
+  prompt: 'True or false: before fitting a decision tree you should standardise the features, otherwise features with large numbers will dominate.'
+  answer: false
+  explanation: A tree compares one feature at a time with a cut value, so rescaling a feature only moves the cut and gives the same predictions. Standardising matters for models that mix features in a distance or a weighted sum, such as KNN or logistic regression with regularisation.
+  objective: 3

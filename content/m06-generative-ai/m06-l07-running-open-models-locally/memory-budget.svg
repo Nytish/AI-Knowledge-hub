@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-labelledby="mb-title mb-desc">
+  <title id="mb-title">Does the model fit? A computer's memory as one bar</title>
+  <desc id="mb-desc">A long horizontal bar stands for all the memory (RAM) of an 8 GB laptop. From the left it is filled by four parts: the operating system and other programs; the model weights, whose size is parameters times bits per weight divided by 8; the KV cache, which grows with the length of the input and the reply; and the runtime's own overhead. What is left on the right is free headroom. If the four parts together are longer than the bar, the model does not fit. The sizes in the picture are illustrative, not measured.</desc>
+  <style>
+    .frame { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2.5; }
+    .os { fill: #d9d9d9; stroke: #1a1a1a; stroke-width: 1.5; }
+    .w { fill: #8c8c8c; stroke: #1a1a1a; stroke-width: 1.5; }
+    .kv { fill: #ffffff; stroke: #1a1a1a; stroke-width: 1.5; stroke-dasharray: 5 3; }
+    .rt { fill: #bfbfbf; stroke: #1a1a1a; stroke-width: 1.5; }
+    .t { font: bold 15px sans-serif; fill: #1a1a1a; }
+    .s { font: 13px sans-serif; fill: #1a1a1a; }
+    .m { font: 13px monospace; fill: #1a1a1a; }
+    .line { stroke: #1a1a1a; stroke-width: 1.5; }
+  </style>
+  <rect width="680" height="300" fill="#ffffff"/>
+  <text x="20" y="35" class="t">Memory of an 8 GB laptop (illustrative sizes)</text>
+  <rect x="20" y="60" width="640" height="70" class="frame"/>
+  <rect x="20" y="60" width="200" height="70" class="os"/>
+  <text x="30" y="100" class="s">system + apps</text>
+  <rect x="220" y="60" width="200" height="70" class="w"/>
+  <text x="230" y="100" class="t">weights</text>
+  <rect x="420" y="60" width="90" height="70" class="kv"/>
+  <text x="430" y="100" class="s">KV cache</text>
+  <rect x="510" y="60" width="50" height="70" class="rt"/>
+  <text x="514" y="100" class="s">runtime</text>
+  <text x="575" y="100" class="s">free</text>
+
+  <line x1="320" y1="130" x2="320" y2="170" class="line"/>
+  <text x="150" y="190" class="m">weights GB = parameters (billions) x bits / 8</text>
+  <line x1="465" y1="130" x2="465" y2="215" class="line"/>
+  <text x="300" y="235" class="s">KV cache grows with the number of tokens</text>
+  <text x="300" y="253" class="s">in the input and the reply (context length)</text>
+  <text x="20" y="285" class="s">If system + weights + KV cache + runtime is more than the whole bar, the model does not fit.</text>
+</svg>

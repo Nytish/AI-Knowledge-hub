@@ -1,0 +1,45 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: "M05-L05"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "One iteration on six points"
+    objective: 1
+    solution: |
+
+      pts = np.array([[1.0, 1.0], [2.0, 1.0], [2.0, 6.0], [6.0, 5.0], [7.0, 7.0], [8.0, 5.0]])
+      start_centroids = np.array([[2.0, 2.0], [5.0, 4.0]])
+
+      dist_w = np.sqrt(((pts[:, None, :] - start_centroids[None, :, :]) ** 2).sum(axis=2))
+      assign = dist_w.argmin(axis=1)
+      new_centroids = np.array([pts[assign == j].mean(axis=0) for j in range(2)])
+  - id: practice-1
+    level: practice
+    title: "Segment the customers"
+    objective: 2
+    solution: |
+
+      blobs, _ = make_blobs(n_samples=400, centers=4, random_state=42)       # the hidden labels are ignored
+      spend_k = 1.5 * (blobs[:, 0] + 12) + 1                                # monthly spend, thousands of rupees
+      orders = 0.8 * (blobs[:, 1] + 10) + 1                                 # orders per month
+      customers = np.column_stack([spend_k, orders])
+
+      cust_scaler = StandardScaler()
+      cust_scaled = cust_scaler.fit_transform(customers)
+      cust_km = KMeans(n_clusters=4, n_init=10, random_state=0).fit(cust_scaled)
+      centres_orig = cust_scaler.inverse_transform(cust_km.cluster_centers_)
+  - id: challenge-1
+    level: challenge
+    title: "Choose k for the customers"
+    objective: 3
+    solution: |
+
+      sil = {}
+      inert = {}
+      for k in range(2, 9):
+          km_k = KMeans(n_clusters=k, n_init=10, random_state=0).fit(cust_scaled)
+          sil[k] = silhouette_score(cust_scaled, km_k.labels_)
+          inert[k] = km_k.inertia_
+      best_k = max(sil, key=sil.get)
+      inertia_always_falls = all(inert[k] < inert[k - 1] for k in range(3, 9))

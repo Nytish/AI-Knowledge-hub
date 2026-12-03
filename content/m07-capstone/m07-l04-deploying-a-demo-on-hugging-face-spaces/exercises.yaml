@@ -1,0 +1,109 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: M07-L04
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: Save the model and load it back
+  objective: 1
+  solution: |
+    import os
+    import pickle
+    import tempfile
+
+    path = os.path.join(tempfile.mkdtemp(), "late_model.pkl")
+
+    with open(path, "wb") as file:
+        pickle.dump(model, file)
+
+    with open(path, "rb") as file:
+        reloaded = pickle.load(file)
+
+    print("file exists:", os.path.exists(path))
+    print(type(reloaded).__name__)
+- id: practice-1
+  level: practice
+  title: Write a validated predict function
+  objective: 1
+  solution: |
+    def predict(order):
+        if not isinstance(order, dict):
+            return {"error": "the order must be a dictionary"}
+        for field in ["distance_km", "n_items", "is_rush"]:
+            if field not in order:
+                return {"error": "missing field: " + field}
+        distance, items, rush = order["distance_km"], order["n_items"], order["is_rush"]
+        if isinstance(distance, bool) or not isinstance(distance, (int, float)):
+            return {"error": "distance_km must be a number"}
+        if not 0.5 <= distance <= 100:
+            return {"error": "distance_km must be between 0.5 and 100"}
+        if isinstance(items, bool) or not isinstance(items, int):
+            return {"error": "n_items must be a whole number"}
+        if not 1 <= items <= 50:
+            return {"error": "n_items must be between 1 and 50"}
+        if rush not in (0, 1):
+            return {"error": "is_rush must be 0 or 1"}
+        probability = float(model.predict_proba([[distance, items, rush]])[0][1])
+        return {"late_probability": probability}
+
+    print(predict({"distance_km": 12.5, "n_items": 3, "is_rush": 1}))
+    print(predict({"distance_km": -5, "n_items": 3, "is_rush": 0}))
+- id: challenge-1
+  level: challenge
+  title: Write the pre-deployment check
+  objective: 3
+  solution: |
+    import re
+
+    def preflight(files):
+        problems = []
+        for path, content in files.items():
+            if re.search(r"hf_[A-Za-z0-9]{20,}", content):
+                problems.append("secret in " + path)
+        if "requirements.txt" not in files:
+            problems.append("missing: requirements.txt")
+        else:
+            for line in files["requirements.txt"].split("\n"):
+                line = line.strip()
+                if line and not line.startswith("#") and "==" not in line:
+                    problems.append("unpinned: " + line)
+        if "README.md" not in files:
+            problems.append("missing: README.md")
+        else:
+            lines = files["README.md"].split("\n")
+            keys = []
+            if lines[0].strip() == "---":
+                for line in lines[1:]:
+                    if line.strip() == "---":
+                        break
+                    keys.append(line.split(":")[0].strip())
+            for key in ["sdk", "app_file"]:
+                if key not in keys:
+                    problems.append("README metadata missing: " + key)
+        for name in ["LICENSE", "model_card.md"]:
+            if name not in files:
+                problems.append("missing: " + name)
+        if "app.py" not in files:
+            problems.append("missing: app.py")
+        else:
+            app = files["app.py"]
+            if "examples" not in app:
+                problems.append("app.py: no example inputs")
+            if "error" not in app.lower():
+                problems.append("app.py: no error handling")
+        return problems
+
+    flawed_project = {
+        "app.py": 'import gradio as gr\nTOKEN = "hf_EXAMPLEEXAMPLEEXAMPLEEXAMPLE"\ndemo = gr.Interface(fn=len, inputs="text", outputs="text")\ndemo.launch()\n',
+        "requirements.txt": "gradio\nnumpy==2.1.0\n# comment\n\nscikit-learn>=1.3\n",
+        "README.md": "---\ntitle: Late delivery demo\nsdk: gradio\n---\n# Late delivery demo\n",
+    }
+    clean_project = {
+        "app.py": 'import gradio as gr\n# examples=[[12, 3, 1]] below; errors are shown as text\ndemo = gr.Interface(fn=len, inputs="text", outputs="text", examples=[["a"]])\ndemo.launch()\n',
+        "requirements.txt": "gradio==5.0.0\nnumpy==2.1.0\n",
+        "README.md": "---\ntitle: Late delivery demo\nsdk: gradio\napp_file: app.py\n---\n# Late delivery demo\n",
+        "LICENSE": "MIT License ...",
+        "model_card.md": "# Model card\n",
+    }
+    print(preflight(flawed_project))
+    print(preflight(clean_project))

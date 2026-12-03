@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="dl-title dl-desc">
+  <title id="dl-title">A decision chain and a loop</title>
+  <desc id="dl-desc">Left panel, "if / elif / else": a slab electricity bill. Python asks the first question, "units &gt; 300?". If yes, it uses the top-slab formula and the chain ends. If no, it asks the second question, "units &gt; 100?". If yes, it uses the middle-slab formula. If no, the else branch uses the lowest-slab formula. Exactly one branch runs, and the first question that is true wins. Right panel, "loop": Python checks a condition (for a for loop: "is there another item?"; for a while loop: "is the condition still true?"). If yes, it runs the indented body and then goes back up to check again. If no, it leaves the loop and continues with the next line after it.</desc>
+  <style>
+    .box { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .ask { fill: #f2f2f2; stroke: #1a1a1a; stroke-width: 2; }
+    .t { font: 14px sans-serif; fill: #1a1a1a; }
+    .c { font: 13px monospace; fill: #1a1a1a; }
+    .h { font: bold 15px sans-serif; fill: #1a1a1a; }
+    .lab { font: italic 13px sans-serif; fill: #1a1a1a; }
+    .ln { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#dl-ah); }
+    .sep { stroke: #1a1a1a; stroke-width: 1; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="dl-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect width="680" height="400" fill="#ffffff"/>
+  <text x="20" y="28" class="h">if / elif / else (first true question wins)</text>
+  <text x="430" y="28" class="h">loop (for or while)</text>
+  <line x1="405" y1="10" x2="405" y2="390" class="sep"/>
+
+  <!-- decision chain -->
+  <polygon points="110,50 200,85 110,120 20,85" class="ask"/>
+  <text x="62" y="90" class="c">units &gt; 300?</text>
+  <path d="M200 85 L258 85" class="ln"/>
+  <text x="212" y="78" class="lab">yes</text>
+  <rect x="260" y="65" width="130" height="40" class="box"/>
+  <text x="270" y="90" class="t">top-slab bill</text>
+  <path d="M110 120 L110 158" class="ln"/>
+  <text x="118" y="145" class="lab">no</text>
+
+  <polygon points="110,160 200,195 110,230 20,195" class="ask"/>
+  <text x="62" y="200" class="c">units &gt; 100?</text>
+  <path d="M200 195 L258 195" class="ln"/>
+  <text x="212" y="188" class="lab">yes</text>
+  <rect x="260" y="175" width="130" height="40" class="box"/>
+  <text x="270" y="200" class="t">middle-slab bill</text>
+  <path d="M110 230 L110 268" class="ln"/>
+  <text x="118" y="255" class="lab">no (else)</text>
+
+  <rect x="45" y="270" width="130" height="40" class="box"/>
+  <text x="55" y="295" class="t">lowest-slab bill</text>
+  <text x="20" y="350" class="t">Exactly one branch runs.</text>
+  <text x="20" y="372" class="t">Then the program goes on below the chain.</text>
+
+  <!-- loop -->
+  <polygon points="540,50 650,95 540,140 430,95" class="ask"/>
+  <text x="478" y="92" class="t">another item, or</text>
+  <text x="478" y="110" class="t">condition true?</text>
+  <path d="M540 140 L540 188" class="ln"/>
+  <text x="548" y="170" class="lab">yes</text>
+  <rect x="470" y="190" width="140" height="44" class="box"/>
+  <text x="480" y="217" class="t">run the body</text>
+  <path d="M470 212 L440 212 L440 140 L480 118" class="ln"/>
+  <text x="420" y="256" class="lab">back to the question</text>
+  <path d="M650 95 L665 95 L665 300 L612 300" class="ln"/>
+  <text x="600" y="285" class="lab">no</text>
+  <rect x="470" y="280" width="140" height="40" class="box"/>
+  <text x="480" y="305" class="t">line after loop</text>
+</svg>

@@ -1,0 +1,39 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in notebook.ipynb with answers inside <details> blocks.
+lesson_id: "M03-L07"
+questions:
+  - id: q1
+    type: single-choice
+    prompt: "Which title tells a story?"
+    options: ["Rainfall 2015-2024", "Rainfall by year", "Rainfall fell for five years in a row", "A chart of rainfall"]
+    answer: 2
+    explanation: "A story title states the finding in one sentence, so a reader gets the message before looking at the lines. The other three only name the variable or the chart, and the reader has to find the message alone."
+    objective: 1
+  - id: q2
+    type: single-choice
+    prompt: "What is the best way to make one series stand out for every reader, including readers with colour-vision deficiency?"
+    options: ["Give each series its own bright colour", "Draw the other series in grey and the focus series in one colour from a colour-blind-safe palette, thicker, with a direct text label", "Draw the focus series in red and the others in green", "Make all lines thicker"]
+    answer: 1
+    explanation: "Grey for context and one accent colour keep attention on a single series. Making the line thicker and labelling it directly means colour is not the only signal. Red and green are the pair most often confused, and many bright colours highlight nothing."
+    objective: 2
+  - id: q3
+    type: single-choice
+    prompt: "A bar chart of four railway lines, all with on-time shares between 96 and 97.5 percent, has a y-axis that starts at 95 percent. What is the risk?"
+    options: ["None; a bar chart can start anywhere", "Small differences look huge, because bar length no longer matches the value", "The bars will be hidden", "The chart will have no title"]
+    answer: 1
+    explanation: "Bar length stands for the value, so the axis of a bar chart must start at 0. If it starts at 95, a bar for 97.5 looks 2.5 times as long as a bar for 96, although the real ratio is about 1.02."
+    objective: 3
+  - id: q4
+    type: single-choice
+    prompt: "Which alt text is the most useful for a line chart of daily temperature?"
+    options: ["A line chart", "Temperature chart for the city", "Line chart of daily temperature in July: it rises from 18 degrees on 1 July to a peak of 31 degrees on 19 July and falls back to 22 degrees on 31 July", "A colourful picture that shows how the weather changed during the month"]
+    answer: 2
+    explanation: "Good alt text gives the chart type, the variables and the key finding with numbers. The first two options name only the type or the topic, and the last one describes the look and says nothing a reader could use."
+    objective: 3
+  - id: q5
+    type: predict-output
+    prompt: "What does this code print?"
+    code: "import matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\n\nfig, ax = plt.subplots()\nax.text(0.1, 0.1, \"A\")\nax.text(0.5, 0.5, \"B\")\nax.annotate(\"C\", xy=(0.8, 0.8), xytext=(0.2, 0.9), arrowprops={\"arrowstyle\": \"->\"})\nprint(len(ax.texts))"
+    answer: "3"
+    explanation: "ax.texts holds every piece of text placed on the Axes. An annotation is a text with an arrow, so it is counted too: two ax.text calls plus one ax.annotate call give 3. (matplotlib.use(\"Agg\") only chooses a backend that draws without a screen.)"
+    objective: 2

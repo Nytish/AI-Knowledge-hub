@@ -1,0 +1,55 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: "M02-L04"
+questions:
+  - id: q1
+    type: single-choice
+    prompt: "A table `buses` has one row per bus trip, with columns `hour` (0-23) and `late_min` (minutes late). Which line correctly keeps the morning trips (hour below 10) that were more than 5 minutes late?"
+    options:
+      - "`buses[buses[\"hour\"] < 10 and buses[\"late_min\"] > 5]`"
+      - "`buses[(buses[\"hour\"] < 10) & (buses[\"late_min\"] > 5)]`"
+      - "`buses[buses[\"hour\"] < 10 & buses[\"late_min\"] > 5]`"
+      - "`buses[(buses[\"hour\"] < 10) and (buses[\"late_min\"] > 5)]`"
+    answer: 1
+    explanation: "Combine row conditions with `&` and put brackets around each condition. Python's `and` needs a single True or False, so it fails on a Series with a ValueError (options A and D). Without brackets (option C), Python works out `10 & buses[\"late_min\"]` first, because `&` comes before `<` and `>`, and the filter fails or means something else."
+    objective: 1
+  - id: q2
+    type: predict-output
+    prompt: "What does this code print?"
+    code: "import pandas as pd\ntrips = pd.DataFrame({\"route\": [\"A\", \"B\", \"A\", \"A\"], \"late_min\": [3, 0, 7, 2]})\nprint(trips.groupby(\"route\").size())"
+    answer: "route\nA    3\nB    1\ndtype: int64"
+    explanation: "`size()` counts the rows in each group: route A has 3 trips and route B has 1. The group labels (A, B) become the index, and the index name `route` is printed above them. The values of `late_min` do not matter for `size()`."
+    objective: 2
+  - id: q3
+    type: single-choice
+    prompt: "The Pune group has 3 rows, and one of them has a missing (NaN) value in `units`. What do `groupby(\"city\").size()` and `groupby(\"city\")[\"units\"].count()` give for Pune?"
+    options:
+      - "3 and 3"
+      - "2 and 3"
+      - "3 and 2"
+      - "2 and 2"
+    answer: 2
+    explanation: "`size()` counts rows, missing or not, so it gives 3. `count()` counts the non-missing values in the column, so it gives 2. Use `size()` for \"how many orders\" and `count()` for \"how many known values\"."
+    objective: 2
+  - id: q4
+    type: single-choice
+    prompt: "You want the product category with the highest revenue in March. In which order should the steps go?"
+    options:
+      - "group by category, sort, keep March, sum revenue"
+      - "keep March rows, group by category, sum revenue, sort largest first"
+      - "sum revenue, keep March rows, group by category, sort largest first"
+      - "sort largest first, group by category, keep March rows, sum revenue"
+    answer: 1
+    explanation: "The condition \"in March\" is about rows, so filter first. Then split into categories, aggregate each group (sum of revenue), and sort the small result so the top category is in the first row. Summing before grouping would give one number for the whole table, and sorting before aggregating does not order the totals."
+    objective: 3
+  - id: q5
+    type: single-choice
+    prompt: "After `result = sales.groupby(\"city\")[\"units\"].sum()`, where are the city names?"
+    options:
+      - "In a column called `city` next to `units`"
+      - "In the index (the row labels) of `result`; `result.reset_index()` turns them into a column"
+      - "They are lost; only the sums are kept"
+      - "In the column names of `result`"
+    answer: 1
+    explanation: "The grouped column becomes the index of the result, one label per group. That is why `result[\"city\"]` fails with a KeyError. Use `reset_index()` (or `as_index=False` in `groupby`) when you need `city` as an ordinary column, for example before merging or saving a tidy table."
+    objective: 2

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="ta-title ta-desc">
+  <title id="ta-title">Texts as arrows: a small angle means similar meaning</title>
+  <desc id="ta-desc">A 2-D plot. The horizontal axis is "about time", the vertical axis is "about borrowing and returning". Four arrows start at the origin. The query "When can I return books?" points at (0.8, 0.6), 36.9 degrees above the horizontal axis, drawn as a thick dashed arrow. The opening-hours answer points at (0.9, 0.4), 24.0 degrees: the smallest angle to the query, so the most similar. The loan-period answer points at (0.5, 0.85), 59.5 degrees. The borrow-limit answer points at (0.1, 1.0), 84.3 degrees: the largest angle, the least similar of the four. A note says cosine similarity measures this angle, not the arrows' lengths.</desc>
+  <style>
+    .axis { stroke: #1a1a1a; stroke-width: 1.5; marker-end: url(#ah); }
+    .v { stroke: #1a1a1a; stroke-width: 2.5; marker-end: url(#ah); }
+    .q { stroke: #1a1a1a; stroke-width: 3.5; stroke-dasharray: 8 5; marker-end: url(#ah); }
+    .l { font: 15px sans-serif; fill: #1a1a1a; }
+    .b { font: bold 15px sans-serif; fill: #1a1a1a; }
+  </style>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker></defs>
+  <rect width="640" height="320" fill="#ffffff"/>
+  <line x1="60" y1="270" x2="330" y2="270" class="axis"/>
+  <line x1="60" y1="270" x2="60" y2="30" class="axis"/>
+  <text x="250" y="295" class="l">about time</text>
+  <text x="10" y="22" class="l">about borrowing / returning</text>
+  <line x1="60" y1="270" x2="240" y2="190" class="v"/><text x="246" y="194" class="l">hours (24.0 deg)</text>
+  <line x1="60" y1="270" x2="220" y2="150" class="q"/><text x="226" y="146" class="b">query (36.9 deg)</text>
+  <line x1="60" y1="270" x2="160" y2="100" class="v"/><text x="166" y="98" class="l">loan-period (59.5 deg)</text>
+  <line x1="60" y1="270" x2="80" y2="70" class="v"/><text x="86" y="64" class="l">borrow-limit (84.3 deg)</text>
+  <text x="380" y="230" class="l">Smaller angle to the query</text>
+  <text x="380" y="250" class="l">= higher cosine similarity.</text>
+  <text x="380" y="270" class="l">Length does not matter.</text>
+</svg>

@@ -1,0 +1,38 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: "M00-L03"
+questions:
+  - id: q1
+    type: single-choice
+    prompt: "What is (1, 2) + (3, 4)?"
+    options: ["10", "(4, 6)", "(3, 8)", "(1, 2, 3, 4)"]
+    answer: 1
+    explanation: "Vectors are added component by component: first with first, second with second. (1 + 3, 2 + 4) = (4, 6). (3, 8) multiplies instead of adding. 10 adds everything into one number, and (1, 2, 3, 4) only writes the two vectors one after the other."
+    objective: 1
+  - id: q2
+    type: single-choice
+    prompt: "What is the dot product of (1, 2, 3) and (4, 5, 6)?"
+    options: ["A vector: (4, 10, 18)", "A vector: (5, 7, 9)", "A number: 32", "A number: 21"]
+    answer: 2
+    explanation: "Multiply matching components, then add: 1 * 4 + 2 * 5 + 3 * 6 = 4 + 10 + 18 = 32. The result is one number, not a vector. (4, 10, 18) is only the first half of the work (the products, not yet added). (5, 7, 9) is the vector sum. 21 adds all six numbers."
+    objective: 2
+  - id: q3
+    type: predict-output
+    prompt: "This line computes the dot product of quantities (2, 1, 3) and prices (4, 5, 1). What does it print?"
+    code: "print(2*4 + 1*5 + 3*1)"
+    answer: "16"
+    explanation: "Multiplication comes before addition: 2*4 = 8, 1*5 = 5 and 3*1 = 3, then 8 + 5 + 3 = 16. This is exactly \"multiply matching parts, then add\"."
+    objective: 2
+  - id: q4
+    type: single-choice
+    prompt: "A table of marks has one row for each of 3 students and one column for each of 4 subjects. What is its shape?"
+    options: ["12", "4 x 3", "7", "3 x 4"]
+    answer: 3
+    explanation: "Shape is always written rows x columns: 3 rows (students) x 4 columns (subjects). 4 x 3 puts the columns first. 7 adds the two numbers, and 12 is the number of entries (3 * 4), not the shape."
+    objective: 3
+  - id: q5
+    type: true-false
+    prompt: "True or false: a 2 x 3 matrix can multiply a vector of length 2."
+    answer: false
+    explanation: "A 2 x 3 matrix has 3 columns, so each row has 3 numbers. Each row must be paired with the vector component by component, so the vector needs 3 components. With only 2, the third number of each row has no partner, and the product is not defined."
+    objective: 3

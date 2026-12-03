@@ -1,0 +1,38 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+# `kb test-exercises M01-L02` proves: the starter FAILS its check, and the solution PASSES.
+lesson_id: "M01-L02"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "Read a registration number"
+    objective: 1
+    solution: |
+      plate = "MH12AB1234"
+      state_code = plate[:2]
+      district = plate[2:4]
+      last_four = plate[-4:]
+  - id: practice-1
+    level: practice
+    title: "Clean a city name"
+    objective: 2
+    solution: |
+      raw_city = "  pUNE "
+      clean_city = raw_city.strip().lower()
+  - id: practice-2
+    level: practice
+    title: "A plate with spaces"
+    objective: 2
+    solution: |
+      spaced_plate = "MH 12 AB 1234"
+      compact = spaced_plate.replace(" ", "")
+      from_maharashtra = compact.startswith("MH")
+  - id: challenge-1
+    level: challenge
+    title: "Print a tidy receipt line"
+    objective: 3
+    solution: |
+      price_text = "  249.50 "
+      count = 3
+      total = float(price_text.strip()) * count
+      receipt = f"Total: Rs {total:.2f} for {count} items"

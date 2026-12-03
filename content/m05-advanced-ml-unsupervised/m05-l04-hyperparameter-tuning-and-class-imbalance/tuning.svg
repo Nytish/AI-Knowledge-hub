@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="tu-title tu-desc">
+  <title id="tu-title">Tuning with a locked test set</title>
+  <desc id="tu-desc">All rows are cut into training rows and a locked test set. Cross-validation with 5 folds per candidate setting scores each candidate on the training rows. The best candidate is refitted on all training rows and scored once on the test set.</desc>
+  <style>
+    .b { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .g { fill: #d9d9d9; stroke: #1a1a1a; stroke-width: 2; }
+    .t { font: 14px sans-serif; fill: #1a1a1a; text-anchor: middle; }
+    .a { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#ah); }
+  </style>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker></defs>
+  <rect width="640" height="330" fill="#ffffff"/>
+  <rect x="20" y="16" width="440" height="44" class="b"/><text x="240" y="43" class="t">training rows</text>
+  <rect x="480" y="16" width="140" height="44" class="g"/><text x="550" y="43" class="t">test set (locked)</text>
+  <path d="M240,60 L240,100" class="a"/>
+  <text x="250" y="86" class="t" style="text-anchor:start">cross-validation: 5 folds per candidate</text>
+  <rect x="100" y="102" width="280" height="86" class="b"/>
+  <text x="240" y="126" class="t">candidate A : score 0.41</text>
+  <text x="240" y="148" class="t">candidate B : score 0.47  (best)</text>
+  <text x="240" y="170" class="t">candidate C : score 0.45</text>
+  <path d="M240,188 L240,226" class="a"/>
+  <rect x="90" y="228" width="300" height="40" class="b"/><text x="240" y="253" class="t">refit the best on ALL training rows</text>
+  <path d="M390,248 L548,248 L548,62" class="a"/>
+  <text x="470" y="290" class="t">score once on the test set</text>
+  <text x="240" y="310" class="t" style="font-size:12px">(candidate scores in the picture are made up for illustration)</text>
+</svg>

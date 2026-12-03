@@ -1,0 +1,5 @@
+lesson_id: M00-L01
+exercises:
+  - {id: warm-up-1, level: warm-up, title: Add, objective: 1, solution: "total = 2 + 3"}
+  - {id: practice-1, level: practice, title: Double, objective: 2, solution: "doubled = 7 * 2"}
+  - {id: challenge-1, level: challenge, title: Label, objective: 3, solution: "label = 'sum=' + str(2 + 3)"}

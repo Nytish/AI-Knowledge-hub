@@ -1,0 +1,47 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+lesson_id: M05B-L01
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: Write a neuron function
+  objective: 1
+  solution: |
+    def neuron(x, w, b, activation):
+        z = np.dot(w, x) + b
+        if activation == 'step':
+            return 1 if z > 0 else 0
+        if activation == 'sigmoid':
+            return 1 / (1 + np.exp(-z))
+        if activation == 'relu':
+            return max(0.0, z)
+        raise ValueError('unknown activation')
+- id: practice-1
+  level: practice
+  title: The XOR forward pass
+  objective: 2
+  solution: |
+    def step(z):
+        return (z > 0).astype(int)
+
+    X_xor = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+    W1 = np.array([[1.0, 1.0], [1.0, 1.0]])
+    b1 = np.array([-0.5, -1.5])
+    W2 = np.array([[1.0], [-1.0]])
+    b2 = np.array([-0.5])
+
+    hidden = step(X_xor @ W1 + b1)
+    outputs = step(hidden @ W2 + b2)
+- id: challenge-1
+  level: challenge
+  title: A perceptron against an MLP on two half-moons
+  objective: 3
+  solution: |
+    X_moons, y_moons = make_moons(n_samples=300, noise=0.2, random_state=0)
+    X_train, X_test, y_train, y_test = train_test_split(
+        X_moons, y_moons, test_size=0.3, random_state=0, stratify=y_moons)
+
+    perceptron = Perceptron(random_state=0).fit(X_train, y_train)
+    mlp = MLPClassifier(hidden_layer_sizes=(32, 32), max_iter=2000, random_state=0).fit(X_train, y_train)
+    perc_acc = perceptron.score(X_test, y_test)
+    mlp_acc = mlp.score(X_test, y_test)
+    n_params = sum(c.size for c in mlp.coefs_) + sum(v.size for v in mlp.intercepts_)

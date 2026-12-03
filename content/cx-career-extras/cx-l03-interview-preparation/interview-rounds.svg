@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" role="img" aria-labelledby="ir-title ir-desc">
+  <title id="ir-title">Three rounds of a junior data or ML interview and what each one checks</title>
+  <desc id="ir-desc">Three boxes from left to right. Box 1, concept round: the interviewer checks that you understand ideas such as overfitting and can say why and when they matter; answer with a definition, an example and when it matters. Box 2, coding round: the interviewer checks how you solve a small problem; clarify, write small tests, code, and explain aloud. Box 3, project round: the interviewer checks what you did and how you judge it; tell a STAR story with a number and an honest limitation. An arrow under all three boxes says: in every round, they want to hear your reasoning, not only the final answer.</desc>
+  <style>
+    .box { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .head { font-family: sans-serif; font-size: 15px; font-weight: bold; fill: #1a1a1a; }
+    .body { font-family: sans-serif; font-size: 13px; fill: #1a1a1a; }
+    .em { font-family: sans-serif; font-size: 13px; font-style: italic; fill: #1a1a1a; }
+    .arrow { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#ir-ah); }
+  </style>
+  <defs>
+    <marker id="ir-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect width="660" height="250" fill="#ffffff"/>
+  <rect x="15" y="15" width="200" height="160" rx="8" class="box"/>
+  <text x="27" y="40" class="head">1. Concept round</text>
+  <text x="27" y="64" class="em">Checks: do you understand</text>
+  <text x="27" y="81" class="em">why and when?</text>
+  <text x="27" y="108" class="body">Answer: definition,</text>
+  <text x="27" y="126" class="body">example, when it</text>
+  <text x="27" y="144" class="body">matters.</text>
+
+  <rect x="230" y="15" width="200" height="160" rx="8" class="box"/>
+  <text x="242" y="40" class="head">2. Coding round</text>
+  <text x="242" y="64" class="em">Checks: how do you</text>
+  <text x="242" y="81" class="em">solve a small problem?</text>
+  <text x="242" y="108" class="body">Clarify, write small</text>
+  <text x="242" y="126" class="body">tests, code, explain</text>
+  <text x="242" y="144" class="body">aloud.</text>
+
+  <rect x="445" y="15" width="200" height="160" rx="8" class="box"/>
+  <text x="457" y="40" class="head">3. Project round</text>
+  <text x="457" y="64" class="em">Checks: what did you do,</text>
+  <text x="457" y="81" class="em">and how do you judge it?</text>
+  <text x="457" y="108" class="body">STAR story with a</text>
+  <text x="457" y="126" class="body">number and an honest</text>
+  <text x="457" y="144" class="body">limitation.</text>
+
+  <path d="M15 200 L640 200" class="arrow"/>
+  <text x="15" y="230" class="body">In every round they want to hear your reasoning, not only the final answer.</text>
+</svg>

@@ -1,0 +1,47 @@
+# Pull-request security checks. Secret scan and privacy check block; the dependency audit is report-only
+# and never fails on network errors. No secrets are used. Actions are tag-pinned (D-021; see scripts/pin_actions.sh).
+name: security
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: tools
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - run: python -m pip install -r requirements-dev.txt
+
+      - name: Secret scan
+        run: python -m kb scan-secrets
+
+      - name: Privacy check
+        run: python -m kb privacy-check
+
+      - name: Dependency audit (report only)
+        continue-on-error: true
+        run: |
+          python -m pip install pip-audit || { echo "pip-audit unavailable" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          { echo '## pip-audit (report only)'; echo '```'
+            for f in requirements-*.txt; do echo "== $f"; pip-audit -r "$f" --no-deps --disable-pip || echo "(audit did not complete)"; done
+            echo '```'; } 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"

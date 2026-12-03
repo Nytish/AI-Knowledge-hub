@@ -1,0 +1,52 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: M07-L03
+questions:
+- id: q1
+  type: single-choice
+  prompt: Which README section tells a stranger how to reproduce your results?
+  options:
+  - Limitations
+  - Data and licence
+  - 'How to run: install steps, the exact commands, the seed and what to expect'
+  - Problem
+  answer: 2
+  explanation: A stranger needs the install steps, the exact commands and what the output should look like, so that they can get the same numbers. The other sections say what the project is for, what data it uses and where it fails; all are needed, but none of them makes the results repeatable.
+  objective: 1
+- id: q2
+  type: predict-output
+  prompt: A quick section checker looks for the text '## ' plus the name anywhere in the README. What does this code print?
+  code: |-
+    readme = "# Demo\n## Problem\ntext\n### Limitations\ntext"
+    print([name for name in ["Problem", "Results", "Limitations"] if "## " + name not in readme])
+  answer: '[''Results'']'
+  explanation: 'The text ''### Limitations'' contains ''## Limitations'' (the last two # signs and the space), so this quick check does not report Limitations as missing, although it is only a level-3 heading. A reliable checker tests whether a line starts with ''## ''.'
+  objective: 1
+- id: q3
+  type: single-choice
+  prompt: Which of these files must never be committed to a public repository?
+  options:
+  - requirements.txt
+  - LICENSE
+  - README.md
+  - .env, a file that holds an API token or password
+  answer: 3
+  explanation: Anything that has been published may have been copied, even if you delete it later. Keep secrets in environment variables or in the secret settings of your service, and list the file in .gitignore. The other three files are meant to be shared.
+  objective: 2
+- id: q4
+  type: true-false
+  prompt: 'True or false: a capstone project has to be public on GitHub to count as a portfolio project.'
+  answer: false
+  explanation: Publishing is optional. You can keep the repository private and share it only by invitation, or share a zipped copy or a PDF of the README and results. What matters is that someone you choose can read, run and judge the work.
+  objective: 2
+- id: q5
+  type: single-choice
+  prompt: Which sentence is the most honest summary of a result for a non-technical audience? (The numbers are illustrative.)
+  options:
+  - Our model proves that late deliveries can be predicted perfectly.
+  - The model is 100% accurate, so no order will ever be late.
+  - On invented test orders, the model found about 8 of every 10 late orders (illustrative); real shops may differ.
+  - The model uses gradient boosting with 200 trees.
+  answer: 2
+  explanation: The honest sentence gives one clear number, says what it was measured on and states the limit. The first two use words such as proves, perfectly, 100% and never, which no test can support, and the last one describes the method but gives the audience no result.
+  objective: 3

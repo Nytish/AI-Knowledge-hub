@@ -1,0 +1,40 @@
+# Rubric for PRJ-M07, the capstone (schemas/rubric.schema.json). Self-assessment or optional peer review.
+project_id: PRJ-M07
+tier: portfolio
+pass_threshold: 10         # out of 15
+criteria:
+  - id: problem
+    name: Problem framing, scope and data card
+    levels:
+      - {score: 0, descriptor: "No scope; the data source, licence or target are unclear."}
+      - {score: 1, descriptor: "A question and a dataset are stated, but the user, decision, success metric and out-of-scope items are missing."}
+      - {score: 2, descriptor: "A written scope (question, user, decision, success metric, out of scope) and a data card (the datasheet of M07-L01) with source, licence, size and known issues; allowed data only."}
+      - {score: 3, descriptor: "As level 2, plus leakage and other data problems are found by looking at the data, and the scope is revised or narrowed with a stated reason."}
+  - id: method
+    name: Method and correctness (no leakage)
+    levels:
+      - {score: 0, descriptor: "Test data influence training or model choice, or the notebook does not run."}
+      - {score: 1, descriptor: "Runs end to end with one model and a held-out set."}
+      - {score: 2, descriptor: "Seeded split with the test set sealed; baseline; at least three candidates from two model families compared by cross-validation inside Pipelines."}
+      - {score: 3, descriptor: "As level 2, plus a small tuning search on the training data only, the choice justified with numbers against simpler models (a gap smaller than the spread is not a win), and one single test run."}
+  - id: evaluation
+    name: Evaluation and error analysis
+    levels:
+      - {score: 0, descriptor: "A single accuracy number with no baseline."}
+      - {score: 1, descriptor: "An appropriate metric on held-out data and a baseline."}
+      - {score: 2, descriptor: "Metric explained in plain words, with the cross-validated spread; confusion matrix and per-class recall; misclassified rows listed (or the absence of errors stated)."}
+      - {score: 3, descriptor: "As level 2, plus the errors are examined for a pattern with a clear separation of what is known from what is guessed, and the uncertainty of a small test set is stated."}
+  - id: communication
+    name: Documentation, reproducibility and demo
+    levels:
+      - {score: 0, descriptor: "No README; others cannot run it."}
+      - {score: 1, descriptor: "A README says how to run the project."}
+      - {score: 2, descriptor: "README with the sections of M07-L03 (problem, data and licence, method, results with the spread, limitations, how to run) and a licence section; a model card; pinned requirements; at least one chart with alt text; the model and files kept in a project folder; runs top to bottom in a fresh session (local Jupyter or Colab)."}
+      - {score: 3, descriptor: "As level 2, plus a local demo from a saved model whose predict function validates input and warns about out-of-range values, tested with good and bad inputs; a 3-minute walkthrough (written or recorded) is ready to present."}
+  - id: responsible
+    name: Responsible practice
+    levels:
+      - {score: 0, descriptor: "Personal or unlicensed data used; no discussion of harm."}
+      - {score: 1, descriptor: "Data licence and privacy are mentioned."}
+      - {score: 2, descriptor: "Data licence recorded and followed; no personal data; intended use and not-for use written in the model card."}
+      - {score: 3, descriptor: "As level 2, plus misuse and fairness risks specific to the project are discussed, and the optional public demo (if any) exposes no private data and makes no claim beyond the evidence."}

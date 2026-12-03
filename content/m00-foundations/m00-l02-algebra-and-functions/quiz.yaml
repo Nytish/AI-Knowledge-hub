@@ -1,0 +1,39 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: "M00-L02"
+questions:
+  - id: q1
+    type: single-choice
+    prompt: "What is the value of `2 + 3 * 4`?"
+    options: ["20", "14", "24", "9"]
+    answer: 1
+    explanation: "Multiplication comes before addition: first 3 * 4 = 12, then 2 + 12 = 14. 20 is what you get if you work strictly from left to right, (2 + 3) * 4; you need brackets to mean that. 24 and 9 do not follow any of the rules."
+    objective: 1
+  - id: q2
+    type: predict-output
+    prompt: "What does this code print?"
+    code: "print(-3 ** 2)"
+    answer: "-9"
+    explanation: "In Python, the power `**` is done before the minus sign. So `-3 ** 2` means -(3 ** 2) = -(9) = -9. To square minus three, use brackets: `(-3) ** 2` is 9."
+    objective: 1
+  - id: q3
+    type: single-choice
+    prompt: "A function is given by the rule f(x) = 2 * x + 1. What is f(4)?"
+    options: ["8", "f * 4", "9", "It cannot be worked out, because we do not know the value of f."]
+    answer: 2
+    explanation: "f(4) means \"the output of the rule f when the input x is 4\". Put 4 in place of x: 2 * 4 + 1 = 9. f is not a number, so f(4) does not mean \"f times 4\". 8 forgets the + 1."
+    objective: 2
+  - id: q4
+    type: single-choice
+    prompt: "Which line is steeper: y = 3 * x + 1 or y = x + 10?"
+    options: ["y = x + 10, because 10 is bigger than 1", "y = 3 * x + 1, because its slope is 3", "They are equally steep.", "You cannot tell without drawing them."]
+    answer: 1
+    explanation: "In y = m * x + c, the slope m says how much y changes for each step of 1 in x. The first line has m = 3 (y goes up 3 per step); the second has m = 1 (y = x + 10 is the same as y = 1 * x + 10). The 10 is the intercept c: where the line starts when x is 0. It moves the line up, but does not make it steeper."
+    objective: 2
+  - id: q5
+    type: single-choice
+    prompt: "Solve 5 * x + 2 = 17. Which answer, with its check, is correct?"
+    options: ["x = 3.8, check: 5 * 3.8 + 2 = 17", "x = 15, check: 17 - 2 = 15", "x = 3.4, check: 17 / 5 = 3.4", "x = 3, check: 5 * 3 + 2 = 17"]
+    answer: 3
+    explanation: "Undo the operations in reverse order. Subtract 2 from both sides: 5 * x = 15. Divide both sides by 5: x = 3. Check by putting 3 back into the left side: 5 * 3 + 2 = 17. Correct. x = 3.8 comes from moving the 2 across without changing its sign (17 + 2 = 19); its check really gives 5 * 3.8 + 2 = 21, not 17. x = 15 forgets to divide by 5, and x = 3.4 divides before subtracting the 2."
+    objective: 3

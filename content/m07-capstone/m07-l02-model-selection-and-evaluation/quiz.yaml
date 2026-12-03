@@ -1,0 +1,55 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in notebook.ipynb and lesson.md with answers inside <details> blocks.
+lesson_id: "M07-L02"
+questions:
+  - id: q1
+    type: single-choice
+    prompt: "Why do we use the test set only once, at the very end?"
+    options:
+      - "It is too large to use more than once"
+      - "Every time we choose something because of the test score, the test set stops being unseen, so the final number becomes too optimistic"
+      - "Cross-validation already uses it"
+      - "scikit-learn forbids a second prediction on the same rows"
+    answer: 1
+    explanation: "The test set is a sealed envelope that stands in for future data. If you pick a model or a setting by its test score, the choice has already been shaped by those rows, and the score you report no longer says how the model does on data it has not influenced. Do all choosing with cross-validation on the training data, then test once."
+    objective: 2
+  - id: q2
+    type: single-choice
+    prompt: "In 5-fold cross-validation, model A scores 0.81 +/- 0.03 and model B scores 0.82 +/- 0.04 (mean +/- spread across folds). What is the fair conclusion?"
+    options:
+      - "B is clearly better, because 0.82 is higher than 0.81"
+      - "A is clearly better, because its spread is smaller"
+      - "We cannot tell them apart: the difference of 0.01 is smaller than the spread across folds, so prefer the simpler or cheaper model"
+      - "Both models are bad, because neither reaches 0.90"
+    answer: 2
+    explanation: "The scores move by 0.03 to 0.04 from fold to fold, so a gap of 0.01 is well inside that noise. With a different split the order could easily flip. When models tie, a simpler model that is easier to explain is usually the better choice. Whether 0.81 is good enough depends on the baseline and the scope, not on 0.90."
+    objective: 1
+  - id: q3
+    type: single-choice
+    prompt: "Where must a scaler go so that cross-validation does not leak information between folds?"
+    options:
+      - "Fitted on all the data before cross-validation starts"
+      - "Fitted on the test set, then applied to the training set"
+      - "Inside the Pipeline, so that it is fitted again on the training part of every fold"
+      - "It does not matter: scaling never changes a score"
+    answer: 2
+    explanation: "A scaler fitted on all rows has already seen the rows that cross-validation holds out, so the held-out scores come out slightly too good. Putting the scaler (and any imputer or encoder) in a Pipeline makes scikit-learn refit it on the training part of each fold only."
+    objective: 1
+  - id: q4
+    type: predict-output
+    prompt: "A model predicts 200 test orders. What does this code print?"
+    code: "from sklearn.metrics import confusion_matrix\n\ny_true = [1] * 30 + [0] * 170\ny_pred = [1] * 20 + [0] * 10 + [1] * 5 + [0] * 165\nprint(confusion_matrix(y_true, y_pred).sum())"
+    answer: "200"
+    explanation: "A confusion matrix counts every test row exactly once, in the cell for its true class and its predicted class, so the cells add up to the number of test rows: 200. Here it is [[165, 5], [10, 20]]: 5 on-time orders were wrongly flagged and 10 late orders were missed."
+    objective: 3
+  - id: q5
+    type: single-choice
+    prompt: "Which sentence is an honest limitation for a late-delivery model that was trained and tested on invented orders?"
+    options:
+      - "The model is accurate, so it will work in every shop"
+      - "It was trained and tested on invented orders from one generator and tested on only 200 orders, so real shops may differ and the score could move by several points"
+      - "Cross-validation was used, so there are no limitations"
+      - "Limitations only matter for beginner projects"
+    answer: 1
+    explanation: "An honest limitation says what the data was, how small the test was, and what you cannot conclude. Words such as \"will work everywhere\" or \"no limitations\" cannot be supported by any test."
+    objective: 3

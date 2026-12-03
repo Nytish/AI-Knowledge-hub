@@ -1,0 +1,95 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+# `kb test-exercises M06-L02` proves: the starter FAILS its check, and the solution PASSES.
+lesson_id: "M06-L02"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "A prompt builder"
+    objective: 1
+    solution: |
+      def build_prompt(task, examples, query, style):
+          if style not in ("zero-shot", "few-shot", "cot"):
+              raise ValueError("unknown style: " + str(style))
+          lines = [ROLE, "Task: " + task]
+          if style == "few-shot":
+              lines.append("Examples:")
+              for text, label in examples:
+                  lines.append("Text: " + text)
+                  lines.append("Answer: " + label)
+          lines.append(COT_FORMAT if style == "cot" else FORMAT)
+          lines.append("Text: " + query)
+          return "\n".join(lines)
+  - id: practice-1
+    level: practice
+    title: "A robust answer parser"
+    objective: 2
+    solution: |
+      def parse_answer(text, labels):
+          if not isinstance(text, str) or not text.strip():
+              return None
+          candidate = None
+          if text.strip().startswith("{"):
+              try:
+                  data = json.loads(text)
+              except ValueError:
+                  return None
+              if isinstance(data, dict) and isinstance(data.get("answer"), str):
+                  candidate = data["answer"]
+          else:
+              matches = re.findall(r"answer\s*:\s*([a-z]+)", text, re.IGNORECASE)
+              if matches:
+                  candidate = matches[-1]
+          if candidate is None:
+              return None
+          candidate = candidate.strip().lower()
+          return candidate if candidate in labels else None
+  - id: challenge-1
+    level: challenge
+    title: "Majority vote and a variant comparison"
+    objective: 3
+    solution: |
+      complaints = {
+          "c1": "The toilet in coach B4 has not been cleaned since the trip started.",
+          "c2": "Our train has been stopped outside the station for 90 minutes with no announcement.",
+          "c3": "I cancelled my ticket a month ago and the money has not come back.",
+          "c4": "The door of coach S2 does not close while the train is moving.",
+          "c5": "I missed my connection because the train arrived two hours late.",
+          "c6": "I was charged twice for one ticket.",
+      }
+      gold = {"c1": "cleanliness", "c2": "delay", "c3": "refund", "c4": "safety", "c5": "delay", "c6": "refund"}
+      samples = {
+          "short": {
+              "c1": ["cleanliness", "cleanliness", "safety", "cleanliness", None],
+              "c2": ["delay", "delay", "delay", "safety", "delay"],
+              "c3": ["refund", "delay", "delay", "refund", "delay"],
+              "c4": ["cleanliness", "safety", "cleanliness", None, "cleanliness"],
+              "c5": ["delay", "refund", "delay", "delay", "delay"],
+              "c6": ["refund", "refund", None, "refund", "delay"],
+          },
+          "few-shot-cot": {
+              "c1": ["cleanliness", "cleanliness", "cleanliness", "cleanliness", None],
+              "c2": ["delay", "delay", "refund", "delay", "delay"],
+              "c3": ["refund", "refund", "delay", "refund", "refund"],
+              "c4": ["safety", "safety", "cleanliness", "safety", None],
+              "c5": ["refund", "delay", "refund", "refund", "delay"],
+              "c6": ["refund", "delay", "refund", None, "delay"],
+          },
+      }
+
+      def majority_vote(answers):
+          counts = Counter(a for a in answers if a is not None)
+          if not counts:
+              return None
+          return counts.most_common(1)[0][0]
+
+      def accuracy(predictions, gold):
+          correct = sum(1 for cid, label in gold.items() if predictions.get(cid) == label)
+          return correct / len(gold)
+
+      def best_variant(samples, gold):
+          scores = {}
+          for variant, per_item in samples.items():
+              preds = {cid: majority_vote(answers) for cid, answers in per_item.items()}
+              scores[variant] = accuracy(preds, gold)
+          return max(scores, key=scores.get)

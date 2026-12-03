@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="fa-title fa-desc">
+  <title id="fa-title">Anatomy of a Matplotlib figure (schematic)</title>
+  <desc id="fa-desc">An outer rectangle labelled Figure (the whole image) contains an inner rectangle labelled Axes (one plot). Inside the Axes: a title at the top, two lines, one solid with circle markers and one dashed with square markers, and a legend box naming them. Below the Axes is the x-axis with tick labels and the x-label; on the left is the y-axis with tick labels and the y-label with its unit. Callouts name each part and the method that sets it: ax.set_title, ax.set_xlabel, ax.set_ylabel, ax.legend, ax.plot.</desc>
+  <style>
+    .fig { fill: #f2f2f2; stroke: #1a1a1a; stroke-width: 2; }
+    .axes { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .t { font: 14px sans-serif; fill: #1a1a1a; }
+    .c { font: 13px monospace; fill: #1a1a1a; }
+    .b { font: bold 15px sans-serif; fill: #1a1a1a; }
+    .l1 { stroke: #1a1a1a; stroke-width: 2.5; fill: none; }
+    .l2 { stroke: #1a1a1a; stroke-width: 2.5; fill: none; stroke-dasharray: 8 5; }
+    .ptr { stroke: #555555; stroke-width: 1.2; }
+  </style>
+  <rect width="640" height="380" fill="#ffffff"/>
+  <rect x="10" y="10" width="420" height="360" class="fig"/>
+  <text x="20" y="32" class="b">Figure (fig): the whole image</text>
+  <rect x="90" y="70" width="320" height="220" class="axes"/>
+  <text x="250" y="62" class="t" text-anchor="middle">Monthly temperature</text>
+  <!-- lines -->
+  <polyline points="100,250 150,230 200,180 250,140 300,150 350,200 400,240" class="l1"/>
+  <g fill="#1a1a1a"><circle cx="100" cy="250" r="4"/><circle cx="150" cy="230" r="4"/><circle cx="200" cy="180" r="4"/><circle cx="250" cy="140" r="4"/><circle cx="300" cy="150" r="4"/><circle cx="350" cy="200" r="4"/><circle cx="400" cy="240" r="4"/></g>
+  <polyline points="100,120 150,115 200,105 250,100 300,104 350,112 400,118" class="l2"/>
+  <g fill="#1a1a1a"><rect x="96" y="116" width="8" height="8"/><rect x="246" y="96" width="8" height="8"/><rect x="396" y="114" width="8" height="8"/></g>
+  <!-- legend -->
+  <rect x="300" y="215" width="102" height="66" fill="#ffffff" stroke="#1a1a1a"/>
+  <line x1="308" y1="235" x2="330" y2="235" class="l1"/><text x="335" y="240" class="t">Toren</text>
+  <line x1="308" y1="262" x2="330" y2="262" class="l2"/><text x="335" y="267" class="t">Port Asha</text>
+  <!-- ticks and labels -->
+  <g class="t" text-anchor="middle"><text x="100" y="308">1</text><text x="250" y="308">6</text><text x="400" y="308">12</text></g>
+  <text x="250" y="335" class="t" text-anchor="middle">Month</text>
+  <g class="t" text-anchor="end"><text x="84" y="255">0</text><text x="84" y="185">15</text><text x="84" y="115">30</text></g>
+  <text x="40" y="180" class="t" text-anchor="middle" transform="rotate(-90 40 180)">Temperature (°C)</text>
+  <text x="140" y="100" class="b">Axes (ax): one plot</text>
+  <!-- callouts -->
+  <line x1="330" y1="58" x2="445" y2="58" class="ptr"/><text x="450" y="62" class="c">ax.set_title</text>
+  <line x1="402" y1="248" x2="445" y2="160" class="ptr"/><text x="450" y="164" class="c">ax.legend</text>
+  <line x1="300" y1="150" x2="445" y2="112" class="ptr"/><text x="450" y="116" class="c">ax.plot (lines)</text>
+  <line x1="280" y1="331" x2="445" y2="331" class="ptr"/><text x="450" y="335" class="c">ax.set_xlabel</text>
+  <line x1="44" y1="260" x2="445" y2="290" class="ptr"/><text x="450" y="294" class="c">ax.set_ylabel</text>
+  <text x="450" y="210" class="c">x-axis: below</text><text x="450" y="228" class="c">y-axis: left</text>
+</svg>

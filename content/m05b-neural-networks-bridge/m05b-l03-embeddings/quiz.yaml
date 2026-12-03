@@ -1,0 +1,65 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in notebook.ipynb with answers inside <details> blocks.
+lesson_id: M05B-L03
+questions:
+- id: q1
+  type: predict-output
+  prompt: What does this code print?
+  code: 'from sklearn.metrics.pairwise import cosine_similarity
+
+    print(float(cosine_similarity([[1.0, 0.0]], [[0.0, 1.0]])[0, 0]))'
+  answer: '0.0'
+  explanation: 'The two arrows are at a right angle, so their dot product is 0 and the cosine similarity is 0: they
+    are unrelated.'
+  objective: 1
+- id: q2
+  type: single-choice
+  prompt: Two vectors point the same way, but one is twice as long as the other. What is their cosine similarity?
+  options:
+  - '0.5'
+  - '2'
+  - '0'
+  - '1'
+  answer: 3
+  explanation: Cosine similarity compares direction only. Doubling the length of a vector does not change its direction,
+    so the cosine is 1.
+  objective: 1
+- id: q3
+  type: single-choice
+  prompt: What does nn.Embedding(1000, 16) store?
+  options:
+  - A fixed dictionary of 1000 pre-trained words.
+  - A table of 1000 rows with 16 learnable numbers each, which starts random and is trained with the network.
+  - One vector of 1000 numbers for each of 16 inputs.
+  - The cosine similarity of every pair of 1000 items.
+  answer: 1
+  explanation: It is a lookup table with one 16-number row per item ID (16,000 numbers). It starts with random values
+    and only becomes meaningful through training.
+  objective: 2
+- id: q4
+  type: single-choice
+  prompt: Why is it a bad idea to feed product IDs 1, 2, 3 as plain numbers into a linear model?
+  options:
+  - Numbers are too small for the model.
+  - The model treats the IDs as ordered and evenly spaced, implying order and distances that do not exist; one-hot
+    or embeddings avoid this.
+  - Linear models cannot take integers.
+  - IDs must always be strings.
+  answer: 1
+  explanation: A plain number says product 2 is between 1 and 3, and that the step from 1 to 2 equals the step from 2 to 3. Categories have no such order,
+    so give each ID its own vector (one-hot or an embedding).
+  objective: 2
+- id: q5
+  type: single-choice
+  prompt: In the digit network, the nearest neighbour of an image of a 3 is an image of an 8. What might that say
+    about the embedding?
+  options:
+  - The labels are certainly wrong.
+  - The embedding is broken and should be thrown away.
+  - The network sees some 3s and 8s as look-alikes, so their vectors are close; that is a clue about where it may
+    make mistakes.
+  - Cosine similarity cannot compare digits.
+  answer: 2
+  explanation: Embeddings reflect what the network finds similar. Neighbours with another label usually mean look-alike
+    shapes, not an error in the data or the method; a few such cases are normal.
+  objective: 3

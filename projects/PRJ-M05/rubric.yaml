@@ -1,0 +1,40 @@
+# Rubric for PRJ-M05 (schemas/rubric.schema.json). Self-assessment or optional peer review.
+project_id: PRJ-M05
+tier: portfolio
+pass_threshold: 9          # out of 15
+criteria:
+  - id: problem
+    name: Problem framing and data understanding
+    levels:
+      - {score: 0, descriptor: "No stated purpose for the groups; features chosen without looking at the data."}
+      - {score: 1, descriptor: "A purpose is stated; features are listed but their scales and skewness are not examined."}
+      - {score: 2, descriptor: "The business question, the chosen features and the reasons for leaving columns out are written down; skewed features are identified."}
+      - {score: 3, descriptor: "As level 2, plus what the groups will be used for and how a useful grouping differs from a merely tidy one is argued from the data."}
+  - id: method
+    name: Method and correctness (no leakage)
+    levels:
+      - {score: 0, descriptor: "Raw features on very different scales are clustered, or the notebook does not run."}
+      - {score: 1, descriptor: "Features are transformed and scaled and k-means runs, with k chosen without evidence."}
+      - {score: 2, descriptor: "Transform and scale before clustering; k chosen by comparing several k with inertia and silhouette; repeated starts and a fixed seed."}
+      - {score: 3, descriptor: "As level 2, plus stability checked by refitting on subsets and comparing groupings with the adjusted Rand index; the choice of k weighs scores against usefulness."}
+  - id: evaluation
+    name: Evaluation and interpretation
+    levels:
+      - {score: 0, descriptor: "Clusters are shown but not described, or described only by their number."}
+      - {score: 1, descriptor: "Cluster sizes and mean values are shown."}
+      - {score: 2, descriptor: "Each group is profiled in original units, named from the numbers, and linked to a concrete action."}
+      - {score: 3, descriptor: "As level 2, plus the stability result is interpreted and the point that clusters have no single right answer is demonstrated (for example by a comparison with another k or method)."}
+  - id: communication
+    name: Communication and reproducibility
+    levels:
+      - {score: 0, descriptor: "No explanation; results cannot be reproduced."}
+      - {score: 1, descriptor: "Notebook runs; explanation is thin."}
+      - {score: 2, descriptor: "A README or text cells give question, data, method, profile table, actions and how to run; seeded, so results repeat."}
+      - {score: 3, descriptor: "As level 2, plus a chart or table a shop owner could read without knowing statistics, and a short list of what to try next."}
+  - id: responsible
+    name: Responsible practice
+    levels:
+      - {score: 0, descriptor: "Sensitive attributes used to group people without comment, or real personal data published."}
+      - {score: 1, descriptor: "Only synthetic data; no discussion of how segments could be misused."}
+      - {score: 2, descriptor: "Says which kinds of attribute would be (or were) left out and why; states that segments are not fixed types of people."}
+      - {score: 3, descriptor: "As level 2, plus names a concrete way segmentation could treat customers unequally and what safeguard (human review, test against a control group, opt-out) applies."}

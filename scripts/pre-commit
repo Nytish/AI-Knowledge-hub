@@ -1,0 +1,8 @@
+#!/bin/sh
+# Optional local guard: refuse commits that fail the privacy check or secret scan. Install: make install-hooks
+set -e
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+if [ -x .venv/bin/python ]; then py=.venv/bin/python; else py=python3; fi
+PYTHONPATH=tools "$py" -m kb privacy-check || { echo "pre-commit: privacy-check failed" >&2; exit 1; }
+PYTHONPATH=tools "$py" -m kb scan-secrets || { echo "pre-commit: scan-secrets failed" >&2; exit 1; }

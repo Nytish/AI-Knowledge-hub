@@ -1,0 +1,39 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in notebook.ipynb with answers inside <details> blocks.
+lesson_id: "M03-L06"
+questions:
+  - id: q1
+    type: single-choice
+    prompt: "Which order of the workflow steps is correct?"
+    options: ["split, preprocess, define the question, train, final test, evaluate", "define the question, get the data, split, preprocess, train, evaluate, final test", "get the data, train, preprocess, split, final test, evaluate", "define the question, preprocess, split, get the data, evaluate, train, final test"]
+    answer: 1
+    explanation: "You first say what you want to predict, then collect the data, then split it so that a test part stays locked away. Preprocessing and training use the training part only. You evaluate while you are still choosing, and the final test comes last, once."
+    objective: 1
+  - id: q2
+    type: single-choice
+    prompt: "Some columns of a table are numbers and some are text categories. Which scikit-learn object applies different preprocessing to different groups of columns?"
+    options: ["Pipeline", "ColumnTransformer", "cross_val_score", "train_test_split"]
+    answer: 1
+    explanation: "A ColumnTransformer takes (name, transformer, columns) triples and applies each transformer to its own columns. A Pipeline chains steps one after another, cross_val_score measures a score, and train_test_split cuts a table into parts."
+    objective: 2
+  - id: q3
+    type: predict-output
+    prompt: "What does this code print?"
+    code: "from sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\npipe = Pipeline([(\"scale\", StandardScaler()), (\"clf\", LogisticRegression())])\nprint(list(pipe.named_steps))"
+    answer: "['scale', 'clf']"
+    explanation: "named_steps is a dictionary-like object whose keys are the step names you chose, in the order of the steps. list() turns the keys into a list."
+    objective: 2
+  - id: q4
+    type: single-choice
+    prompt: "Why should you pass the whole pipeline to cross_val_score instead of scaling the data first and passing the scaled data?"
+    options: ["Because pipelines make the model more accurate", "Because then each fold learns its scaling numbers from its own training part only, so the checking part stays unseen", "Because cross_val_score cannot accept plain arrays", "Because it makes the cross-validation run in a single fold"]
+    answer: 1
+    explanation: "If you scale first, the scaler has already looked at every row, including the rows that each fold will use for checking. A pipeline repeats the fitting inside every fold on that fold's training part only. It does not make the model more accurate; it makes the score honest."
+    objective: 3
+  - id: q5
+    type: single-choice
+    prompt: "Five-fold cross-validation gives the scores 0.81, 0.79, 0.83, 0.80 and 0.82. Which summary is fair?"
+    options: ["Exactly 0.83, because that is the best fold", "About 0.81, and single folds differ from it by about 0.01 to 0.02", "0.79, the worst fold, because it is the safest number", "The score is unknown because the folds disagree"]
+    answer: 1
+    explanation: "The mean of the five scores is 0.81, and their spread (standard deviation, as `scores.std()` on a NumPy array computes it) is about 0.014. (pandas' `.std()` would give 0.016.) Reporting the mean together with the spread shows both the typical score and how stable it is. Picking the best or the worst fold hides that."
+    objective: 3

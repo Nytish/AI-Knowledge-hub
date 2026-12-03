@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="ms-title ms-desc">
+  <title id="ms-title">Choosing a model with cross-validation and testing once</title>
+  <desc id="ms-desc">All rows are first split into 80 percent training rows and 20 percent test rows. The test rows are in a closed box labelled sealed until the end. The training rows are cut into five folds. Five rows of boxes show that in each round a different fold, marked V, is held out for validation and the other four folds, marked T, are used for fitting. The five validation scores give a mean and a spread. These scores are used to compare the baseline and the candidate models and to tune one setting. Finally the chosen model is refitted on all training rows and opened against the sealed test rows exactly once, which gives the final score and the confusion matrix.</desc>
+  <style>
+    .box { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .val { fill: #8a8a8a; stroke: #1a1a1a; stroke-width: 2; }
+    .seal { fill: #d9d9d9; stroke: #1a1a1a; stroke-width: 4; stroke-dasharray: 8 4; }
+    .num { font-family: sans-serif; font-size: 14px; font-weight: bold; fill: #1a1a1a; }
+    .body { font-family: sans-serif; font-size: 12px; fill: #1a1a1a; }
+    .white { font-family: sans-serif; font-size: 13px; font-weight: bold; fill: #ffffff; text-anchor: middle; }
+    .mid { font-family: sans-serif; font-size: 13px; fill: #1a1a1a; text-anchor: middle; }
+    .arrow { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#ms-ah); }
+  </style>
+  <defs>
+    <marker id="ms-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect width="720" height="330" fill="#ffffff"/>
+  <text x="10" y="22" class="num">Training rows (80%), cut into 5 folds</text>
+  <g>
+    <rect x="10" y="34" width="70" height="30" class="val"/><text x="45" y="54" class="white">V</text>
+    <rect x="80" y="34" width="70" height="30" class="box"/><text x="115" y="54" class="mid">T</text>
+    <rect x="150" y="34" width="70" height="30" class="box"/><text x="185" y="54" class="mid">T</text>
+    <rect x="220" y="34" width="70" height="30" class="box"/><text x="255" y="54" class="mid">T</text>
+    <rect x="290" y="34" width="70" height="30" class="box"/><text x="325" y="54" class="mid">T</text>
+    <text x="372" y="54" class="body">round 1</text>
+    <rect x="10" y="70" width="70" height="30" class="box"/><text x="45" y="90" class="mid">T</text>
+    <rect x="80" y="70" width="70" height="30" class="val"/><text x="115" y="90" class="white">V</text>
+    <rect x="150" y="70" width="70" height="30" class="box"/><text x="185" y="90" class="mid">T</text>
+    <rect x="220" y="70" width="70" height="30" class="box"/><text x="255" y="90" class="mid">T</text>
+    <rect x="290" y="70" width="70" height="30" class="box"/><text x="325" y="90" class="mid">T</text>
+    <text x="372" y="90" class="body">round 2</text>
+    <rect x="10" y="106" width="70" height="30" class="box"/><text x="45" y="126" class="mid">T</text>
+    <rect x="80" y="106" width="70" height="30" class="box"/><text x="115" y="126" class="mid">T</text>
+    <rect x="150" y="106" width="70" height="30" class="val"/><text x="185" y="126" class="white">V</text>
+    <rect x="220" y="106" width="70" height="30" class="box"/><text x="255" y="126" class="mid">T</text>
+    <rect x="290" y="106" width="70" height="30" class="box"/><text x="325" y="126" class="mid">T</text>
+    <text x="372" y="126" class="body">round 3</text>
+    <rect x="10" y="142" width="70" height="30" class="box"/><text x="45" y="162" class="mid">T</text>
+    <rect x="80" y="142" width="70" height="30" class="box"/><text x="115" y="162" class="mid">T</text>
+    <rect x="150" y="142" width="70" height="30" class="box"/><text x="185" y="162" class="mid">T</text>
+    <rect x="220" y="142" width="70" height="30" class="val"/><text x="255" y="162" class="white">V</text>
+    <rect x="290" y="142" width="70" height="30" class="box"/><text x="325" y="162" class="mid">T</text>
+    <text x="372" y="162" class="body">round 4</text>
+    <rect x="10" y="178" width="70" height="30" class="box"/><text x="45" y="198" class="mid">T</text>
+    <rect x="80" y="178" width="70" height="30" class="box"/><text x="115" y="198" class="mid">T</text>
+    <rect x="150" y="178" width="70" height="30" class="box"/><text x="185" y="198" class="mid">T</text>
+    <rect x="220" y="178" width="70" height="30" class="box"/><text x="255" y="198" class="mid">T</text>
+    <rect x="290" y="178" width="70" height="30" class="val"/><text x="325" y="198" class="white">V</text>
+    <text x="372" y="198" class="body">round 5</text>
+  </g>
+  <path d="M430 120 L470 120" class="arrow"/>
+  <rect x="472" y="60" width="238" height="120" rx="8" class="box"/>
+  <text x="482" y="84" class="num">5 validation scores</text>
+  <text x="482" y="104" class="body">mean and spread for each model:</text>
+  <text x="482" y="122" class="body">baseline, candidates, each C.</text>
+  <text x="482" y="144" class="body">Choose here, with training rows</text>
+  <text x="482" y="160" class="body">only. The scaler lives in the Pipeline.</text>
+  <rect x="10" y="230" width="150" height="80" rx="8" class="seal"/>
+  <text x="85" y="258" class="mid">Test rows (20%)</text>
+  <text x="85" y="278" class="mid">SEALED until</text>
+  <text x="85" y="296" class="mid">the very end</text>
+  <path d="M590 182 L590 232 L170 270" class="arrow"/>
+  <text x="200" y="300" class="body">refit the chosen model on all training rows,</text>
+  <text x="200" y="316" class="body">then open the test rows ONCE: final score, confusion matrix</text>
+</svg>

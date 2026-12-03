@@ -1,0 +1,33 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+# `kb test-exercises M00-L05` proves: the starter FAILS its check, and the solution PASSES.
+lesson_id: "M00-L05"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "Average speed of the train"
+    objective: 1
+    solution: |
+      speed = (200 - 60) / (3 - 1)
+      unit_choice = 3
+      print(speed)
+  - id: practice-1
+    level: practice
+    title: "Shrinking h for f(x) = x ** 2 at x = 3"
+    objective: 2
+    solution: |
+      slope_h1 = ((3 + 0.1) ** 2 - 3 ** 2) / 0.1
+      slope_h2 = ((3 + 0.001) ** 2 - 3 ** 2) / 0.001
+      derivative_guess = 6
+      print(slope_h1, slope_h2)
+  - id: challenge-1
+    level: challenge
+    title: "One step of gradient descent"
+    objective: 3
+    solution: |
+      x = 1
+      step_size = 0.1
+      slope = ((x + 0.001 - 4) ** 2 - (x - 4) ** 2) / 0.001
+      direction = 1
+      x_new = x - step_size * slope
+      print(slope, x_new)

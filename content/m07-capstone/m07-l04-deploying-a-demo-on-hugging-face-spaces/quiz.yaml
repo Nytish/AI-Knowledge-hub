@@ -1,0 +1,58 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: M07-L04
+questions:
+- id: q1
+  type: single-choice
+  prompt: Why should you reload a saved model and compare its predictions with the original before you deploy?
+  options:
+  - Because loading a model makes it more accurate
+  - To check that the saved file really holds the whole model and gives the same predictions, so that a broken file shows up on your computer and not in front of users
+  - Because the file is deleted after the first load
+  - Because Spaces refuse models that were not reloaded first
+  answer: 1
+  explanation: A file can be incomplete, saved with the wrong object or incompatible with the library version. Comparing predictions on a few rows is a cheap test that the round trip works. Loading does not change the model.
+  objective: 1
+- id: q2
+  type: predict-output
+  prompt: A small demo validates its input before it predicts. What does this code print?
+  code: |-
+    def predict_price(item):
+        if "weight_kg" not in item:
+            return {"error": "missing field: weight_kg"}
+        if item["weight_kg"] <= 0:
+            return {"error": "weight_kg must be positive"}
+        return {"price": item["weight_kg"] * 2}
+
+    print(predict_price({"weight_kg": -5}))
+  answer: '{''error'': ''weight_kg must be positive''}'
+  explanation: The field is present, so the first test passes; -5 is not above zero, so the second test returns an error dictionary and the price line is never reached. A function that returns a clear message instead of crashing lets the demo show the user what to fix.
+  objective: 1
+- id: q3
+  type: single-choice
+  prompt: Which file of a Hugging Face Space holds the metadata that names the SDK and the entry file?
+  options:
+  - app.py
+  - requirements.txt
+  - README.md, in the block between the two --- lines at the top
+  - LICENSE
+  answer: 2
+  explanation: The Space settings are written as a YAML block at the top of README.md (keys such as title, sdk and app_file). app.py is the entry file that the metadata points to, requirements.txt lists the packages, and LICENSE holds the licence text. Check the current configuration reference for the exact keys, because they can change.
+  objective: 2
+- id: q4
+  type: true-false
+  prompt: 'True or false: you must publish a public demo to complete the capstone.'
+  answer: false
+  explanation: 'Publishing is optional. Running the app on your own computer (python app.py) is the main path and meets the goal: a working demo that you can show. Sharing it online is optional, and a private Space is only an option if your plan allows it.'
+  objective: 2
+- id: q5
+  type: single-choice
+  prompt: Your demo needs an access token. Where should the token go?
+  options:
+  - In app.py, because the repository is yours
+  - In the secret settings of the Space (or an environment variable on your own computer), never in the code or in a file you commit
+  - In README.md, so that visitors can find it
+  - In requirements.txt, next to the packages
+  answer: 1
+  explanation: 'Spaces can be public, and anything in the repository can be copied. The Hugging Face documentation tells you to put secrets in the Space''s settings instead of in the code. If a token was ever committed, treat it as stolen: revoke it and create a new one.'
+  objective: 3

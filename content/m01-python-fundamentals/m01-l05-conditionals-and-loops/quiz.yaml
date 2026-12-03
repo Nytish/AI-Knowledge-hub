@@ -1,0 +1,39 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: "M01-L05"
+questions:
+  - id: q1
+    type: single-choice
+    prompt: "A grading program checks `if score >= 50:` (grade \"C\"), then `elif score >= 75:` (grade \"B\"), then `elif score >= 90:` (grade \"A\"), then `else:` (\"fail\"). Which grade does `score = 95` get?"
+    options: ["grade A", "grade B", "grade C", "fail"]
+    answer: 2
+    explanation: "Python tests the conditions from the top and runs only the first branch whose condition is true. `95 >= 50` is already true, so the grade is \"C\" and the other branches are never tested. Grade A is wrong because the `>= 90` test is never reached. To fix the program, test the highest band first: `>= 90`, then `>= 75`, then `>= 50`."
+    objective: 1
+  - id: q2
+    type: predict-output
+    prompt: "What does this code print?"
+    code: "print(list(range(1, 5)))"
+    answer: "[1, 2, 3, 4]"
+    explanation: "`range(1, 5)` starts at 1 and stops *before* 5, so 5 is not included, just as the end of a slice is not included. `list()` turns the range into a list so that `print()` shows every number. For the numbers 1 to 5, write `range(1, 6)`."
+    objective: 2
+  - id: q3
+    type: single-choice
+    prompt: "This code should add up a list, but it prints only the last value: `for x in values:` with the indented body `total = 0` and then `total = total + x`, followed by `print(total)`. What is wrong?"
+    options: ["`total = 0` is inside the loop, so the total is reset to 0 on every round", "`range()` is missing, so the loop cannot see the items", "`+` cannot add numbers inside a loop", "a for loop cannot change a variable; it must be a while loop"]
+    answer: 0
+    explanation: "The line `total = 0` is indented, so it belongs to the loop body and runs on every round: each round throws away the old total. Move `total = 0` above the `for` line (no indentation) so it runs once, before the loop. A for loop can loop over a list directly without `range()`, and `+` works normally inside loops."
+    objective: 2
+  - id: q4
+    type: single-choice
+    prompt: "Each loop starts with `n = 5`. Which loop stops?"
+    options: ["`while n > 0:` with the body `n = n + 1`", "`while n > 0:` with the body `n = n - 1`", "`while n != 0:` with the body `n = n - 2`", "`while n > 0:` with the body `print(n)`"]
+    answer: 1
+    explanation: "Only B moves `n` towards making the condition false: 5, 4, 3, 2, 1, 0, and then `0 > 0` is False. A moves `n` away (6, 7, 8, ...). C changes `n` but jumps over 0 (5, 3, 1, -1, ...), so `n != 0` stays true forever. D never changes `n` at all. A, C and D are infinite loops."
+    objective: 3
+  - id: q5
+    type: single-choice
+    prompt: "What is the value of `not (3 > 2 and 1 > 2)`?"
+    options: ["True", "False", "an error, because `not` needs a variable", "None"]
+    answer: 0
+    explanation: "Work from the inside out. `3 > 2` is True and `1 > 2` is False. `and` is True only when both sides are True, so `True and False` is False. `not` turns False into True. `not` works on any True/False value, not only on variables."
+    objective: 1

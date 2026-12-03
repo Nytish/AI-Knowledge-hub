@@ -1,0 +1,43 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: "M05-L04"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "Count the fits"
+    objective: 1
+    solution: |
+
+      tiny_grid = {"a": [0.1, 1, 10], "b": [2, 4, 6, 8]}
+      n_folds = 5
+
+      n_fits = len(tiny_grid["a"]) * len(tiny_grid["b"]) * n_folds
+  - id: practice-1
+    level: practice
+    title: "Grid search over a pipeline on imbalanced loans"
+    objective: 1
+    solution: |
+
+      X_loan, y_loan = make_classification(n_samples=3000, weights=[0.95], random_state=0)
+      Xl_train, Xl_test, yl_train, yl_test = train_test_split(X_loan, y_loan, test_size=0.25, random_state=0, stratify=y_loan)
+
+      cv_l = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
+
+      loan_pipe = make_pipeline(StandardScaler(), LogisticRegression())
+      loan_search = GridSearchCV(loan_pipe, {"logisticregression__C": [0.01, 0.1, 1, 10]}, cv=cv_l, scoring="f1").fit(Xl_train, yl_train)
+      best_C = loan_search.best_params_["logisticregression__C"]
+      best_f1 = loan_search.best_score_
+  - id: challenge-1
+    level: challenge
+    title: "Weighted or not: evaluate once on the test set"
+    objective: 2
+    solution: |
+
+      recall = {}
+      f1 = {}
+      for key, weight in [("plain", None), ("balanced", "balanced")]:
+          model = make_pipeline(StandardScaler(), LogisticRegression(C=1, class_weight=weight)).fit(Xl_train, yl_train)
+          pred = model.predict(Xl_test)
+          recall[key] = recall_score(yl_test, pred)
+          f1[key] = f1_score(yl_test, pred)
+      deploy = "balanced"

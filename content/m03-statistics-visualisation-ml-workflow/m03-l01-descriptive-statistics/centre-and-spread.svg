@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="cs-title cs-desc">
+  <title id="cs-title">Seven waiting times on a number line, with the median, the mean and the IQR marked</title>
+  <desc id="cs-desc">A number line from 20 to 100 minutes. Seven dots: 22, 25, 25 (two dots stacked), 27, 30, 31 and, far to the right, 95. A dashed vertical line at 27 is labelled median 27: three dots are below it and three above. A solid vertical line at about 36.4 is labelled mean 36.4: the single value 95 pulls it to the right, so six of the seven dots are below the mean. A bracket under the line from 25 to 30.5 is labelled IQR = Q3 - Q1 = 5.5: the middle half of the values. The 95 lies far outside that bracket.</desc>
+  <style>
+    .axis { stroke: #1a1a1a; stroke-width: 2; }
+    .tick { stroke: #1a1a1a; stroke-width: 1.5; }
+    .lab { font: 15px sans-serif; fill: #1a1a1a; }
+    .big { font: bold 16px sans-serif; fill: #1a1a1a; }
+    .dot { fill: #1a1a1a; }
+    .median { stroke: #1a1a1a; stroke-width: 2.5; stroke-dasharray: 7 5; }
+    .mean { stroke: #1a1a1a; stroke-width: 2.5; }
+    .box { fill: #d9d9d9; stroke: #1a1a1a; stroke-width: 1.5; }
+  </style>
+  <rect width="640" height="300" fill="#ffffff"/>
+  <text x="20" y="28" class="big">Waiting times at one cafe (minutes)</text>
+  <!-- axis: x = 40 + (v - 20) * 7 -->
+  <line x1="40" y1="170" x2="600" y2="170" class="axis"/>
+  <g class="tick">
+    <line x1="40" y1="170" x2="40" y2="178"/><line x1="110" y1="170" x2="110" y2="178"/>
+    <line x1="180" y1="170" x2="180" y2="178"/><line x1="250" y1="170" x2="250" y2="178"/>
+    <line x1="320" y1="170" x2="320" y2="178"/><line x1="390" y1="170" x2="390" y2="178"/>
+    <line x1="460" y1="170" x2="460" y2="178"/><line x1="530" y1="170" x2="530" y2="178"/>
+    <line x1="600" y1="170" x2="600" y2="178"/>
+  </g>
+  <g class="lab" text-anchor="middle">
+    <text x="40" y="196">20</text><text x="110" y="196">30</text><text x="180" y="196">40</text>
+    <text x="250" y="196">50</text><text x="320" y="196">60</text><text x="390" y="196">70</text>
+    <text x="460" y="196">80</text><text x="530" y="196">90</text><text x="600" y="196">100</text>
+  </g>
+  <!-- dots -->
+  <circle cx="54" cy="158" r="7" class="dot"/>
+  <circle cx="75" cy="158" r="7" class="dot"/><circle cx="75" cy="142" r="7" class="dot"/>
+  <circle cx="89" cy="158" r="7" class="dot"/>
+  <circle cx="110" cy="158" r="7" class="dot"/>
+  <circle cx="117" cy="142" r="7" class="dot"/>
+  <circle cx="565" cy="158" r="7" class="dot"/>
+  <text x="565" y="132" class="lab" text-anchor="middle">95: one very slow order</text>
+  <!-- median and mean -->
+  <line x1="89" y1="60" x2="89" y2="170" class="median"/>
+  <text x="70" y="52" class="lab" text-anchor="end">median 27</text>
+  <line x1="155" y1="80" x2="155" y2="170" class="mean"/>
+  <text x="162" y="76" class="lab">mean 36.4 (pulled right by the 95)</text>
+  <!-- IQR box -->
+  <rect x="75" y="214" width="38.5" height="22" class="box"/>
+  <line x1="89" y1="214" x2="89" y2="236" class="median"/>
+  <text x="125" y="231" class="lab">IQR = Q3 - Q1 = 30.5 - 25 = 5.5 (the middle half)</text>
+  <text x="20" y="276" class="lab">Dashed line: median. Solid line: mean. Grey box: from Q1 (25) to Q3 (30.5).</text>
+</svg>

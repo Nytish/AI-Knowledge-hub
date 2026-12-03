@@ -1,0 +1,53 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). The same questions appear in lesson.md and notebook.ipynb.
+lesson_id: M04-L07
+questions:
+- id: q1
+  type: predict-output
+  prompt: 'Reading the table: rows are the true labels and columns the predicted labels. What does this code print?'
+  code: |-
+    from sklearn.metrics import confusion_matrix
+    print(confusion_matrix([1, 0, 1, 1], [1, 0, 0, 1]))
+  answer: |-
+    [[1 0]
+     [1 2]]
+  explanation: 'The true labels are 1, 0, 1, 1 and the predictions are 1, 0, 0, 1. Row 0 (actually 0): the one true 0 was predicted 0, so [1, 0]. Row 1 (actually 1): three true 1s, one predicted 0 (a miss) and two predicted 1 (caught), so [1, 2]. In order, the four numbers are TN = 1, FP = 0, FN = 1, TP = 2.'
+  objective: 1
+- id: q2
+  type: single-choice
+  prompt: Which sentence describes the precision of a loan-default model, where "default" is the positive class?
+  options:
+  - Of the borrowers the model flagged as likely to default, the share who really default
+  - Of the borrowers who really default, the share the model flagged
+  - Of all borrowers, the share the model classified correctly
+  - The share of borrowers who default
+  answer: 0
+  explanation: 'Precision looks at the flagged group: TP / (TP + FP). The second option is recall. The third is accuracy. The fourth is just the base rate of defaults.'
+  objective: 1
+- id: q3
+  type: single-choice
+  prompt: A model has 95% accuracy on data in which 5% of the borrowers default. What can you conclude?
+  options:
+  - The model is excellent, because 95% is high
+  - 'Nothing yet: a model that predicts "repays" for everyone also scores 95%, so you must check recall for the defaulters'
+  - The model finds 95% of the defaulters
+  - The model is wrong 95% of the time
+  answer: 1
+  explanation: With 95% repayers, the do-nothing baseline already reaches 95% accuracy. Accuracy alone cannot tell the two apart. Compare against the baseline and look at the recall (and precision) of the rare class.
+  objective: 2
+- id: q4
+  type: single-choice
+  prompt: You are building a screening tool for a serious illness, and a missed case is far worse than a false alarm that leads to a second test. Which metric do you prioritise, and what happens to the other when you lower the threshold to improve it? (A teaching scenario, not medical advice.)
+  options:
+  - Precision; recall will then rise
+  - Recall of the illness class; precision will usually fall because more healthy people are flagged
+  - Accuracy; nothing else changes
+  - Precision; the number of missed cases will rise
+  answer: 1
+  explanation: 'When misses are the costly mistake, prioritise recall of the positive (illness) class. Lowering the threshold flags more people: recall goes up, but more healthy people are flagged too, so precision usually falls.'
+  objective: 3
+- id: q5
+  type: true-false
+  prompt: 'True or false: if you lower the decision threshold of a probability model from 0.5 to 0.2, recall of the positive class can only stay the same or go up.'
+  answer: true
+  explanation: 'Lowering the threshold flags every borrower that was flagged before and possibly more, so no real positive that was caught is lost: recall stays the same or rises. Precision usually falls because some of the extra flags are false alarms.'
+  objective: 3

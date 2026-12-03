@@ -1,0 +1,58 @@
+/* Free AI/ML Knowledge Base: small additions on top of Material. No external resources. */
+:root { --kb-focus: #b34700; --kb-err: #b00020; --kb-ok: #0a6b2e; }
+[data-md-color-scheme="slate"] { --kb-focus: #ffb066; --kb-err: #ff9aa8; --kb-ok: #6fdc97; }
+
+/* Visible keyboard focus everywhere */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible,
+summary:focus-visible, [tabindex]:focus-visible, label.md-header__button:focus-visible {
+  outline: 3px solid var(--kb-focus); outline-offset: 2px;
+}
+
+/* Lesson pages: readable measure and no sideways page scroll on small screens */
+.md-typeset { overflow-wrap: break-word; }
+.md-typeset pre > code { overflow-x: auto; }
+.md-typeset img { height: auto; max-width: 100%; }
+.md-typeset details > summary { cursor: pointer; padding-block: .3rem; }
+.md-typeset .md-button { min-height: 44px; margin-block: .2rem; }
+
+/* In-browser exercise runner */
+.kb-runner { border: 2px solid var(--md-default-fg-color--lighter); border-radius: .4rem; padding: .2rem 1rem 1rem; margin: 1rem 0; }
+.kb-runner__title { margin-top: .6rem; }
+.kb-runner__limits { background: var(--md-code-bg-color); border-radius: .3rem; padding: .1rem 1rem; font-size: .85rem; }
+.kb-runner label { display: block; font-weight: 700; margin: 1rem 0 .25rem; font-size: .85rem; }
+.kb-runner select, .kb-runner textarea {
+  width: 100%; box-sizing: border-box; font: inherit; color: var(--md-code-fg-color); background: var(--md-code-bg-color);
+  border: 2px solid var(--md-default-fg-color--light); border-radius: .3rem; padding: .5rem;
+}
+.kb-runner textarea { font-family: var(--md-code-font-family, ui-monospace, Consolas, monospace); font-size: .85rem; min-height: 10rem; resize: vertical; tab-size: 4; }
+.kb-runner__task { margin-top: .5rem; }
+.kb-runner__buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+.kb-btn {
+  font: inherit; font-weight: 700; min-height: 44px; padding: .4rem 1rem; cursor: pointer; border-radius: .3rem;
+  border: 2px solid var(--md-typeset-a-color); background: var(--md-default-bg-color); color: var(--md-typeset-a-color);
+}
+.kb-btn--primary { background: var(--md-primary-fg-color); border-color: var(--md-primary-fg-color); color: var(--md-primary-bg-color); }
+.kb-btn:disabled { opacity: .55; cursor: not-allowed; }
+.kb-runner__status { color: var(--md-default-fg-color--light); margin: .25rem 0; }
+.kb-runner h4 { margin: .75rem 0 .25rem; }
+.kb-runner__output {
+  white-space: pre-wrap; overflow-wrap: anywhere; min-height: 4rem; padding: .5rem; border-radius: .3rem;
+  border: 2px solid var(--md-default-fg-color--light); background: var(--md-code-bg-color); color: var(--md-code-fg-color);
+  font-family: var(--md-code-font-family, ui-monospace, Consolas, monospace); font-size: .85rem;
+}
+.kb-runner__output .stderr { color: var(--kb-err); }
+.kb-runner__output .errline { display: block; font-weight: 700; color: var(--kb-err); border-left: 4px solid var(--kb-err); padding-left: .4rem; }
+.kb-runner__output .ok { font-weight: 700; color: var(--kb-ok); }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* Accessibility fixes on top of Material defaults (found with axe-core) */
+.md-tabs__link { opacity: 1; }                       /* default .7 opacity fails contrast on the header colour */
+.md-tabs__item:not(.md-tabs__item--active) .md-tabs__link { text-decoration: none; }
+.md-typeset a:not(.md-button):not(.headerlink):not(.md-footnote) { text-decoration: underline; text-underline-offset: .15em; } /* links must not rely on colour alone */
+/* code token colours with >= 4.5:1 contrast on the code background */
+[data-md-color-scheme="default"] { --md-code-hl-comment-color: #595959; --md-code-hl-operator-color: #4d4d4d; --md-code-hl-punctuation-color: #4d4d4d; }
+[data-md-color-scheme="slate"] {
+  --md-code-hl-number-color: #ff9a8d; --md-code-hl-constant-color: #b9adff; --md-code-hl-special-color: #ff9aa8;
+}
+[data-md-color-scheme="slate"] .md-typeset .md-button:not(.md-button--primary) { color: var(--md-typeset-a-color); border-color: var(--md-typeset-a-color); }

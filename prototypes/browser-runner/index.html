@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; worker-src 'self'; img-src 'self' data:">
+<title>Browser Python runner (prototype)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Run Python in your browser (prototype)</h1>
+<section class="limits" aria-labelledby="lim-h">
+<h2 id="lim-h">Limitations</h2>
+<ul>
+<li>Runs only in your browser. Your code is not sent anywhere.</li>
+<li>Python is not downloaded when this page opens. The first time you press Run it downloads about 6 MB (compressed), once; later visits use the browser cache.</li>
+<li>Standard library only in this prototype. No <code>input()</code>.</li>
+<li>Code that runs longer than <span id="secs">5</span> seconds is stopped.</li>
+</ul>
+</section>
+
+<label for="exercise">Exercise (optional)</label>
+<select id="exercise"><option value="">Free code (no check)</option></select>
+<p id="task" aria-live="polite"></p>
+
+<label for="code">Python code</label>
+<textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off">x = 5
+print(type(x).__name__)
+</textarea>
+<div class="row">
+<button id="run" class="primary" type="button">Run</button>
+<button id="check" type="button" hidden>Check my answer</button>
+<button id="stop" type="button" disabled>Stop</button>
+</div>
+<p id="status" role="status">Python is not loaded yet. Pressing Run downloads about 6 MB once (then cached).</p>
+<h2 id="out-h">Output</h2>
+<div id="output" role="log" aria-live="polite" aria-labelledby="out-h" tabindex="0"></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

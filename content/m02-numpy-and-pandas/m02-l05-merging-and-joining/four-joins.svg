@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="fj-title fj-desc">
+  <title id="fj-title">Which keys each join keeps</title>
+  <desc id="fj-desc">At the top, two small tables. The left table has the codes 101, 102, 103 and 104. The right table has the codes 101, 102, 105 and 106. Codes 101 and 102 are in both. Below, four boxes list the codes each join keeps. Inner join: 101 and 102, 2 rows. Left join: 101, 102, 103 and 104, 4 rows; 103 and 104 have no state (NaN). Right join: 101, 102, 105 and 106, 4 rows; 105 and 106 have no price (NaN). Outer join: all six codes, 6 rows.</desc>
+  <style>
+    .box { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .res { fill: #f2f2f2; stroke: #1a1a1a; stroke-width: 1.5; }
+    .t { font: 15px monospace; fill: #1a1a1a; }
+    .b { font: bold 15px monospace; fill: #1a1a1a; }
+    .h { font: bold 16px sans-serif; fill: #1a1a1a; }
+    .n { font: italic 13px sans-serif; fill: #1a1a1a; }
+  </style>
+  <rect width="720" height="360" fill="#ffffff"/>
+  <text class="h" x="120" y="26">left table</text>
+  <rect class="box" x="120" y="36" width="200" height="110"/>
+  <text class="b" x="132" y="58">code  price</text>
+  <text class="t" x="132" y="80">101   31.5   (both)</text>
+  <text class="t" x="132" y="98">102   29.0   (both)</text>
+  <text class="t" x="132" y="116">103   27.5</text>
+  <text class="t" x="132" y="134">104   30.0</text>
+  <text class="h" x="400" y="26">right table</text>
+  <rect class="box" x="400" y="36" width="200" height="110"/>
+  <text class="b" x="412" y="58">code  state</text>
+  <text class="t" x="412" y="80">101   MH   (both)</text>
+  <text class="t" x="412" y="98">102   MH   (both)</text>
+  <text class="t" x="412" y="116">105   AP</text>
+  <text class="t" x="412" y="134">106   AP</text>
+  <rect class="res" x="20" y="180" width="160" height="130"/>
+  <text class="h" x="32" y="204">inner: 2 rows</text>
+  <text class="t" x="32" y="228">101 102</text>
+  <rect class="res" x="195" y="180" width="160" height="130"/>
+  <text class="h" x="207" y="204">left: 4 rows</text>
+  <text class="t" x="207" y="228">101 102</text>
+  <text class="t" x="207" y="250">103 104</text>
+  <text class="n" x="207" y="276">state is NaN</text>
+  <text class="n" x="207" y="294">for 103, 104</text>
+  <rect class="res" x="370" y="180" width="160" height="130"/>
+  <text class="h" x="382" y="204">right: 4 rows</text>
+  <text class="t" x="382" y="228">101 102</text>
+  <text class="t" x="382" y="250">105 106</text>
+  <text class="n" x="382" y="276">price is NaN</text>
+  <text class="n" x="382" y="294">for 105, 106</text>
+  <rect class="res" x="545" y="180" width="160" height="130"/>
+  <text class="h" x="557" y="204">outer: 6 rows</text>
+  <text class="t" x="557" y="228">101 102</text>
+  <text class="t" x="557" y="250">103 104</text>
+  <text class="t" x="557" y="272">105 106</text>
+  <text class="n" x="20" y="340">MH = Maharashtra, AP = Andhra Pradesh. Each key appears once per table, so no join adds extra rows.</text>
+</svg>

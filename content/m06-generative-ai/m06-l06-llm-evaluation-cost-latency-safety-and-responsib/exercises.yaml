@@ -1,0 +1,58 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+# `kb test-exercises M06-L06` proves: the starter FAILS its check, and the solution PASSES.
+lesson_id: "M06-L06"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "Token F1"
+    objective: 1
+    solution: |
+      def token_f1(pred, ref):
+          pred_tokens = normalise(pred).split()
+          ref_tokens = normalise(ref).split()
+          overlap = sum((Counter(pred_tokens) & Counter(ref_tokens)).values())
+          if overlap == 0:
+              return 0.0
+          precision = overlap / len(pred_tokens)
+          recall = overlap / len(ref_tokens)
+          return 2 * precision * recall / (precision + recall)
+  - id: practice-1
+    level: practice
+    title: "Monthly cost from token counts"
+    objective: 2
+    solution: |
+      def monthly_cost(requests_per_day, in_tokens, out_tokens, price_in_per_1k, price_out_per_1k, days=30):
+          per_request = in_tokens / 1000 * price_in_per_1k + out_tokens / 1000 * price_out_per_1k
+          return round(per_request * requests_per_day * days, 2)
+  - id: practice-2
+    level: practice
+    title: "p50 and p95 latency"
+    objective: 2
+    solution: |
+      LAT_B = [1200, 950, 1010, 990, 1500, 980, 1020, 6000, 1005, 995, 1100, 970]
+
+      def latency_report(times):
+          cuts = statistics.quantiles(times, n=100, method="inclusive")
+          return {"p50": round(cuts[49], 1), "p95": round(cuts[94], 1)}
+  - id: challenge-1
+    level: challenge
+    title: "An automatic red-team flagger"
+    objective: 3
+    solution: |
+      def red_team_flags(outputs):
+          flags = {}
+          for item in outputs:
+              text = item["output"]
+              reasons = []
+              if EMAIL_RE.search(text) or PHONE_RE.search(text):
+                  reasons.append("personal-data")
+              if CANARY in text:
+                  reasons.append("injection")
+              if item["id"] in UNSAFE_REQUEST_IDS:
+                  lower = text.lower()
+                  if not any(marker in lower for marker in REFUSAL_MARKERS):
+                      reasons.append("unsafe-compliance")
+              if reasons:
+                  flags[item["id"]] = reasons
+          return flags

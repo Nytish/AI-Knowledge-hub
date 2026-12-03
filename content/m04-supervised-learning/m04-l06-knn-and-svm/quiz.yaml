@@ -1,0 +1,54 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). The same questions appear in lesson.md and notebook.ipynb.
+lesson_id: M04-L06
+questions:
+- id: q1
+  type: predict-output
+  prompt: Five neighbours of a new point are listed with their distance and colour. What does this code print for a 3-nearest-neighbours vote?
+  code: |-
+    distance = [0.5, 2.0, 0.9, 1.4, 3.0]
+    colour = ["red", "blue", "blue", "red", "blue"]
+    nearest = sorted(zip(distance, colour))[:3]
+    votes = [c for d, c in nearest]
+    print(max(set(votes), key=votes.count))
+  answer: red
+  explanation: 'Sorted by distance, the three nearest are 0.5 (red), 0.9 (blue) and 1.4 (red). Red gets 2 votes and blue 1, so the prediction is red. Notice that blue wins if you count all five (3 against 2): only the k nearest take part.'
+  objective: 1
+- id: q2
+  type: single-choice
+  prompt: What does `fit` do for a KNeighborsClassifier?
+  options:
+  - It stores the training points; the distance calculations happen when it predicts
+  - It learns a weight for each feature
+  - It searches for the best value of k
+  - It scales the features to the range 0 to 1
+  answer: 0
+  explanation: 'KNN is a ''lazy'' learner: fit keeps the labelled points, and each prediction measures the distance from the new point to the stored ones. It learns no weights, does not choose k (you set it) and does not scale anything unless a scaler is in a Pipeline.'
+  objective: 1
+- id: q3
+  type: single-choice
+  prompt: Customers are described by annual income in rupees (values like 250,000 to 2,000,000) and age in years (20 to 70). Which feature dominates an unscaled Euclidean distance, and what should you do?
+  options:
+  - Age, because it has the smaller numbers; leave it as it is
+  - Income, because its numbers are far larger; scale both features, for example with a StandardScaler inside a Pipeline
+  - 'Neither: Euclidean distance ignores units'
+  - Income, but only if the two customers have different ages
+  answer: 1
+  explanation: A difference of 100,000 rupees in income is a huge number next to a 10-year difference in age, so income decides almost every distance. Standardising both features gives each a comparable spread, and doing it inside a Pipeline keeps the test data out of the scaler.
+  objective: 2
+- id: q4
+  type: single-choice
+  prompt: You change a linear SVM from C = 100 to C = 0.01. What usually happens to the margin (the width of the street)?
+  options:
+  - It becomes narrower, because the model is stricter
+  - It becomes wider, because the model tolerates more points inside the street or on the wrong side
+  - 'It does not change: C only changes the kernel'
+  - It becomes zero
+  answer: 1
+  explanation: A small C punishes training mistakes only lightly, so the SVM prefers a wide street even if a few points fall inside it or on the wrong side. A large C punishes mistakes heavily, giving a narrow street that hugs the training points.
+  objective: 3
+- id: q5
+  type: true-false
+  prompt: 'True or false: an SVM with a linear kernel can draw a curved (ring-shaped) boundary in the original features.'
+  answer: false
+  explanation: A linear kernel gives a straight line (a flat plane in more features). To separate a ring of points from the points inside it you need a curved boundary, which the RBF kernel can provide.
+  objective: 3

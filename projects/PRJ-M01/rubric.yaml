@@ -1,0 +1,60 @@
+# Self-assessment rubric (schemas/rubric.schema.json). Score each criterion 0-3; pass at the threshold.
+project_id: PRJ-M01
+tier: guided
+pass_threshold: 9
+criteria:
+- id: parsing
+  name: Parsing and validation
+  levels:
+  - score: 0
+    descriptor: parse_line does not pass its check, or accepts clearly invalid lines.
+  - score: 1
+    descriptor: Valid lines parse; some invalid lines (wrong date, unknown category, non-positive amount) are refused.
+  - score: 2
+    descriptor: All required rules pass the milestone check, with clear error messages.
+  - score: 3
+    descriptor: As level 2, and you can explain why float() accepts words like 'nan' and how your code guards against it.
+- id: robustness
+  name: Error handling and robustness
+  levels:
+  - score: 0
+    descriptor: Bad input crashes the program or silently corrupts the data.
+  - score: 1
+    descriptor: Most bad input is handled; a few cases (empty list, empty line) still crash.
+  - score: 2
+    descriptor: Bad lines, empty lists and missing files are handled without crashing; corrupt files are reported, not hidden.
+  - score: 3
+    descriptor: As level 2, plus you wrote your own extra tests for edge cases and can describe what each one protects against.
+- id: functions
+  name: Functions and structure
+  levels:
+  - score: 0
+    descriptor: Code is copy-pasted or one long block; functions depend on global state.
+  - score: 1
+    descriptor: Separate functions exist but several do more than one job or rely on globals.
+  - score: 2
+    descriptor: Each function has one clear job, takes its input as parameters and returns a result; names are meaningful.
+  - score: 3
+    descriptor: As level 2, with short docstrings and small reusable helpers instead of repeated code.
+- id: cli
+  name: Report and command loop
+  levels:
+  - score: 0
+    descriptor: Report or commands do not match the specification.
+  - score: 1
+    descriptor: Report is correct; the command loop works for the happy path only.
+  - score: 2
+    descriptor: Report format, command table, quit and unknown commands all match the specification.
+  - score: 3
+    descriptor: As level 2, and you extended the program with one command or format of your own.
+- id: communication
+  name: README and reflection
+  levels:
+  - score: 0
+    descriptor: No README notes.
+  - score: 1
+    descriptor: README says what the program does but not how to run it or what is missing.
+  - score: 2
+    descriptor: README explains purpose, how to run it, and at least one honest limitation.
+  - score: 3
+    descriptor: As level 2, with a short example session and a concrete plan for the next improvement.

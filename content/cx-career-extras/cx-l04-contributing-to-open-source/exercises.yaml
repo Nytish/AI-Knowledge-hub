@@ -1,0 +1,93 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: CX-L04
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: Pick suitable first issues
+  objective: 1
+  solution: |
+    issues = [
+        {"id": 11, "title": "Typo in the README", "labels": ["good first issue", "documentation"], "size": "small", "days_since_activity": 4},
+        {"id": 12, "title": "Rewrite the plotting module", "labels": ["enhancement"], "size": "large", "days_since_activity": 2},
+        {"id": 13, "title": "Add an example for Hindi input", "labels": ["good first issue", "documentation"], "size": "small", "days_since_activity": 120},
+        {"id": 14, "title": "Clarify an error message", "labels": ["good first issue"], "size": "medium", "days_since_activity": 9},
+        {"id": 15, "title": "Docstring for moving_average", "labels": ["Good First Issue"], "size": "small", "days_since_activity": 30},
+        {"id": 16, "title": "Crash on an empty file", "labels": ["bug"], "size": "small", "days_since_activity": 1},
+    ]
+
+    def pick_first_issues(issues):
+        picked = []
+        for issue in issues:
+            labels = [label.lower() for label in issue["labels"]]
+            if "good first issue" in labels and issue["size"] == "small" and issue["days_since_activity"] <= 30:
+                picked.append(issue["id"])
+        return picked
+
+    print(pick_first_issues(issues))
+- id: practice-1
+  level: practice
+  title: Write a reproducible bug report
+  objective: 2
+  solution: |
+    def check_report(text):
+        """Return a list of problems in a bug report (an empty list means it passes)."""
+        problems = []
+        lines = text.split("\n")
+        for name in ["Steps to reproduce", "Expected", "Actual", "Version"]:
+            starts = [i for i, line in enumerate(lines) if line.strip().lower() == "## " + name.lower()]
+            if not starts:
+                problems.append("missing section: " + name)
+                continue
+            body = []
+            for line in lines[starts[0] + 1:]:
+                if line.startswith("## "):
+                    break
+                if line.strip():
+                    body.append(line.strip())
+            if not body:
+                problems.append("empty section: " + name)
+        if "```" not in text:
+            problems.append("no code block")
+        return problems
+
+    def moving_average(values, window):
+        """Average of every run of `window` neighbouring values."""
+        return [sum(values[i:i + window]) / window for i in range(len(values) - window)]
+
+    # Run the function on a short list and look at the result before you write the report:
+    print(moving_average([2, 4, 6, 8], 2))
+
+    my_report = """## Summary
+    moving_average leaves out the last window of values.
+
+    ## Steps to reproduce
+    ```python
+    print(moving_average([2, 4, 6, 8], 2))
+    ```
+
+    ## Expected
+    [3.0, 5.0, 7.0]: three averages, one for each run of two neighbouring values.
+
+    ## Actual
+    [3.0, 5.0]: the last average is missing.
+
+    ## Version
+    Python 3.12 on Linux; moving_average from the CX-L04 notebook.
+    """
+    print(check_report(my_report))
+- id: challenge-1
+  level: challenge
+  title: Fix the bug and write a test that detects it
+  objective: 3
+  solution: |
+    def moving_average(values, window):
+        """Average of every run of `window` neighbouring values."""
+        return [sum(values[i:i + window]) / window for i in range(len(values) - window + 1)]
+
+    def test_moving_average_edge(func):
+        assert func([1, 2, 3, 4, 5], 5) == [3.0], "a window as long as the list gives exactly one average"
+        assert func([4, 8], 2) == [6.0], "a list with exactly one window"
+
+    test_moving_average_edge(moving_average)
+    print("test passed")

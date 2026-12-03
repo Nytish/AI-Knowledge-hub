@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="rs-title rs-desc">
+  <title id="rs-title">The railway database: two tables linked by station code</title>
+  <desc id="rs-desc">Two tables. On the left, train_runs with five columns: train_no (integer), origin (text), destination (text), run_date (text) and delay_min (integer); 400 rows. On the right, stations with three columns: code (text), name (text) and state (text); 12 rows. An arrow goes from origin in train_runs to code in stations, labelled "JOIN ON origin = code". A second, dashed arrow goes from destination to code. Each run points to the station it starts from, and that station row tells its state.</desc>
+  <style>
+    .box { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .head { fill: #e6e6e6; stroke: #1a1a1a; stroke-width: 2; }
+    .t { font: 15px monospace; fill: #1a1a1a; }
+    .b { font: bold 16px monospace; fill: #1a1a1a; }
+    .n { font: italic 13px sans-serif; fill: #1a1a1a; }
+    .arrow { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#rs-ah); }
+    .dashed { stroke: #1a1a1a; stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; marker-end: url(#rs-ah); }
+  </style>
+  <defs>
+    <marker id="rs-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect width="720" height="300" fill="#ffffff"/>
+  <rect class="head" x="30" y="30" width="250" height="34"/>
+  <text class="b" x="42" y="53">train_runs (400 rows)</text>
+  <rect class="box" x="30" y="64" width="250" height="150"/>
+  <text class="t" x="42" y="90">train_no     INTEGER</text>
+  <text class="t" x="42" y="118">origin       TEXT</text>
+  <text class="t" x="42" y="146">destination  TEXT</text>
+  <text class="t" x="42" y="174">run_date     TEXT</text>
+  <text class="t" x="42" y="202">delay_min    INTEGER</text>
+  <rect class="head" x="460" y="30" width="230" height="34"/>
+  <text class="b" x="472" y="53">stations (12 rows)</text>
+  <rect class="box" x="460" y="64" width="230" height="94"/>
+  <text class="t" x="472" y="90">code   TEXT</text>
+  <text class="t" x="472" y="118">name   TEXT</text>
+  <text class="t" x="472" y="146">state  TEXT</text>
+  <path class="arrow" d="M200,113 C330,113 350,85 455,85"/>
+  <text class="n" x="300" y="78">JOIN ON origin = code</text>
+  <path class="dashed" d="M220,141 C340,150 380,100 455,92"/>
+  <text class="n" x="290" y="190">destination also points to a code</text>
+  <text class="n" x="30" y="260">Each run starts at one station; that station's row says which state it is in.</text>
+</svg>

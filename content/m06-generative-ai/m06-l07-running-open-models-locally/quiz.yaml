@@ -1,0 +1,50 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in notebook.ipynb and lesson.md with answers inside <details> blocks.
+lesson_id: "M06-L07"
+questions:
+  - id: q1
+    type: predict-output
+    prompt: "A model has 13 billion parameters, stored at 4 bits per weight. What does this code print (the weights in GB)?"
+    code: "params_billion = 13\nbits_per_weight = 4\nprint(params_billion * bits_per_weight / 8)"
+    answer: "6.5"
+    explanation: "13 billion weights x 4 bits = 52 billion bits; divided by 8 that is 6.5 billion bytes, which is 6.5 GB. That is only the weights: the KV cache, the runtime and the rest of the computer need memory too, so a 13-billion-parameter model at 4 bits does not fit comfortably on an 8 GB laptop."
+    objective: 1
+  - id: q2
+    type: single-choice
+    prompt: "A model's weights fit in memory with 1 GB to spare. When you paste a long document, it runs out of memory. What is the most likely reason?"
+    options:
+      - "The weights become bigger when the input is longer"
+      - "Quantisation switches itself off for long inputs"
+      - "The KV cache grows with the number of tokens in the input and reply, and needs extra memory"
+      - "The model downloads extra weights for long documents"
+    answer: 2
+    explanation: "While it generates text, the model keeps keys and values for every token so far (the KV cache). Its size grows with the context length, so a long document can need several extra gigabytes. The weights themselves stay the same size, quantisation does not switch off, and nothing is downloaded during a run. Fixes: a shorter input, a smaller context setting, or a smaller model."
+    objective: 1
+  - id: q3
+    type: single-choice
+    prompt: "What is GGUF?"
+    options:
+      - "A file format that stores a model's weights (often quantised) together with metadata, used by llama.cpp and tools built on it"
+      - "A licence that allows any use of open models"
+      - "A brand of graphics card for running models"
+      - "A hosted API for calling models in the cloud"
+    answer: 0
+    explanation: "GGUF is a single-file format for model weights plus information such as the tokenizer and settings, designed for llama.cpp and used by tools such as Ollama. A GGUF file can hold weights at different precisions, for example 16-bit or 4-bit. It is not a licence: each model keeps its own licence, which you must still read. It is not hardware and not a cloud service."
+    objective: 2
+  - id: q4
+    type: true-false
+    prompt: "True or false: if a model's weights can be downloaded for free (open weights), you may use it for any purpose."
+    answer: false
+    explanation: "Open weights only means that the weights are available. Each model has its own licence, which may forbid some uses (for example certain commercial or high-risk uses), require attribution, or add other conditions. Read the licence and the model card before you use a model, especially for anything you share or sell."
+    objective: 2
+  - id: q5
+    type: single-choice
+    prompt: "Your program calls a local model server, but the server is not running. What should the client code do?"
+    options:
+      - "Retry forever until the server starts"
+      - "Catch the connection error and return a clear message that says how to start the server"
+      - "Crash with a long traceback, so the user sees the details"
+      - "Return an empty string, so the program can continue"
+    answer: 1
+    explanation: "A clear fallback message tells the user what went wrong and what to do (start the app or the server), and the rest of the program keeps working. Retrying forever hangs the program; a traceback confuses non-programmers; an empty string hides the problem and looks like a real (empty) answer."
+    objective: 3

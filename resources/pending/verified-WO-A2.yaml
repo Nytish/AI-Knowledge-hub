@@ -1,0 +1,1262 @@
+# Verified catalogue entries for WO-A2 (work order WO-R1b). Not integrated into resources/catalogue.yaml; the orchestrator integrates.
+- id: RES-NUMPY-BROADCASTING
+  title: 'NumPy user guide: Broadcasting'
+  provider: NumPy Developers
+  url: https://numpy.org/doc/stable/user/basics.broadcasting.html
+  kind: documentation
+  topics:
+  - numpy
+  - broadcasting
+  - vectorization
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://numpy.org/doc/stable/license.html
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M02-L01
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "Broadcasting — NumPy v2.5 Manual", h1 "Broadcasting",
+    first h2: General broadcasting rules; Broadcastable arrays; A practical example: vector quantization. No sign-in
+    or paywall seen; no account needed to read. NumPy docs licence page https://numpy.org/doc/stable/license.html
+    (HTTP 200, h1-less page titled "NumPy license") reads: "Copyright (c) 2005-2025, NumPy Developers. All rights
+    reserved. Redistribution and use in source and binary forms, with or without modification, are permitted provided
+    that the following conditions are met" (BSD 3-clause text). Page footer link "NumPy license" and "© Copyright
+    2008-2026, NumPy Developers." The licence page does not name documentation explicitly, so reuse stays link-only.
+    Screenshot: docs/phase1/verification/screenshots/r1b/RES-NUMPY-BROADCASTING.png.'
+  notes: licence BSD-3-Clause (repository licence, as for RES-NUMPY-DOCS); link-only.
+- id: RES-NUMPY-INDEXING
+  title: 'NumPy user guide: Indexing on ndarrays'
+  provider: NumPy Developers
+  url: https://numpy.org/doc/stable/user/basics.indexing.html
+  kind: documentation
+  topics:
+  - numpy
+  - indexing
+  - boolean-masks
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://numpy.org/doc/stable/license.html
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M02-L01
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "Indexing on ndarrays — NumPy v2.5 Manual",
+    h1 "Indexing on ndarrays", first h2: Basic indexing; Advanced indexing; Field access; Flat iterator indexing;
+    Assigning values to indexed arrays; Dealing with variable numbers of indices within programs; Detailed notes.
+    No sign-in or paywall seen; no account needed to read. NumPy docs licence page https://numpy.org/doc/stable/license.html
+    (HTTP 200, h1-less page titled "NumPy license") reads: "Copyright (c) 2005-2025, NumPy Developers. All rights
+    reserved. Redistribution and use in source and binary forms, with or without modification, are permitted provided
+    that the following conditions are met" (BSD 3-clause text). Page footer link "NumPy license" and "© Copyright
+    2008-2026, NumPy Developers." The licence page does not name documentation explicitly, so reuse stays link-only.
+    Screenshot: docs/phase1/verification/screenshots/r1b/RES-NUMPY-INDEXING.png.'
+  notes: licence BSD-3-Clause (repository licence); link-only. Page goes deeper than the lesson; point learners
+    to the basic-slicing and boolean-indexing sections.
+- id: RES-PANDAS-INTRO-TABLES
+  title: 'pandas getting started tutorials: What kind of data does pandas handle?'
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/getting_started/intro_tutorials/01_table_oriented.html
+  kind: documentation
+  topics:
+  - pandas
+  - dataframes
+  - series
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/pandas-dev/pandas/blob/main/LICENSE
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M02-L02
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "What kind of data does pandas handle? — pandas
+    3.1.1 documentation", h1 "What kind of data does pandas handle?", first h2: pandas data table representation;
+    Each column in a DataFrame is a Series; Do something with a DataFrame or Series. No sign-in or paywall seen;
+    no account needed to read. Live docs page footer carries only "© 2026, pandas via NumFOCUS, Inc." and no licence
+    statement or licence link (checked footer and pandas.pydata.org/about/citing.html). Repository licence observed
+    via https://raw.githubusercontent.com/pandas-dev/pandas/main/LICENSE (HTTP 200): "BSD 3-Clause License ... Copyright
+    (c) 2011-2026, Open source contributors." The docs site itself states no licence; the licence evidence is the
+    repository licence (same precedent as RES-PYDOCS-TUTORIAL-INTRO), so a human may want to confirm it covers the
+    docs. Screenshot: docs/phase1/verification/screenshots/r1b/RES-PANDAS-INTRO-TABLES.png.'
+  notes: licence BSD-3-Clause (repository licence, as for RES-PANDAS-DOCS); link-only.
+- id: RES-PANDAS-INTRO-READ-WRITE
+  title: 'pandas getting started tutorials: How do I read and write tabular data?'
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/getting_started/intro_tutorials/02_read_write.html
+  kind: documentation
+  topics:
+  - pandas
+  - read_csv
+  - dtypes
+  - inspection
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/pandas-dev/pandas/blob/main/LICENSE
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M02-L02
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "How do I read and write tabular data? — pandas
+    3.1.1 documentation", h1 "How do I read and write tabular data?", first h2: none. No sign-in or paywall seen;
+    no account needed to read. Live docs page footer carries only "© 2026, pandas via NumFOCUS, Inc." and no licence
+    statement or licence link (checked footer and pandas.pydata.org/about/citing.html). Repository licence observed
+    via https://raw.githubusercontent.com/pandas-dev/pandas/main/LICENSE (HTTP 200): "BSD 3-Clause License ... Copyright
+    (c) 2011-2026, Open source contributors." The docs site itself states no licence; the licence evidence is the
+    repository licence (same precedent as RES-PYDOCS-TUTORIAL-INTRO), so a human may want to confirm it covers the
+    docs. Screenshot: docs/phase1/verification/screenshots/r1b/RES-PANDAS-INTRO-READ-WRITE.png.'
+  notes: licence BSD-3-Clause; link-only. The page reads a CSV from the pandas repository data folder; our notebook
+    does not download anything (D-050).
+- id: RES-PANDAS-MISSING-DATA
+  title: 'pandas user guide: Working with missing data'
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/user_guide/missing_data.html
+  kind: documentation
+  topics:
+  - pandas
+  - missing-values
+  - data-cleaning
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/pandas-dev/pandas/blob/main/LICENSE
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M02-L03
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "Working with missing data — pandas 3.1.1 documentation",
+    h1 "Working with missing data", first h2: Values considered “missing”; NA semantics; Inserting missing data;
+    Calculations with missing data; Dropping missing data; Filling missing data. No sign-in or paywall seen; no
+    account needed to read. Live docs page footer carries only "© 2026, pandas via NumFOCUS, Inc." and no licence
+    statement or licence link (checked footer and pandas.pydata.org/about/citing.html). Repository licence observed
+    via https://raw.githubusercontent.com/pandas-dev/pandas/main/LICENSE (HTTP 200): "BSD 3-Clause License ... Copyright
+    (c) 2011-2026, Open source contributors." The docs site itself states no licence; the licence evidence is the
+    repository licence (same precedent as RES-PYDOCS-TUTORIAL-INTRO), so a human may want to confirm it covers the
+    docs. Screenshot: docs/phase1/verification/screenshots/r1b/RES-PANDAS-MISSING-DATA.png.'
+  notes: licence BSD-3-Clause; link-only. Documents pandas 3.x behaviour; check wording against the Colab pandas
+    version.
+- id: RES-PANDAS-INTRO-SUBSET
+  title: 'pandas getting started tutorials: How do I select a subset of a DataFrame?'
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/getting_started/intro_tutorials/03_subset_data.html
+  kind: documentation
+  topics:
+  - pandas
+  - filtering
+  - boolean-masks
+  - loc
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/pandas-dev/pandas/blob/main/LICENSE
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M02-L03
+  - M02-L04
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "How do I select a subset of a DataFrame? —
+    pandas 3.1.1 documentation", h1 "How do I select a subset of a DataFrame?", first h2: How do I select specific
+    columns from a DataFrame?; How do I filter specific rows from a DataFrame?; How do I select specific rows and
+    columns from a DataFrame?. No sign-in or paywall seen; no account needed to read. Live docs page footer carries
+    only "© 2026, pandas via NumFOCUS, Inc." and no licence statement or licence link (checked footer and pandas.pydata.org/about/citing.html).
+    Repository licence observed via https://raw.githubusercontent.com/pandas-dev/pandas/main/LICENSE (HTTP 200):
+    "BSD 3-Clause License ... Copyright (c) 2011-2026, Open source contributors." The docs site itself states no
+    licence; the licence evidence is the repository licence (same precedent as RES-PYDOCS-TUTORIAL-INTRO), so a
+    human may want to confirm it covers the docs. Screenshot: docs/phase1/verification/screenshots/r1b/RES-PANDAS-INTRO-SUBSET.png.'
+  notes: licence BSD-3-Clause; link-only.
+- id: RES-PANDAS-GROUPBY
+  title: 'pandas user guide: Group by: split-apply-combine'
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/user_guide/groupby.html
+  kind: documentation
+  topics:
+  - pandas
+  - groupby
+  - aggregation
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/pandas-dev/pandas/blob/main/LICENSE
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M02-L04
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "Group by: split-apply-combine — pandas 3.1.1
+    documentation", h1 "Group by: split-apply-combine", first h2: Splitting an object into groups; Iterating through
+    groups; Selecting a group; Aggregation; Transformation; Filtration; Flexible apply; Numba accelerated routines;
+    Other useful features; Examples. No sign-in or paywall seen; no account needed to read. Live docs page footer
+    carries only "© 2026, pandas via NumFOCUS, Inc." and no licence statement or licence link (checked footer and
+    pandas.pydata.org/about/citing.html). Repository licence observed via https://raw.githubusercontent.com/pandas-dev/pandas/main/LICENSE
+    (HTTP 200): "BSD 3-Clause License ... Copyright (c) 2011-2026, Open source contributors." The docs site itself
+    states no licence; the licence evidence is the repository licence (same precedent as RES-PYDOCS-TUTORIAL-INTRO),
+    so a human may want to confirm it covers the docs. Screenshot: docs/phase1/verification/screenshots/r1b/RES-PANDAS-GROUPBY.png.'
+  notes: licence BSD-3-Clause; link-only. Long reference page; point learners to the split-apply-combine introduction
+    and aggregation sections.
+- id: RES-PANDAS-INTRO-COMBINE
+  title: 'pandas getting started tutorials: How to combine data from multiple tables'
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/getting_started/intro_tutorials/08_combine_dataframes.html
+  kind: documentation
+  topics:
+  - pandas
+  - merge
+  - concat
+  - joins
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/pandas-dev/pandas/blob/main/LICENSE
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M02-L05
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "How to combine data from multiple tables —
+    pandas 3.1.1 documentation", h1 "How to combine data from multiple tables", first h2: Concatenating objects;
+    Join tables using a common identifier. No sign-in or paywall seen; no account needed to read. Live docs page
+    footer carries only "© 2026, pandas via NumFOCUS, Inc." and no licence statement or licence link (checked footer
+    and pandas.pydata.org/about/citing.html). Repository licence observed via https://raw.githubusercontent.com/pandas-dev/pandas/main/LICENSE
+    (HTTP 200): "BSD 3-Clause License ... Copyright (c) 2011-2026, Open source contributors." The docs site itself
+    states no licence; the licence evidence is the repository licence (same precedent as RES-PYDOCS-TUTORIAL-INTRO),
+    so a human may want to confirm it covers the docs. Screenshot: docs/phase1/verification/screenshots/r1b/RES-PANDAS-INTRO-COMBINE.png.'
+  notes: licence BSD-3-Clause; link-only.
+- id: RES-PANDAS-MERGING
+  title: 'pandas user guide: Merge, join, concatenate and compare'
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/user_guide/merging.html
+  kind: documentation
+  topics:
+  - pandas
+  - merge
+  - joins
+  - validate
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/pandas-dev/pandas/blob/main/LICENSE
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M02-L05
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "Merge, join, concatenate and compare — pandas
+    3.1.1 documentation", h1 "Merge, join, concatenate and compare", first h2: concat(); merge(); DataFrame.join();
+    merge_ordered(); merge_asof(); compare(). No sign-in or paywall seen; no account needed to read. Live docs page
+    footer carries only "© 2026, pandas via NumFOCUS, Inc." and no licence statement or licence link (checked footer
+    and pandas.pydata.org/about/citing.html). Repository licence observed via https://raw.githubusercontent.com/pandas-dev/pandas/main/LICENSE
+    (HTTP 200): "BSD 3-Clause License ... Copyright (c) 2011-2026, Open source contributors." The docs site itself
+    states no licence; the licence evidence is the repository licence (same precedent as RES-PYDOCS-TUTORIAL-INTRO),
+    so a human may want to confirm it covers the docs. Screenshot: docs/phase1/verification/screenshots/r1b/RES-PANDAS-MERGING.png.'
+  notes: licence BSD-3-Clause; link-only.
+- id: RES-PYDOCS-SQLITE3
+  title: 'Python documentation: sqlite3 -- DB-API 2.0 interface for SQLite databases'
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/library/sqlite3.html
+  kind: documentation
+  topics:
+  - sql
+  - sqlite
+  - python-stdlib
+  - placeholders
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: PSF-2.0
+  license_url: https://docs.python.org/3/license.html
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M02-L06
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "sqlite3 — DB-API 2.0 interface for SQLite
+    databases — Python 3.15.2 documentation", h1 "sqlite3 — DB-API 2.0 interface for SQLite databases", first h2:
+    Tutorial; Reference; How-to guides; Explanation. No sign-in or paywall seen; no account needed to read. Footer,
+    verbatim: "© Copyright 2001 Python Software Foundation. This page is licensed under the Python Software Foundation
+    License Version 2. Examples, recipes, and other code in the documentation are additionally licensed under the
+    Zero Clause BSD License." Screenshot: docs/phase1/verification/screenshots/r1b/RES-PYDOCS-SQLITE3.png.'
+  notes: licence PSF-2.0 for documentation (as for RES-PYDOCS-TUTORIAL-INTRO); point learners to the tutorial section
+    and the placeholders (SQL injection) section.
+- id: RES-SQLITE-SELECT
+  title: 'SQLite documentation: SELECT'
+  provider: SQLite project
+  url: https://www.sqlite.org/lang_select.html
+  kind: documentation
+  topics:
+  - sql
+  - sqlite
+  - select
+  - group-by
+  - joins
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: custom:SQLite-public-domain
+  license_url: https://www.sqlite.org/copyright.html
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M02-L06
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "SELECT", h1 "1. Overview", first h2: 2.1.
+    Determination of input data (FROM clause processing); 2.2. Special handling of CROSS JOIN.; 2.3. WHERE clause
+    filtering.; 2.4. Generation of the set of result rows; 2.5. Bare columns in an aggregate query; 2.6. Removal
+    of duplicate rows (DISTINCT processing); 9.1. Strange JOIN names; 9.2. Flexible join syntax; 9.3. Precedence
+    of comma-joins and CROSS JOIN. No sign-in or paywall seen; no account needed to read. https://www.sqlite.org/copyright.html
+    (HTTP 200, h1 "SQLite Is Public Domain"), verbatim: "All of the code and documentation in SQLite has been dedicated
+    to the public domain by the authors." and "Anyone is free to copy, modify, publish, use, compile, sell, or distribute
+    the original SQLite code, either in source code form or as a compiled binary, for any purpose, commercial or
+    non-commercial, and by any means." The statement covers the deliverable code and documentation; link-only kept
+    because only linking is planned. Screenshot: docs/phase1/verification/screenshots/r1b/RES-SQLITE-SELECT.png.'
+  notes: licence public domain (SQLite states its code and documentation are public domain; to be verified on sqlite.org/copyright.html).
+    Reference-style page with syntax diagrams; the diagrams need their text alternative (the grammar) for screen-reader
+    users.
+- id: RES-PANDAS-COMPARISON-SQL
+  title: 'pandas documentation: Comparison with SQL'
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html
+  kind: documentation
+  topics:
+  - pandas
+  - sql
+  - groupby
+  - merge
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/pandas-dev/pandas/blob/main/LICENSE
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M02-L06
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "Comparison with SQL — pandas 3.1.1 documentation",
+    h1 "Comparison with SQL", first h2: Copies vs. in place operations; SELECT; WHERE; GROUP BY; JOIN; UNION; LIMIT;
+    pandas equivalents for some SQL analytic and aggregate functions; UPDATE; DELETE. No sign-in or paywall seen;
+    no account needed to read. Live docs page footer carries only "© 2026, pandas via NumFOCUS, Inc." and no licence
+    statement or licence link (checked footer and pandas.pydata.org/about/citing.html). Repository licence observed
+    via https://raw.githubusercontent.com/pandas-dev/pandas/main/LICENSE (HTTP 200): "BSD 3-Clause License ... Copyright
+    (c) 2011-2026, Open source contributors." The docs site itself states no licence; the licence evidence is the
+    repository licence (same precedent as RES-PYDOCS-TUTORIAL-INTRO), so a human may want to confirm it covers the
+    docs. Screenshot: docs/phase1/verification/screenshots/r1b/RES-PANDAS-COMPARISON-SQL.png.'
+  notes: licence BSD-3-Clause; link-only. Bridges M02-L04/L05 (pandas) and M02-L06 (SQL).
+- id: RES-PANDAS-INTRO-STATS
+  title: 'pandas getting started tutorials: How to calculate summary statistics'
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/getting_started/intro_tutorials/06_calculate_statistics.html
+  kind: documentation
+  topics:
+  - pandas
+  - descriptive-statistics
+  - describe
+  - groupby
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/pandas-dev/pandas/blob/main/LICENSE
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M03-L01
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "How to calculate summary statistics — pandas
+    3.1.1 documentation", h1 "How to calculate summary statistics", first h2: Aggregating statistics; Aggregating
+    statistics grouped by category; Count number of records by category. No sign-in or paywall seen; no account
+    needed to read. Live docs page footer carries only "© 2026, pandas via NumFOCUS, Inc." and no licence statement
+    or licence link (checked footer and pandas.pydata.org/about/citing.html). Repository licence observed via https://raw.githubusercontent.com/pandas-dev/pandas/main/LICENSE
+    (HTTP 200): "BSD 3-Clause License ... Copyright (c) 2011-2026, Open source contributors." The docs site itself
+    states no licence; the licence evidence is the repository licence (same precedent as RES-PYDOCS-TUTORIAL-INTRO),
+    so a human may want to confirm it covers the docs. Screenshot: docs/phase1/verification/screenshots/r1b/RES-PANDAS-INTRO-STATS.png.'
+  notes: licence BSD-3-Clause; link-only.
+- id: RES-PYDOCS-STATISTICS
+  title: 'Python documentation: statistics -- Mathematical statistics functions'
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/library/statistics.html
+  kind: documentation
+  topics:
+  - statistics
+  - mean
+  - median
+  - standard-deviation
+  - python-stdlib
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: PSF-2.0
+  license_url: https://docs.python.org/3/license.html
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M03-L01
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "statistics — Mathematical statistics functions
+    — Python 3.15.2 documentation", h1 "statistics — Mathematical statistics functions", first h2: Averages and
+    measures of central location; Measures of spread; Statistics for relations between two inputs; Function details;
+    Exceptions; NormalDist objects; Examples and Recipes. No sign-in or paywall seen; no account needed to read.
+    Footer, verbatim: "© Copyright 2001 Python Software Foundation. This page is licensed under the Python Software
+    Foundation License Version 2. Examples, recipes, and other code in the documentation are additionally licensed
+    under the Zero Clause BSD License." Screenshot: docs/phase1/verification/screenshots/r1b/RES-PYDOCS-STATISTICS.png.'
+  notes: licence PSF-2.0 for documentation. Useful for the sample (n-1) vs population (n) standard deviation distinction
+    (stdev vs pstdev).
+- id: RES-MATPLOTLIB-QUICK-START
+  title: 'Matplotlib documentation: Quick start guide'
+  provider: Matplotlib Development Team
+  url: https://matplotlib.org/stable/users/explain/quick_start.html
+  kind: documentation
+  topics:
+  - matplotlib
+  - figure
+  - axes
+  - object-oriented-interface
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: custom:Matplotlib-License
+  license_url: https://matplotlib.org/stable/project/license.html
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M03-L02
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "Quick start guide — Matplotlib 3.11.2 documentation",
+    h1 "Quick start guide", first h2: A simple example; Parts of a Figure; Types of inputs to plotting functions;
+    Coding styles; Styling Artists; Labelling plots; Axis scales and ticks; Color mapped data; Working with multiple
+    Figures and Axes; More reading. No sign-in or paywall seen; no account needed to read. Docs licence page https://matplotlib.org/stable/project/license.html
+    (HTTP 200): "Matplotlib only uses BSD compatible code, and its license is based on the PSF license." Agreement
+    text: "...otherwise using matplotlib software in source or binary form and its associated documentation" and
+    grants a licence to "reproduce, analyze, test, perform and/or display publicly, prepare derivative works, distribute,
+    and otherwise use matplotlib alone or in any derivative version, provided, however, that MDT''s License Agreement
+    and MDT''s notice of copyright, i.e., \"Copyright (c) 2012- Matplotlib Development Team; All Rights Reserved\"
+    are retained"; derivative works must include "a brief summary of the changes made". Page footer: "© Copyright
+    2002–2012 John Hunter, Darren Dale, Eric Firing, Michael Droettboom and the Matplotlib development team; 2012–2026
+    The Matplotlib development team." Link-only here; adaptation would need the notice and change summary. Screenshot:
+    docs/phase1/verification/screenshots/r1b/RES-MATPLOTLIB-QUICK-START.png.'
+  notes: licence Matplotlib License (PSF-style, covers documentation; as for RES-MATPLOTLIB-DOCS); explains Figure/Axes
+    and the explicit (object-oriented) vs pyplot interfaces.
+- id: RES-MATPLOTLIB-COLORMAPS
+  title: 'Matplotlib documentation: Choosing Colormaps in Matplotlib'
+  provider: Matplotlib Development Team
+  url: https://matplotlib.org/stable/users/explain/colors/colormaps.html
+  kind: documentation
+  topics:
+  - matplotlib
+  - colour
+  - colormaps
+  - accessibility
+  - colour-vision-deficiency
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: custom:Matplotlib-License
+  license_url: https://matplotlib.org/stable/project/license.html
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M03-L02
+  - M03-L07
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "Choosing Colormaps in Matplotlib — Matplotlib
+    3.11.2 documentation", h1 "Choosing Colormaps in Matplotlib", first h2: Overview; Classes of colormaps; Lightness
+    of Matplotlib colormaps; Grayscale conversion; Color vision deficiencies; References. No sign-in or paywall
+    seen; no account needed to read. Docs licence page https://matplotlib.org/stable/project/license.html (HTTP
+    200): "Matplotlib only uses BSD compatible code, and its license is based on the PSF license." Agreement text:
+    "...otherwise using matplotlib software in source or binary form and its associated documentation" and grants
+    a licence to "reproduce, analyze, test, perform and/or display publicly, prepare derivative works, distribute,
+    and otherwise use matplotlib alone or in any derivative version, provided, however, that MDT''s License Agreement
+    and MDT''s notice of copyright, i.e., \"Copyright (c) 2012- Matplotlib Development Team; All Rights Reserved\"
+    are retained"; derivative works must include "a brief summary of the changes made". Page footer: "© Copyright
+    2002–2012 John Hunter, Darren Dale, Eric Firing, Michael Droettboom and the Matplotlib development team; 2012–2026
+    The Matplotlib development team." Link-only here; adaptation would need the notice and change summary. Screenshot:
+    docs/phase1/verification/screenshots/r1b/RES-MATPLOTLIB-COLORMAPS.png.'
+  notes: licence Matplotlib License; covers perceptually uniform colormaps and colour-vision deficiency.
+- id: RES-MATPLOTLIB-ANNOTATIONS
+  title: 'Matplotlib documentation: Annotations'
+  provider: Matplotlib Development Team
+  url: https://matplotlib.org/stable/users/explain/text/annotations.html
+  kind: documentation
+  topics:
+  - matplotlib
+  - annotations
+  - storytelling
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: custom:Matplotlib-License
+  license_url: https://matplotlib.org/stable/project/license.html
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M03-L07
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "Annotations — Matplotlib 3.11.2 documentation",
+    h1 "Annotations", first h2: Basic annotation; Advanced annotation; Coordinate systems for annotations; Non-text
+    annotations. No sign-in or paywall seen; no account needed to read. Docs licence page https://matplotlib.org/stable/project/license.html
+    (HTTP 200): "Matplotlib only uses BSD compatible code, and its license is based on the PSF license." Agreement
+    text: "...otherwise using matplotlib software in source or binary form and its associated documentation" and
+    grants a licence to "reproduce, analyze, test, perform and/or display publicly, prepare derivative works, distribute,
+    and otherwise use matplotlib alone or in any derivative version, provided, however, that MDT''s License Agreement
+    and MDT''s notice of copyright, i.e., \"Copyright (c) 2012- Matplotlib Development Team; All Rights Reserved\"
+    are retained"; derivative works must include "a brief summary of the changes made". Page footer: "© Copyright
+    2002–2012 John Hunter, Darren Dale, Eric Firing, Michael Droettboom and the Matplotlib development team; 2012–2026
+    The Matplotlib development team." Link-only here; adaptation would need the notice and change summary. Screenshot:
+    docs/phase1/verification/screenshots/r1b/RES-MATPLOTLIB-ANNOTATIONS.png.'
+  notes: licence Matplotlib License. Long page; point learners to the basic annotate() section.
+- id: RES-SEABORN-DISTRIBUTIONS
+  title: 'seaborn tutorial: Visualizing distributions of data'
+  provider: Michael Waskom
+  url: https://seaborn.pydata.org/tutorial/distributions.html
+  kind: documentation
+  topics:
+  - seaborn
+  - histograms
+  - kde
+  - distributions
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/mwaskom/seaborn/blob/master/LICENSE.md
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M03-L03
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "Visualizing distributions of data — seaborn
+    0.13.2 documentation", h1 "Visualizing distributions of data", first h2: Plotting univariate histograms; Kernel
+    density estimation; Empirical cumulative distributions; Visualizing bivariate distributions; Distribution visualization
+    in other settings. No sign-in or paywall seen; no account needed to read. Live docs footer: "© Copyright 2012-2024,
+    Michael Waskom. Created using Sphinx and the PyData Theme." No licence statement on the docs site. Repository
+    licence observed via https://raw.githubusercontent.com/mwaskom/seaborn/master/LICENSE.md (HTTP 200): "Copyright
+    (c) 2012-2023, Michael L. Waskom All rights reserved. Redistribution and use in source and binary forms, with
+    or without modification, are permitted" (BSD 3-clause). The docs site itself states no licence; the licence
+    evidence is the repository licence (precedent: RES-PYDOCS-TUTORIAL-INTRO), so a human may want to confirm it
+    covers the docs. Screenshot: docs/phase1/verification/screenshots/r1b/RES-SEABORN-DISTRIBUTIONS.png.'
+  notes: licence BSD-3-Clause (repository licence, as for RES-SEABORN-TUTORIAL); link-only. The tutorial's examples
+    call sns.load_dataset, which downloads data at run time -- our notebook must not (D-050).
+- id: RES-SEABORN-CATEGORICAL
+  title: 'seaborn tutorial: Visualizing categorical data'
+  provider: Michael Waskom
+  url: https://seaborn.pydata.org/tutorial/categorical.html
+  kind: documentation
+  topics:
+  - seaborn
+  - box-plots
+  - bar-plots
+  - categorical
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/mwaskom/seaborn/blob/master/LICENSE.md
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M03-L03
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "Visualizing categorical data — seaborn 0.13.2
+    documentation", h1 "Visualizing categorical data", first h2: Categorical scatterplots; Comparing distributions;
+    Estimating central tendency; Showing additional dimensions. No sign-in or paywall seen; no account needed to
+    read. Live docs footer: "© Copyright 2012-2024, Michael Waskom. Created using Sphinx and the PyData Theme."
+    No licence statement on the docs site. Repository licence observed via https://raw.githubusercontent.com/mwaskom/seaborn/master/LICENSE.md
+    (HTTP 200): "Copyright (c) 2012-2023, Michael L. Waskom All rights reserved. Redistribution and use in source
+    and binary forms, with or without modification, are permitted" (BSD 3-clause). The docs site itself states no
+    licence; the licence evidence is the repository licence (precedent: RES-PYDOCS-TUTORIAL-INTRO), so a human may
+    want to confirm it covers the docs. Screenshot: docs/phase1/verification/screenshots/r1b/RES-SEABORN-CATEGORICAL.png.'
+  notes: licence BSD-3-Clause; link-only. Same sns.load_dataset caveat as RES-SEABORN-DISTRIBUTIONS.
+- id: RES-SEABORN-PALETTES
+  title: 'seaborn tutorial: Choosing color palettes'
+  provider: Michael Waskom
+  url: https://seaborn.pydata.org/tutorial/color_palettes.html
+  kind: documentation
+  topics:
+  - seaborn
+  - colour
+  - palettes
+  - accessibility
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/mwaskom/seaborn/blob/master/LICENSE.md
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M03-L03
+  - M03-L07
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "Choosing color palettes — seaborn 0.13.2 documentation",
+    h1 "Choosing color palettes", first h2: General principles for using color in plots; Tools for choosing color
+    palettes; Qualitative color palettes; Sequential color palettes; Diverging color palettes. No sign-in or paywall
+    seen; no account needed to read. Live docs footer: "© Copyright 2012-2024, Michael Waskom. Created using Sphinx
+    and the PyData Theme." No licence statement on the docs site. Repository licence observed via https://raw.githubusercontent.com/mwaskom/seaborn/master/LICENSE.md
+    (HTTP 200): "Copyright (c) 2012-2023, Michael L. Waskom All rights reserved. Redistribution and use in source
+    and binary forms, with or without modification, are permitted" (BSD 3-clause). The docs site itself states no
+    licence; the licence evidence is the repository licence (precedent: RES-PYDOCS-TUTORIAL-INTRO), so a human may
+    want to confirm it covers the docs. Screenshot: docs/phase1/verification/screenshots/r1b/RES-SEABORN-PALETTES.png.'
+  notes: licence BSD-3-Clause; link-only.
+- id: RES-SKLEARN-PREPROCESSING
+  title: 'scikit-learn User Guide: Preprocessing data'
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/preprocessing.html
+  kind: documentation
+  topics:
+  - scikit-learn
+  - scaling
+  - standardisation
+  - one-hot-encoding
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M03-L04
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "8.3. Preprocessing data — scikit-learn 1.9.1
+    documentation", h1 "8.3. Preprocessing data", first h2: 8.3.1. Standardization, or mean removal and variance
+    scaling; 8.3.2. Non-linear transformation; 8.3.3. Normalization; 8.3.4. Encoding categorical features; 8.3.5.
+    Discretization; 8.3.6. Imputation of missing values; 8.3.7. Generating polynomial features; 8.3.8. Custom transformers.
+    No sign-in or paywall seen; no account needed to read. Live page footer, verbatim: "© Copyright 2007 - 2026,
+    scikit-learn developers (BSD License)." Repository COPYING (observed 2026-11-19): "BSD 3-Clause License Copyright
+    (c) 2007-2026 The scikit-learn developers." Kept link-only. Screenshot: docs/phase1/verification/screenshots/r1b/RES-SKLEARN-PREPROCESSING.png.'
+  notes: licence BSD-3-Clause (repository licence, as for RES-SKLEARN-DOCS); link-only. Section numbering in the
+    page title (8.3) changes between releases; the URL does not.
+- id: RES-SKLEARN-SCALING-EXAMPLE
+  title: 'scikit-learn examples: Importance of Feature Scaling'
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html
+  kind: documentation
+  topics:
+  - scikit-learn
+  - scaling
+  - knn
+  - pca
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M03-L04
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "Importance of Feature Scaling — scikit-learn
+    1.9.1 documentation", h1 "Importance of Feature Scaling", first h2: Load and prepare data; Effect of rescaling
+    on a k-neighbors models; Effect of rescaling on a PCA dimensional reduction; Effect of rescaling on model’s
+    performance. No sign-in or paywall seen; no account needed to read. Live page footer, verbatim: "© Copyright
+    2007 - 2026, scikit-learn developers (BSD License)." Repository COPYING (observed 2026-11-19): "BSD 3-Clause
+    License Copyright (c) 2007-2026 The scikit-learn developers." Kept link-only. Screenshot: docs/phase1/verification/screenshots/r1b/RES-SKLEARN-SCALING-EXAMPLE.png.'
+  notes: licence BSD-3-Clause; link-only. Uses the bundled wine dataset and models not yet taught (KNN, PCA); offered
+    as optional further reading.
+- id: RES-SKLEARN-TRAIN-TEST-SPLIT
+  title: 'scikit-learn API reference: train_test_split'
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html
+  kind: documentation
+  topics:
+  - scikit-learn
+  - train-test-split
+  - stratify
+  - random-state
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M03-L05
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "train_test_split — scikit-learn 1.9.1 documentation",
+    h1 "train_test_split", first h2: Gallery examples. No sign-in or paywall seen; no account needed to read. Live
+    page footer, verbatim: "© Copyright 2007 - 2026, scikit-learn developers (BSD License)." Repository COPYING
+    (observed 2026-11-19): "BSD 3-Clause License Copyright (c) 2007-2026 The scikit-learn developers." Kept link-only.
+    Screenshot: docs/phase1/verification/screenshots/r1b/RES-SKLEARN-TRAIN-TEST-SPLIT.png.'
+  notes: licence BSD-3-Clause; link-only.
+- id: RES-SKLEARN-PITFALLS
+  title: 'scikit-learn User Guide: Common pitfalls and recommended practices'
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/common_pitfalls.html
+  kind: documentation
+  topics:
+  - scikit-learn
+  - data-leakage
+  - preprocessing
+  - pipelines
+  - randomness
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M03-L05
+  - M03-L06
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "12. Common pitfalls and recommended practices
+    — scikit-learn 1.9.1 documentation", h1 "12. Common pitfalls and recommended practices", first h2: 12.1. Inconsistent
+    preprocessing; 12.2. Data leakage; 12.3. Controlling randomness. No sign-in or paywall seen; no account needed
+    to read. Live page footer, verbatim: "© Copyright 2007 - 2026, scikit-learn developers (BSD License)." Repository
+    COPYING (observed 2026-11-19): "BSD 3-Clause License Copyright (c) 2007-2026 The scikit-learn developers." Kept
+    link-only. Screenshot: docs/phase1/verification/screenshots/r1b/RES-SKLEARN-PITFALLS.png.'
+  notes: licence BSD-3-Clause; link-only. Directly covers leakage during preprocessing and how pipelines prevent
+    it.
+- id: RES-SKLEARN-COMPOSE
+  title: 'scikit-learn User Guide: Pipelines and composite estimators'
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/compose.html
+  kind: documentation
+  topics:
+  - scikit-learn
+  - pipeline
+  - columntransformer
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M03-L06
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "8.1. Pipelines and composite estimators —
+    scikit-learn 1.9.1 documentation", h1 "8.1. Pipelines and composite estimators", first h2: 8.1.1. Pipeline:
+    chaining estimators; 8.1.2. Transforming target in regression; 8.1.3. FeatureUnion: composite feature spaces;
+    8.1.4. ColumnTransformer for heterogeneous data; 8.1.5. Visualizing Composite Estimators. No sign-in or paywall
+    seen; no account needed to read. Live page footer, verbatim: "© Copyright 2007 - 2026, scikit-learn developers
+    (BSD License)." Repository COPYING (observed 2026-11-19): "BSD 3-Clause License Copyright (c) 2007-2026 The
+    scikit-learn developers." Kept link-only. Screenshot: docs/phase1/verification/screenshots/r1b/RES-SKLEARN-COMPOSE.png.'
+  notes: licence BSD-3-Clause; link-only.
+- id: RES-SKLEARN-CROSS-VALIDATION
+  title: 'scikit-learn User Guide: Cross-validation: evaluating estimator performance'
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/cross_validation.html
+  kind: documentation
+  topics:
+  - scikit-learn
+  - cross-validation
+  - model-evaluation
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M03-L06
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "3.1. Cross-validation: evaluating estimator
+    performance — scikit-learn 1.9.1 documentation", h1 "3.1. Cross-validation: evaluating estimator performance",
+    first h2: 3.1.1. Computing cross-validated metrics; 3.1.2. Cross validation iterators; 3.1.3. A note on shuffling;
+    3.1.4. Cross validation and model selection; 3.1.5. Permutation test score. No sign-in or paywall seen; no account
+    needed to read. Live page footer, verbatim: "© Copyright 2007 - 2026, scikit-learn developers (BSD License)."
+    Repository COPYING (observed 2026-11-19): "BSD 3-Clause License Copyright (c) 2007-2026 The scikit-learn developers."
+    Kept link-only. Screenshot: docs/phase1/verification/screenshots/r1b/RES-SKLEARN-CROSS-VALIDATION.png.'
+  notes: licence BSD-3-Clause; link-only. Its first figure shows the train/validation/test workflow; needs a text
+    alternative when referenced.
+- id: RES-NUMPY-DOCS
+  title: 'NumPy documentation: the absolute basics for beginners'
+  provider: NumPy Developers
+  url: https://numpy.org/doc/stable/user/absolute_beginners.html
+  kind: documentation
+  topics:
+  - numpy
+  - arrays
+  - vectorization
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://numpy.org/doc/stable/license.html
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M02-L01
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "NumPy: the absolute basics for beginners —
+    NumPy v2.5 Manual", h1 "NumPy: the absolute basics for beginners", first h2: How to import NumPy; Reading the
+    example code; Why use NumPy?; What is an “array”?; Array fundamentals; Array attributes; How to create a basic
+    array; Adding, removing, and sorting elements; How do you know the shape and size of an array?; Can you reshape
+    an array?. No sign-in or paywall seen; no account needed to read. NumPy docs licence page https://numpy.org/doc/stable/license.html
+    (HTTP 200, h1-less page titled "NumPy license") reads: "Copyright (c) 2005-2025, NumPy Developers. All rights
+    reserved. Redistribution and use in source and binary forms, with or without modification, are permitted provided
+    that the following conditions are met" (BSD 3-clause text). Page footer link "NumPy license" and "© Copyright
+    2008-2026, NumPy Developers." The licence page does not name documentation explicitly, so reuse stays link-only.
+    Earlier repository-level check 2026-11-19 retained. Screenshot: docs/phase1/verification/screenshots/r1b/RES-NUMPY-DOCS.png.'
+  notes: BSD-3-Clause licence page is part of the NumPy manual but speaks of source/binary forms, not documentation;
+    link only.  Upgraded from licence-source-verified by the browser check.
+- id: RES-PANDAS-DOCS
+  title: 'pandas documentation: Getting started'
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/getting_started/index.html
+  kind: documentation
+  topics:
+  - pandas
+  - dataframes
+  - data-cleaning
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/pandas-dev/pandas/blob/main/LICENSE
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M02-L02
+  - M07-L01
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "Getting started — pandas 3.1.1 documentation",
+    h1 "Getting started", first h2: Installation; Intro to pandas; Coming from…; Tutorials. No sign-in or paywall
+    seen; no account needed to read. Live docs page footer carries only "© 2026, pandas via NumFOCUS, Inc." and
+    no licence statement or licence link (checked footer and pandas.pydata.org/about/citing.html). Repository licence
+    observed via https://raw.githubusercontent.com/pandas-dev/pandas/main/LICENSE (HTTP 200): "BSD 3-Clause License
+    ... Copyright (c) 2011-2026, Open source contributors." The docs site itself states no licence; the licence
+    evidence is the repository licence (same precedent as RES-PYDOCS-TUTORIAL-INTRO), so a human may want to confirm
+    it covers the docs. Earlier repository-level check 2026-11-19 retained. Screenshot: docs/phase1/verification/screenshots/r1b/RES-PANDAS-DOCS.png.'
+  notes: Repository-level BSD-3; kept link-only (licence text does not name documentation).
+- id: RES-SKLEARN-DOCS
+  title: scikit-learn User Guide and tutorials
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/user_guide.html
+  kind: documentation
+  topics:
+  - scikit-learn
+  - machine-learning
+  - pipelines
+  - model-evaluation
+  level: mixed
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M03-L06
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "User Guide — scikit-learn 1.9.1 documentation",
+    h1 "User Guide", first h2: none. No sign-in or paywall seen; no account needed to read. Live page footer, verbatim:
+    "© Copyright 2007 - 2026, scikit-learn developers (BSD License)." Repository COPYING (observed 2026-11-19):
+    "BSD 3-Clause License Copyright (c) 2007-2026 The scikit-learn developers." Kept link-only. Earlier repository-level
+    check 2026-11-19 retained. Screenshot: docs/phase1/verification/screenshots/r1b/RES-SKLEARN-DOCS.png.'
+  notes: Repository-level BSD-3; kept link-only. Cited frequently in the project plan.
+- id: RES-MATPLOTLIB-DOCS
+  title: 'Matplotlib documentation: Pyplot tutorial'
+  provider: Matplotlib Development Team
+  url: https://matplotlib.org/stable/tutorials/pyplot.html
+  kind: documentation
+  topics:
+  - matplotlib
+  - plotting
+  - visualisation
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: custom:Matplotlib-License
+  license_url: https://matplotlib.org/stable/project/license.html
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Matplotlib documentation, Copyright (c) 2012- Matplotlib Development Team; All Rights
+    Reserved. Used under the Matplotlib License Agreement; changes summarised.
+  lessons:
+  - M03-L02
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "Pyplot tutorial — Matplotlib 3.11.2 documentation",
+    h1 "Pyplot tutorial", first h2: Introduction to pyplot; Plotting with keyword strings; Plotting with categorical
+    variables; Controlling line properties; Working with multiple figures and Axes; Working with text; Logarithmic
+    and other nonlinear axes. No sign-in or paywall seen; no account needed to read. Docs licence page https://matplotlib.org/stable/project/license.html
+    (HTTP 200): "Matplotlib only uses BSD compatible code, and its license is based on the PSF license." Agreement
+    text: "...otherwise using matplotlib software in source or binary form and its associated documentation" and
+    grants a licence to "reproduce, analyze, test, perform and/or display publicly, prepare derivative works, distribute,
+    and otherwise use matplotlib alone or in any derivative version, provided, however, that MDT''s License Agreement
+    and MDT''s notice of copyright, i.e., \"Copyright (c) 2012- Matplotlib Development Team; All Rights Reserved\"
+    are retained"; derivative works must include "a brief summary of the changes made". Page footer: "© Copyright
+    2002–2012 John Hunter, Darren Dale, Eric Firing, Michael Droettboom and the Matplotlib development team; 2012–2026
+    The Matplotlib development team." Link-only here; adaptation would need the notice and change summary. Earlier
+    repository-level check 2026-11-19 retained. Screenshot: docs/phase1/verification/screenshots/r1b/RES-MATPLOTLIB-DOCS.png.'
+  notes: PSF-style licence; derivative works must include the licence, the copyright notice and "a brief summary
+    of the changes made".
+- id: RES-SEABORN-TUTORIAL
+  title: seaborn user guide and tutorial
+  provider: Michael Waskom
+  url: https://seaborn.pydata.org/tutorial.html
+  kind: documentation
+  topics:
+  - seaborn
+  - statistical-plots
+  - visualisation
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/mwaskom/seaborn/blob/master/LICENSE.md
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M03-L03
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "User guide and tutorial — seaborn 0.13.2 documentation",
+    h1 "User guide and tutorial", first h2: API Overview; Objects interface; Plotting functions; Statistical operations;
+    Multi-plot grids; Figure aesthetics. No sign-in or paywall seen; no account needed to read. Live docs footer:
+    "© Copyright 2012-2024, Michael Waskom. Created using Sphinx and the PyData Theme." No licence statement on
+    the docs site. Repository licence observed via https://raw.githubusercontent.com/mwaskom/seaborn/master/LICENSE.md
+    (HTTP 200): "Copyright (c) 2012-2023, Michael L. Waskom All rights reserved. Redistribution and use in source
+    and binary forms, with or without modification, are permitted" (BSD 3-clause). The docs site itself states no
+    licence; the licence evidence is the repository licence (precedent: RES-PYDOCS-TUTORIAL-INTRO), so a human may
+    want to confirm it covers the docs. Earlier repository-level check 2026-11-19 retained. Screenshot: docs/phase1/verification/screenshots/r1b/RES-SEABORN-TUTORIAL.png.'
+  notes: Repository-level BSD-3; kept link-only.
+- id: RES-SKLEARN-TOY-DATASETS
+  title: scikit-learn toy datasets (iris, diabetes, digits, wine, breast cancer, linnerud)
+  provider: scikit-learn developers (data from original creators)
+  url: https://scikit-learn.org/stable/datasets/toy_dataset.html
+  kind: dataset
+  topics:
+  - datasets
+  - classification
+  - regression
+  level: beginner
+  languages:
+  - en
+  cost_access: free-to-access
+  requires_account: false
+  license: unknown
+  license_url: null
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M07-L01
+  - M07-L02
+  license_checked: null
+  status: unverified
+  url_checked: null
+  url_check_method: null
+  url_scope: page
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "9.1. Toy datasets — scikit-learn 1.9.1 documentation",
+    h1 "9.1. Toy datasets", first h2: 9.1.1. Iris plants dataset; 9.1.2. Diabetes dataset; 9.1.3. Optical recognition
+    of handwritten digits dataset; 9.1.4. Linnerrud dataset; 9.1.5. Wine recognition dataset; 9.1.6. Breast cancer
+    Wisconsin (diagnostic) dataset. No sign-in or paywall seen; no account needed to read. Page footer states only
+    the software licence ("© Copyright 2007 - 2026, scikit-learn developers (BSD License)."); no licence is stated
+    for the individual datasets (iris, diabetes, digits, wine...), so the data licence is NOT confirmed. Bundled-data
+    access was observed earlier (2026-11-19, raw doc/datasets/toy_dataset.rst). Screenshot: docs/phase1/verification/screenshots/r1b/RES-SKLEARN-TOY-DATASETS.png.'
+  notes: Page exists and lists Iris, Diabetes, Digits, Linnerrud, Wine, Breast cancer (h2 9.1.1-9.1.6). Kept unverified/unknown
+    because dataset licences are not stated; use only via load_* in notebooks, never redistribute data files (D-050).
+    Brief must record origin per dataset.
+- id: RES-OWID-CO2-DATA
+  title: 'Our World in Data: CO2 and Greenhouse Gas Emissions dataset'
+  provider: Our World in Data (Global Change Data Lab)
+  url: https://github.com/owid/co2-data
+  kind: dataset
+  topics:
+  - open-data
+  - climate
+  - global
+  - time-series
+  level: beginner
+  languages:
+  - en
+  cost_access: free-to-access
+  requires_account: false
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  reuse: redistribute-with-attribution
+  attribution: 'Data: Our World in Data, CO2 and Greenhouse Gas Emissions dataset (github.com/owid/co2-data), CC
+    BY 4.0.'
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: repository
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "GitHub - owid/co2-data: Data on CO2 and greenhouse
+    gas emissions by Our World in Data", h1 "Data on CO2 and Greenhouse Gas Emissions by Our World in Data"; readable
+    without sign-in (GitHub header ''Sign in'' link only). README License section, verbatim: "All visualizations,
+    data, and code produced by Our World in Data are completely open access under the Creative Commons BY license.
+    You have the permission to use, distribute, and reproduce these in any medium, provided the source and authors
+    are credited." Licence link goes to https://creativecommons.org/licenses/by/4.0/. Third-party columns keep their
+    source licences (earlier check 2026-11-19). Screenshot: docs/phase1/verification/screenshots/r1b/RES-OWID-CO2-DATA.png.'
+  notes: 'Global (non-Indian) source. Third-party columns keep their source licences -- check per column. Caution:
+    owid/owid-grapher (site code) LICENSE.md now restricts reuse of that codebase; this does not change the data
+    licence above. Repo owid/covid-19-data is archived (last update 19 Aug 2024).'
+- id: RES-OWID-DATA-INSIGHT-ELECTRICITY
+  title: 'Our World in Data, Data Insight: Global electricity generation has tripled since 1985 -- most of this
+    growth came from Asia'
+  provider: Our World in Data (Global Change Data Lab)
+  url: https://ourworldindata.org/data-insights/global-electricity-generation-has-tripled-since-1985-most-of-this-growth-came-from-asia
+  kind: article
+  topics:
+  - data-storytelling
+  - chart-design
+  - annotation
+  - titles
+  level: beginner
+  languages:
+  - en
+  cost_access: open-licence
+  requires_account: false
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M03-L07
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not
+    a human check
+  url_scope: page
+  status: url-and-licence-verified
+  evidence: 'Opened 2026-11-20: HTTP 200, final URL identical, title "Global electricity generation has tripled
+    since 1985 — most of this growth came from Asia | Our World in Data", h1 same; short article: a headline stating
+    the finding, a chart, and four short paragraphs explaining it. A cookie-preferences dialog ("Cookies help us
+    build a better website") appears; no sign-in or paywall. Footer, verbatim: "Our charts, articles, and data are
+    licensed under CC BY, unless stated otherwise. The source code for our tools and software is made publicly available
+    for transparency and educational reference under a custom license. Re-use requires permission. Third-party materials,
+    including some charts and data, are subject to third-party licenses." Footer link goes to https://creativecommons.org/licenses/by/4.0/.
+    Site-wide licence statement also seen at https://ourworldindata.org/ . Screenshot: docs/phase1/verification/screenshots/r1b/RES-OWID-DATA-INSIGHT-ELECTRICITY.png.'
+  notes: 'Example of data storytelling: the title states the finding, one chart, brief plain-language text. Link-only:
+    third-party charts/data on OWID may carry other licences, and the chart is an interactive Grapher embed whose
+    code is under a custom licence. Data Insights are time-stamped articles (17 Nov 2026); the URL is stable but
+    the home-page listing changes. The statement ''the title states the finding'' is an observation of this page,
+    not a published design guideline.'

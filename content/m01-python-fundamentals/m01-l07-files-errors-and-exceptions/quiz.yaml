@@ -1,0 +1,39 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: "M01-L07"
+questions:
+  - id: q1
+    type: single-choice
+    prompt: "Which line of a traceback names the exception type, such as `ValueError`?"
+    options: ["the first line, `Traceback (most recent call last):`", "the line with the file name and line number", "the last line", "the line with the `^` marks"]
+    answer: 2
+    explanation: "Read a traceback from the bottom up. The **last** line gives the exception type and the message, for example `ValueError: could not convert string to float: 'ERR'`. The lines above it show the path of calls that led there; the `File ... line ...` line just above the last one is where the error happened. The first line only says that a traceback follows."
+    objective: 2
+  - id: q2
+    type: predict-output
+    prompt: "What does this code print?"
+    code: "try:\n    n = int(\"3.5\")\n    print(\"ok\", n)\nexcept ValueError:\n    print(\"bad\")"
+    answer: "bad"
+    explanation: "`int()` cannot read text with a decimal point, so `int(\"3.5\")` raises a `ValueError`. Python stops the try block at that line, so `print(\"ok\", n)` never runs, and jumps to the matching `except ValueError:` block, which prints `bad`."
+    objective: 3
+  - id: q3
+    type: single-choice
+    prompt: "A file `notes.txt` already contains three lines. What does `open(\"notes.txt\", \"w\")` do to it?"
+    options: ["it adds new text after the three lines", "it erases the old content, so the file starts empty", "it stops with an error because the file exists", "it opens the file for reading only"]
+    answer: 1
+    explanation: "Mode `\"w\"` (write) empties an existing file as soon as it is opened, then writes from the start. To add to the end and keep the old lines, use mode `\"a\"` (append). Mode `\"r\"` (read, the default) only reads."
+    objective: 1
+  - id: q4
+    type: single-choice
+    prompt: "Which exception does `{\"a\": 1}[\"b\"]` raise?"
+    options: ["ValueError", "KeyError", "IndexError", "TypeError"]
+    answer: 1
+    explanation: "Looking up a key that is not in a dictionary raises `KeyError: 'b'` (M01-L04). `IndexError` is for a list position that does not exist, `ValueError` is for a value of the right type but the wrong content, such as `int(\"seven\")`, and `TypeError` is for an operation on the wrong type. Use `.get(\"b\")` if a missing key is normal."
+    objective: 2
+  - id: q5
+    type: single-choice
+    prompt: "Why is a bare `except:` (with no exception type) risky?"
+    options: ["it makes the program much slower", "it also catches errors you did not expect, such as a `NameError` from a typo, and hides the bug", "it only works with files", "it cannot be followed by `finally`"]
+    answer: 1
+    explanation: "A bare `except:` catches every kind of error. If you mistype a name (`flaot` instead of `float`), the `NameError` is silently caught too, and the program gives a wrong result with no message. Name the exception you expect, such as `except ValueError:`, so other bugs still show a traceback. Speed is not the problem, and `finally` works with any `except`."
+    objective: 3

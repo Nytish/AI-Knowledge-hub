@@ -1,0 +1,40 @@
+# Rubric for PRJ-M05B (schemas/rubric.schema.json). Self-assessment or optional peer review.
+project_id: PRJ-M05B
+tier: portfolio
+pass_threshold: 9          # out of 15
+criteria:
+  - id: problem
+    name: Problem framing and data understanding
+    levels:
+      - {score: 0, descriptor: "Data shape, pixel range and the number of images per digit are not examined."}
+      - {score: 1, descriptor: "Data are loaded and shown, with the task stated."}
+      - {score: 2, descriptor: "Data shape, value range and class balance stated; pixels scaled; the dataset's origin and licence are noted."}
+      - {score: 3, descriptor: "As level 2, plus a clear statement of what the images are (small, tidy 8 x 8 scans) and what real-world task would be different."}
+  - id: method
+    name: Method and correctness (no leakage)
+    levels:
+      - {score: 0, descriptor: "Test images are used for training or tuning, or the network does not train."}
+      - {score: 1, descriptor: "Train/test split exists, but tuning decisions look at the test set."}
+      - {score: 2, descriptor: "Three-way stratified split; baselines first; a small network trained with a correct loop; choices made on validation data only."}
+      - {score: 3, descriptor: "As level 2, plus the training curve is inspected for over- or under-fitting and the network is compared fairly with the simple baseline."}
+  - id: evaluation
+    name: Evaluation and interpretation
+    levels:
+      - {score: 0, descriptor: "A single accuracy number with no context."}
+      - {score: 1, descriptor: "Accuracy on held-out data, plus a baseline."}
+      - {score: 2, descriptor: "Confusion matrix read in words (most confused pair, hardest digit); actual misclassified images shown and discussed."}
+      - {score: 3, descriptor: "As level 2, plus robustness tests of the chosen model (noise, a shifted image), a single final test run on the chosen model only with an interval, and the honest conclusion about which model to prefer."}
+  - id: communication
+    name: Communication and reproducibility
+    levels:
+      - {score: 0, descriptor: "No explanation; cannot be rerun."}
+      - {score: 1, descriptor: "Runs, with little explanation."}
+      - {score: 2, descriptor: "README or text cells explain data, split, models, results and how to run; seeds fixed; CPU-only in a couple of minutes."}
+      - {score: 3, descriptor: "As level 2, plus figures with titles and labels and a short plain-language summary of what the model can and cannot do."}
+  - id: responsible
+    name: Responsible practice
+    levels:
+      - {score: 0, descriptor: "Claims that the model reads handwriting in general."}
+      - {score: 1, descriptor: "Licence of the data noted; no discussion of limits."}
+      - {score: 2, descriptor: "States that the result applies only to this kind of image and not to new handwriting; warns against uses where errors cause harm."}
+      - {score: 3, descriptor: "As level 2, plus names what data and testing would be needed (varied writers, real scans, different positions) before any real use, and notes that reading handwriting can affect people (for example postal or form processing)."}

@@ -1,0 +1,39 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in notebook.ipynb with answers inside <details> blocks.
+lesson_id: "M03-L05"
+questions:
+  - id: q1
+    type: single-choice
+    prompt: "You want to choose between two ways of scaling the features. Which set do you use to compare them?"
+    options: ["The training set", "The validation set", "The test set", "All three sets, averaged"]
+    answer: 1
+    explanation: "The validation set is the one you may look at again and again while making choices. The training set is what the model learned from, so its score is too optimistic. The test set must stay unseen until the very end; if you use it to choose, it stops being an honest final check."
+    objective: 1
+  - id: q2
+    type: predict-output
+    prompt: "What does this code print?"
+    code: "import numpy as np\nfrom sklearn.model_selection import train_test_split\n\nrows = np.arange(50).reshape(-1, 1)\ntrain_part, test_part = train_test_split(rows, test_size=0.2, random_state=0)\nprint(len(train_part), len(test_part))"
+    answer: "40 10"
+    explanation: "test_size=0.2 sends 20 percent of the 50 rows, which is 10 rows, to the test part. The other 40 rows are the training part. random_state=0 only fixes which rows are picked; it does not change the sizes."
+    objective: 1
+  - id: q3
+    type: single-choice
+    prompt: "A scaler is fitted on all 1 000 rows, and only then are the rows split into training, validation and test sets. What is wrong?"
+    options: ["Nothing; scaling never changes what a model learns", "The scaler's means and spreads were computed using rows that are later used for validation and test, so those rows influenced the preprocessing", "A scaler can only be fitted on 800 rows or fewer", "The scaler should have been fitted on the test set instead"]
+    answer: 1
+    explanation: "Fit on all the data means the validation and test rows helped decide the numbers used to scale every row. The test rows are then no longer fully unseen. The fix: split first, fit the scaler on the training rows only, and use transform on the other parts."
+    objective: 2
+  - id: q4
+    type: single-choice
+    prompt: "You predict at the start of a month whether a customer will cancel during that month. Which of these columns leaks the answer?"
+    options: ["tenure in months at the start of the month", "number of support calls last month", "date the account was closed", "plan price at the start of the month"]
+    answer: 2
+    explanation: "The closing date only exists after the customer has left, so it would not be known when the prediction is needed. The other three are known at the start of the month. A column that is only known after the outcome gives the model the answer."
+    objective: 3
+  - id: q5
+    type: single-choice
+    prompt: "You have monthly sales records from 2021 to 2024 and want to forecast the future. Which split avoids using the future?"
+    options: ["A random 80/20 split of all months", "Train on 2021 to 2023 and test on 2024", "Train on 2024 and test on 2021 to 2023", "Shuffle the months, then split by position"]
+    answer: 1
+    explanation: "Real forecasting always trains on the past and predicts the future, so the test rows must come after the training rows in time. A random split mixes later months into training. Training on 2024 and testing on earlier years runs time backwards."
+    objective: 3

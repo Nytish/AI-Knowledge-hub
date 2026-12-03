@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-labelledby="t d">
+  <title id="t">An embedding lookup equals a one-hot vector times the table</title>
+  <desc id="d">A one-hot row 0 0 1 0 0 multiplied by a table with five rows and three columns selects row 2 of the table, giving one vector of three numbers.</desc>
+  <style>
+    text{font-family:sans-serif;font-size:13px;fill:#111}
+    .box{fill:#fff;stroke:#111;stroke-width:2}
+    .hot{fill:#ccc;stroke:#111;stroke-width:2}
+  </style>
+  <rect width="560" height="250" fill="#fff"/>
+  <text x="14" y="26" style="font-weight:bold">one-hot row for item 2</text>
+  <rect x="14" y="40" width="34" height="34" class="box"/><text x="26" y="62">0</text>
+  <rect x="48" y="40" width="34" height="34" class="box"/><text x="60" y="62">0</text>
+  <rect x="82" y="40" width="34" height="34" class="hot"/><text x="94" y="62">1</text>
+  <rect x="116" y="40" width="34" height="34" class="box"/><text x="128" y="62">0</text>
+  <rect x="150" y="40" width="34" height="34" class="box"/><text x="162" y="62">0</text>
+  <text x="200" y="62" style="font-size:20px">x</text>
+  <text x="240" y="26" style="font-weight:bold">embedding table (5 items, 3 numbers)</text>
+  <g>
+    <rect x="240" y="40" width="150" height="30" class="box"/><text x="248" y="60">item 0:  a  b  c</text>
+    <rect x="240" y="70" width="150" height="30" class="box"/><text x="248" y="90">item 1:  d  e  f</text>
+    <rect x="240" y="100" width="150" height="30" class="hot"/><text x="248" y="120">item 2:  g  h  i</text>
+    <rect x="240" y="130" width="150" height="30" class="box"/><text x="248" y="150">item 3:  j  k  l</text>
+    <rect x="240" y="160" width="150" height="30" class="box"/><text x="248" y="180">item 4:  m  n  o</text>
+  </g>
+  <text x="410" y="120" style="font-size:20px">=</text>
+  <rect x="440" y="100" width="100" height="30" class="hot"/><text x="450" y="120">g  h  i</text>
+  <text x="440" y="150">the row of item 2</text>
+  <text x="14" y="225">Looking up ID 2 gives the same vector, without the multiplication.</text>
+</svg>

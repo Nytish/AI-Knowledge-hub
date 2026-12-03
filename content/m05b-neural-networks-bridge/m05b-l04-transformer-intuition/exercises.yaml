@@ -1,0 +1,68 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+lesson_id: M05B-L04
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: A numerically stable softmax
+  objective: 1
+  solution: |
+    def softmax(x):
+        x = np.asarray(x, dtype=float)
+        shifted = x - x.max(axis=-1, keepdims=True)
+        e = np.exp(shifted)
+        return e / e.sum(axis=-1, keepdims=True)
+- id: practice-1
+  level: practice
+  title: Scaled dot-product attention with a causal mask
+  objective: 2
+  solution: |
+    Q_toy = np.array([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]])
+    K_toy = np.array([[1.0, 0.0], [0.0, 2.0], [1.0, -1.0]])
+    V_toy = np.array([[1.0, 2.0], [3.0, 0.0], [0.0, 4.0]])
+
+    def attention(Q, K, V, causal=False):
+        scores = Q @ K.T / np.sqrt(Q.shape[1])
+        if causal:
+            n = scores.shape[0]
+            scores = np.where(np.tril(np.ones((n, n), dtype=bool)), scores, -np.inf)
+        scores = scores - scores.max(axis=-1, keepdims=True)
+        e = np.exp(scores)
+        weights = e / e.sum(axis=-1, keepdims=True)
+        return weights @ V, weights
+- id: challenge-1
+  level: challenge
+  title: A toy transformer block that predicts the next word
+  objective: 3
+  solution: |
+    vocab = ['the', 'cat', 'sat', 'mat']
+    E = np.array([[1.04, -0.1, -0.08, -0.49], [0.36, 1.23, -0.07, 0.15], [0.06, -0.11, 1.2, -0.06], [-0.07, -0.16, 0.09, 0.98]])
+    P = np.array([[0.33, -0.36, 0.08, -0.54], [0.5, 0.11, 0.2, 0.25], [-0.61, 0.47, 1.23, -0.98]])
+    Wq = np.array([[-1.04, -0.9, 0.5, 0.08], [0.65, 0.43, 0.13, 0.17], [-0.1, 0.52, -0.68, -0.25], [0.15, 1.08, -0.46, -0.65]])
+    Wk = np.array([[-0.34, 0.58, -0.14, 0.79], [-1.12, 0.68, 0.62, -0.85], [0.09, 0.73, 0.05, 0.6], [1.42, 0.16, -0.17, -0.46]])
+    Wv = np.array([[0.39, -0.12, -0.11, -0.06], [0.39, -0.64, -0.92, -1.46], [0.72, 0.04, 0.91, -0.01], [-0.45, 0.29, -0.05, -0.75]])
+    W1 = np.array([[-0.53, 1.06, 0.21, 0.25, -0.17, -0.41], [0.53, -0.06, -0.46, -0.08, -0.54, 0.11], [0.68, -0.5, 0.86, -0.4, 0.09, -0.5], [-0.13, 0.03, -0.26, -0.42, -0.41, -0.49]])
+    b1 = np.array([-0.31, -0.05, 0.08, 0.18, 0.13, 0.49])
+    W2 = np.array([[0.19, -0.27, 1.12, -0.63], [0.58, -0.57, 0.21, -1.18], [0.54, -0.09, -0.58, 1.01], [0.46, 0.03, -0.45, -0.03], [-0.1, 0.43, 0.48, -0.4], [-0.33, -0.32, -0.81, -0.35]])
+    b2 = np.array([-0.02, 0.14, 0.26, -0.16])
+    Wo = np.array([[0.33, -0.27, 1.25, -0.03], [0.3, -0.56, -0.49, 0.12], [-0.23, 0.21, -0.94, 0.4], [-0.54, 1.03, -0.17, 0.66]])
+    x_in = E[[0, 1, 2]]
+
+    def block(x, use_positions=True, causal=True):
+        h = x + P[:len(x)] if use_positions else x
+        Q, K, V = h @ Wq, h @ Wk, h @ Wv
+        scores = Q @ K.T / np.sqrt(4)
+        if causal:
+            scores = np.where(np.tril(np.ones((len(x), len(x)), dtype=bool)), scores, -np.inf)
+        e = np.exp(scores - scores.max(axis=-1, keepdims=True))
+        weights = e / e.sum(axis=-1, keepdims=True)
+        attn_out = weights @ V
+        after_attn = h + attn_out
+        ffn_out = np.maximum(0, after_attn @ W1 + b1) @ W2 + b2
+        out = after_attn + ffn_out
+        steps = {'h': h, 'attn_weights': weights, 'attn_out': attn_out,
+                 'after_attn': after_attn, 'ffn_out': ffn_out, 'out': out}
+        return out, steps
+
+    out, steps = block(x_in)
+    logits = out[-1] @ Wo
+    next_word = vocab[int(np.argmax(logits))]

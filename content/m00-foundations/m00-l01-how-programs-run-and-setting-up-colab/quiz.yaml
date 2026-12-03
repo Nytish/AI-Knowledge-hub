@@ -1,0 +1,38 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: "M00-L01"
+questions:
+  - id: q1
+    type: single-choice
+    prompt: "A notebook has two cells. Cell 1 is `price = 120`. Cell 2 is `print(price * 4)`. You run cell 2 first, before cell 1. What happens?"
+    options: ["It prints 480.", "It stops with `NameError: name 'price' is not defined`.", "It prints 0.", "Python notices the problem and runs cell 1 first by itself."]
+    answer: 1
+    explanation: "Cells run only when you run them, in the order you run them. When cell 2 runs, the name `price` has not been created yet, so Python stops with a NameError. Python does not run earlier cells for you, and it does not guess a value such as 0. Fix: run cell 1, then cell 2 -- or restart and run all cells from the top."
+    objective: 1
+  - id: q2
+    type: predict-output
+    prompt: "What does this code print?"
+    code: "print(1 + 1)\nprint(3 * 3)"
+    answer: "2\n9"
+    explanation: "The two lines run from top to bottom. The first prints 2. The second prints 9, on a new line, because each `print()` starts a new line."
+    objective: 1
+  - id: q3
+    type: single-choice
+    prompt: "Which way of following a lesson needs no account and no installation, but still lets you run code?"
+    options: ["Reading the lesson page only", "The in-browser Python runner", "Google Colab", "Jupyter on your own computer"]
+    answer: 1
+    explanation: "The in-browser runner needs no account and no installation; it works for lessons that use only standard Python. Reading only also needs neither, but you do not run code. Google Colab needs a free Google account, and local Jupyter needs Python installed on your computer."
+    objective: 2
+  - id: q4
+    type: single-choice
+    prompt: "A cell shows this error message. Which line tells you what the problem is?\n\n```text\n  Cell In[3], line 1\n    print(7 * 24\n         ^\nSyntaxError: '(' was never closed\n```"
+    options: ["The first line, `Cell In[3], line 1`", "The line with the `^` mark", "The last line, `SyntaxError: '(' was never closed`", "None of them: the message means the computer is broken"]
+    answer: 2
+    explanation: "Read the last line first: it names the type of error (SyntaxError: Python cannot read the code) and the problem (an opening bracket was never closed). The first line only says where the problem is, and the `^` mark points near it. An error message is a normal, harmless message; nothing is broken."
+    objective: 3
+  - id: q5
+    type: true-false
+    prompt: "True or false: after a check cell shows an AssertionError, you must restart the whole notebook before you can try again."
+    answer: false
+    explanation: "An AssertionError in a check cell only means \"not yet\". Read the hint on the last line, change your answer in your own cell, run your cell again, then run the check cell again. A restart is only needed if things get confusing."
+    objective: 3

@@ -1,0 +1,57 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: M03-L04
+questions:
+- id: q1
+  type: single-choice
+  prompt: After `StandardScaler` has been fitted and applied to a column, what are the mean and the standard deviation of that column?
+  options:
+  - Mean 1 and standard deviation 0
+  - Mean 0 and standard deviation 1
+  - Minimum 0 and maximum 1
+  - They stay the same; only the order of the values changes
+  answer: 1
+  explanation: StandardScaler subtracts the column's mean and divides by its standard deviation, so the new column has mean 0 and standard deviation 1. Minimum 0 and maximum 1 is what MinMaxScaler produces.
+  objective: 1
+- id: q2
+  type: predict-output
+  prompt: What does this code print?
+  code: 'from sklearn.preprocessing import MinMaxScaler
+
+    print(MinMaxScaler().fit_transform([[10], [20], [30]]).ravel().tolist())'
+  answer: '[0.0, 0.5, 1.0]'
+  explanation: 'MinMaxScaler maps the smallest value to 0 and the largest to 1: (value - 10) / (30 - 10) gives 0.0, 0.5 and 1.0. (`.ravel().tolist()` only turns the 3 x 1 array into a plain list for printing.)'
+  objective: 1
+- id: q3
+  type: single-choice
+  prompt: A column `city` is replaced by the numbers 1 (Mumbai), 2 (Delhi), 3 (Bengaluru) and 4 (Pune). Why can that mislead many models?
+  options:
+  - The numbers take too much memory
+  - 'The numbers create a false order and false distances: Pune looks four times Mumbai and Bengaluru looks halfway between Delhi and Pune'
+  - Models cannot read numbers that are whole
+  - Nothing; numbering categories is always harmless
+  answer: 1
+  explanation: Many models treat a number as an amount, so they read 4 as 'more than' 1 and the gap between 1 and 3 as bigger than between 1 and 2, although the cities have no order. One-hot encoding gives each city its own 0/1 column, so no order is implied.
+  objective: 2
+- id: q4
+  type: single-choice
+  prompt: How many columns does one-hot encoding (without dropping any) create for a column with 4 different categories?
+  options:
+  - '1'
+  - '3'
+  - '4'
+  - '16'
+  answer: 2
+  explanation: One new 0/1 column per category, so 4. In each row exactly one of the four columns is 1. (Dropping one column is possible, because it can be worked out from the others, but it is not the default.)
+  objective: 2
+- id: q5
+  type: single-choice
+  prompt: A company wants a number that tells how good value a rental listing is. Which new feature, made from existing columns, fits best?
+  options:
+  - rent multiplied by area
+  - rent divided by area (rent per square foot)
+  - the listing's row number
+  - area minus floor
+  answer: 1
+  explanation: A ratio such as rent per square foot compares price with what you get for it, so a cheap large flat and an expensive small flat can be compared. Rent times area grows with both, the row number means nothing, and area minus floor mixes unrelated quantities.
+  objective: 3

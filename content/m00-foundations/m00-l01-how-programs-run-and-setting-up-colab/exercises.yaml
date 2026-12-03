@@ -1,0 +1,28 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+# `kb test-exercises M00-L01` proves: the starter FAILS its check, and the solution PASSES.
+lesson_id: "M00-L01"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "Hours in a week"
+    objective: 2
+    solution: |
+      answer = 7 * 24
+      print("Cell finished. Now run the check.")
+  - id: practice-1
+    level: practice
+    title: "Predict the last line"
+    objective: 1
+    solution: |
+      print(2 + 3)
+      print(2 * 3)
+      print(2 ** 3)
+      last_value = 8
+  - id: challenge-1
+    level: challenge
+    title: "Tickets with a booking fee"
+    objective: 3
+    solution: |
+      total = 4 * (120 + 15)
+      print(total)

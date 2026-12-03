@@ -1,0 +1,59 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+lesson_id: M05B-L03
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: Write cosine
+  objective: 1
+  solution: |
+    shop = {'tea':    np.array([0.9, 0.6, 0.0]),
+            'coffee': np.array([0.9, 0.9, 0.1]),
+            'milk':   np.array([0.2, 0.0, 0.9])}
+
+    def cosine(a, b):
+        return float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b)))
+
+    sim_tea_coffee = cosine(shop['tea'], shop['coffee'])
+    sim_tea_milk = cosine(shop['tea'], shop['milk'])
+- id: practice-1
+  level: practice
+  title: A lookup is a one-hot product
+  objective: 2
+  solution: |
+    torch.manual_seed(0)
+
+    emb = nn.Embedding(5, 3)
+    looked_up = emb(torch.tensor([2]))
+    one_hot = F.one_hot(torch.tensor([2]), num_classes=5).float()
+    via_matrix = one_hot @ emb.weight
+- id: challenge-1
+  level: challenge
+  title: Nearest-neighbour label agreement
+  objective: 3
+  solution: |
+    X_tr, X_te, y_tr, y_te = train_test_split(
+        (load_digits().data / 16.0).astype(np.float32), load_digits().target,
+        test_size=0.25, random_state=0, stratify=load_digits().target)
+    X_train_t, X_test_t = torch.from_numpy(X_tr), torch.from_numpy(X_te)
+    y_train_t, y_test_t = torch.from_numpy(y_tr), torch.from_numpy(y_te)
+
+    torch.manual_seed(0)
+    model = nn.Sequential(nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 10))
+    opt_c = torch.optim.Adam(model.parameters(), lr=0.01)
+    gen_c = torch.Generator().manual_seed(0)
+    for epoch in range(30):
+        order_c = torch.randperm(len(X_train_t), generator=gen_c)
+        for start in range(0, len(order_c), 64):
+            idx = order_c[start:start + 64]
+            opt_c.zero_grad()
+            F.cross_entropy(model(X_train_t[idx]), y_train_t[idx]).backward()
+            opt_c.step()
+    model.eval()
+
+    with torch.no_grad():
+        embeddings = model[:2](X_test_t).numpy()
+    unit_e = embeddings / np.linalg.norm(embeddings, axis=1, keepdims=True)
+    sim = unit_e @ unit_e.T
+    np.fill_diagonal(sim, -np.inf)
+    nearest = sim.argmax(axis=1)
+    share = float((y_te[nearest] == y_te).mean())

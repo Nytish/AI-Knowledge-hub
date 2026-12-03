@@ -1,0 +1,7 @@
+# Content-engine configuration (no secrets here).
+# repository: the GitHub repository (owner/name). Colab badges in every notebook are checked against it.
+repository: Nytish/AI-Knowledge-hub
+site_url: https://nytish.github.io/AI-Knowledge-hub/   # GitHub Pages address (used for the 404 page and sitemap)
+default_branch: main
+python_version: "3.12"        # CI interpreter; keep in step with the current Google Colab runtime
+notebook_timeout_seconds: 300  # per cell (nbclient timeout), CPU-only

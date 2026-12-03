@@ -1,0 +1,61 @@
+# Self-assessment rubric (schemas/rubric.schema.json). Score each criterion 0-3; pass at the threshold.
+project_id: PRJ-M02
+tier: guided
+pass_threshold: 9
+criteria:
+- id: audit
+  name: Audit and problem finding
+  levels:
+  - score: 0
+    descriptor: Problems are not identified, or only seen after the code fails.
+  - score: 1
+    descriptor: Some problems found (for example duplicates or text numbers) but not written down.
+  - score: 2
+    descriptor: Shape, duplicates, spelling variants and text-typed numbers are all identified before cleaning, with counts.
+  - score: 3
+    descriptor: As level 2, and you also found problems the milestones did not list (and wrote them in your README).
+- id: cleaning
+  name: Correctness of the cleaning
+  levels:
+  - score: 0
+    descriptor: Cleaning functions fail their checks or change the original table.
+  - score: 1
+    descriptor: Most helpers pass; the assembled table has wrong row counts or types.
+  - score: 2
+    descriptor: 'All checks pass: right row count, types, canonical spellings, missing values kept as missing.'
+  - score: 3
+    descriptor: As level 2, and your function also behaves sensibly on a table you made up with different problems.
+- id: judgement
+  name: Judgement about what to keep
+  levels:
+  - score: 0
+    descriptor: Suspicious values are deleted or filled with zero without comment.
+  - score: 1
+    descriptor: Outliers flagged but the reasoning is not explained.
+  - score: 2
+    descriptor: Outliers are flagged, not deleted, and missing values are kept; the README explains why.
+  - score: 3
+    descriptor: As level 2, and you discuss when deleting or imputing would be justified.
+- id: documentation
+  name: Documentation and reproducibility
+  levels:
+  - score: 0
+    descriptor: No data dictionary or notes; the notebook cannot be re-run.
+  - score: 1
+    descriptor: Data dictionary or README exists but is incomplete.
+  - score: 2
+    descriptor: Complete data dictionary with units, a cleaning log in the README, and the notebook re-runs top to bottom.
+  - score: 3
+    descriptor: As level 2, with a before/after summary table and a saved cleaned file others can load.
+- id: licence
+  name: Licence and privacy awareness
+  levels:
+  - score: 0
+    descriptor: Licence and provenance not considered.
+  - score: 1
+    descriptor: Mentions that data has a licence but does not say how to check it.
+  - score: 2
+    descriptor: Licence checklist complete (at least the portal and the exact page to check) for a real dataset you looked up, or for a clearly labelled example, with honest 'unknown' where not checked;
+      no personal data used.
+  - score: 3
+    descriptor: As level 2, and you explain the difference between free to download and free to reuse, with an example.

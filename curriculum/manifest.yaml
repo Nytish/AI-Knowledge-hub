@@ -1,0 +1,1486 @@
+# Canonical curriculum manifest -- Free AI/ML Knowledge Base
+# Source of truth for modules, lessons, outcomes, projects, prerequisites and lesson status.
+# Validate with:  make validate   (or: PYTHONPATH=tools python -m kb validate-curriculum)
+# Seeded from docs/phase0/curriculum-proposal.yaml (Milestone 0) under decisions D-004, D-015, D-017.
+# Lesson titles are working titles until each brief is approved. Benchmark mappings are UNVERIFIED.
+# Prerequisites = true dependencies (P1-26 rev 2, applied 2026-11-20 under D-040); module order = recommended path.
+schema_version: 1
+project: Free AI/ML Knowledge Base
+benchmark: {description: 'Topics typically covered by university AI/ML certificate programmes, as listed in the
+    project source plan. Used only as a coverage checklist.', mapping_status: unverified, affiliation: 'none --
+    this project is independent and implies no affiliation, endorsement or equivalence'}
+lesson_rules:
+  duration_minutes: {min: 45, max: 90}
+  objectives: 3
+  quiz_questions: 5
+  mistakes: {min: 3, max: 5}
+  resources: {min: 2, max: 3}
+  beta_completions_required: 1
+modules:
+- id: M00
+  order: 0
+  title: Foundations
+  origin: new
+  summary: Maths and computing basics assumed by later modules, taught from zero.
+  path: content/m00-foundations
+  status: in_progress
+  assessment: {pre_post_quiz_questions: 10, status: planned}
+  lessons:
+  - id: M00-L01
+    title: How programs run and three ways to run code
+    status: qa_passed
+    path: content/m00-foundations/m00-l01-how-programs-run-and-setting-up-colab
+    outcomes: [OUT-M00-01]
+    prerequisites: []
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 60
+    resources: [RES-PY4E-BOOK-CH01, RES-JUPYTER-TRY]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash c44c44e3'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M00-educational-review.md + docs/agent-reports/RV-M00-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M00-technical-qa.md + docs/agent-reports/RV-M00-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M00-L02
+    title: Algebra and functions
+    status: qa_passed
+    path: content/m00-foundations/m00-l02-algebra-and-functions
+    outcomes: [OUT-M00-02]
+    prerequisites: [M00-L01]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 75
+    resources: [RES-PYDOCS-TUTORIAL-INTRO, RES-PYDOCS-OPERATOR-PRECEDENCE]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 2f071f8a'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M00-educational-review.md + docs/agent-reports/RV-M00-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M00-technical-qa.md + docs/agent-reports/RV-M00-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M00-L03
+    title: Vectors and matrices
+    status: qa_passed
+    path: content/m00-foundations/m00-l03-vectors-and-matrices
+    outcomes: [OUT-M00-03]
+    prerequisites: [M00-L02]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 80
+    resources: [RES-NUMPY-DOCS, RES-NUMPY-QUICKSTART]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 7965c3e7'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M00-educational-review.md + docs/agent-reports/RV-M00-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M00-technical-qa.md + docs/agent-reports/RV-M00-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M00-L04
+    title: Probability
+    status: qa_passed
+    path: content/m00-foundations/m00-l04-probability
+    outcomes: [OUT-M00-04]
+    prerequisites: [M00-L02]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 75
+    resources: [RES-PYDOCS-RANDOM-MODULE, RES-THINKBAYES2-CH01]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 1f051291'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M00-educational-review.md + docs/agent-reports/RV-M00-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M00-technical-qa.md + docs/agent-reports/RV-M00-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M00-L05
+    title: Slopes and derivatives (intuition only)
+    status: qa_passed
+    path: content/m00-foundations/m00-l05-slopes-and-derivatives
+    outcomes: [OUT-M00-05]
+    prerequisites: [M00-L02]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 60
+    resources: [RES-PYDOCS-TUTORIAL-FLOAT, RES-NUMPY-GRADIENT]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash c8befe1b'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M00-educational-review.md + docs/agent-reports/RV-M00-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M00-technical-qa.md + docs/agent-reports/RV-M00-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+- id: M01
+  order: 1
+  title: Python fundamentals
+  origin: benchmark
+  summary: 'Core Python: values, collections, control flow, functions, files, errors and modules.'
+  path: content/m01-python-fundamentals
+  status: in_progress
+  assessment: {pre_post_quiz_questions: 10, status: planned}
+  lessons:
+  - id: M01-L01
+    title: Variables and data types
+    status: qa_passed
+    path: content/m01-python-fundamentals/m01-l01-variables-and-data-types
+    outcomes: [OUT-M01-01]
+    prerequisites: []
+    recommended: [M00-L01]
+    difficulty: beginner
+    duration_minutes: 75
+    resources: [RES-PYDOCS-TUTORIAL-INTRO, RES-PY4E-BOOK-CH02]
+    notes: Pilot lesson (owner decision D-002). Brief approved 2026-11-20 as a delegated decision (D-043).
+    authoring: {drafted_by: 'ai:lesson-writer'}
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-043}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 50f7ed17'}
+      changes_requested: {by: 'ai:educational-reviewer', date: '2026-11-20', summary: 'Educational review of hash
+          5efd5f37: changes_requested (3 Major, 8 Minor) -- docs/agent-reports/M01-L01-educational-review.md. Technical
+          QA of the same hash: pass (docs/agent-reports/M01-L01-technical-qa.md); QA must be repeated on the revised
+          hash.'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M01-educational-review.md + docs/agent-reports/RV-M01-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M01-technical-qa.md + docs/agent-reports/RV-M01-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+  - id: M01-L02
+    title: Strings
+    status: qa_passed
+    path: content/m01-python-fundamentals/m01-l02-strings
+    outcomes: [OUT-M01-01]
+    prerequisites: [M01-L01]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 75
+    resources: [RES-PYDOCS-TUTORIAL-INTRO, RES-PY4E-BOOK-CH06]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 884385da'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M01-educational-review.md + docs/agent-reports/RV-M01-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M01-technical-qa.md + docs/agent-reports/RV-M01-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M01-L03
+    title: Lists and tuples
+    status: qa_passed
+    path: content/m01-python-fundamentals/m01-l03-lists-and-tuples
+    outcomes: [OUT-M01-02]
+    prerequisites: [M01-L02]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 80
+    resources: [RES-PYDOCS-TUTORIAL-DATASTRUCTURES, RES-PY4E-BOOK-CH08, RES-PY4E-BOOK-CH10]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 93ca1bfa'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M01-educational-review.md + docs/agent-reports/RV-M01-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M01-technical-qa.md + docs/agent-reports/RV-M01-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M01-L04
+    title: Dictionaries and sets
+    status: qa_passed
+    path: content/m01-python-fundamentals/m01-l04-dictionaries-and-sets
+    outcomes: [OUT-M01-02]
+    prerequisites: [M01-L03]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 75
+    resources: [RES-PYDOCS-TUTORIAL-DATASTRUCTURES, RES-PY4E-BOOK-CH09]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 6cff04db'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M01-educational-review.md + docs/agent-reports/RV-M01-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M01-technical-qa.md + docs/agent-reports/RV-M01-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M01-L05
+    title: Conditionals and loops
+    status: qa_passed
+    path: content/m01-python-fundamentals/m01-l05-conditionals-and-loops
+    outcomes: [OUT-M01-03]
+    prerequisites: [M01-L04]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 85
+    resources: [RES-PYDOCS-TUTORIAL-CONTROLFLOW, RES-PY4E-BOOK-CH03, RES-PY4E-BOOK-CH05]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 38617d60'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M01-educational-review.md + docs/agent-reports/RV-M01-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M01-technical-qa.md + docs/agent-reports/RV-M01-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M01-L06
+    title: Functions
+    status: qa_passed
+    path: content/m01-python-fundamentals/m01-l06-functions
+    outcomes: [OUT-M01-04]
+    prerequisites: [M01-L05]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 80
+    resources: [RES-PYDOCS-TUTORIAL-CONTROLFLOW, RES-PY4E-BOOK-CH04]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash a6f4886e'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M01-educational-review.md + docs/agent-reports/RV-M01-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M01-technical-qa.md + docs/agent-reports/RV-M01-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M01-L07
+    title: Files, errors and exceptions
+    status: qa_passed
+    path: content/m01-python-fundamentals/m01-l07-files-errors-and-exceptions
+    outcomes: [OUT-M01-05, OUT-M01-06]
+    prerequisites: [M01-L06]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 85
+    resources: [RES-PYDOCS-TUTORIAL-ERRORS, RES-PYDOCS-TUTORIAL-INPUTOUTPUT, RES-PY4E-BOOK-CH07]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 430f62d8'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M01-educational-review.md + docs/agent-reports/RV-M01-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M01-technical-qa.md + docs/agent-reports/RV-M01-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M01-L08
+    title: Modules and reading others' code
+    status: qa_passed
+    path: content/m01-python-fundamentals/m01-l08-modules-and-reading-others-code
+    outcomes: [OUT-M01-07, OUT-M01-08]
+    prerequisites: [M01-L07]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 75
+    resources: [RES-PYDOCS-TUTORIAL-MODULES, RES-PYDOCS-TUTORIAL-STDLIB]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 91f69386'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M01-educational-review.md + docs/agent-reports/RV-M01-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M01-technical-qa.md + docs/agent-reports/RV-M01-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+- id: M02
+  order: 2
+  title: NumPy and Pandas
+  origin: benchmark
+  summary: Working with numerical arrays and tabular data, plus SQL basics.
+  path: content/m02-numpy-and-pandas
+  status: in_progress
+  assessment: {pre_post_quiz_questions: 10, status: planned}
+  lessons:
+  - id: M02-L01
+    title: NumPy arrays and vectorization
+    status: qa_passed
+    path: content/m02-numpy-and-pandas/m02-l01-numpy-arrays-and-vectorization
+    outcomes: [OUT-M02-01]
+    prerequisites: [M01-L08, M00-L03]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 80
+    resources: [RES-NUMPY-DOCS, RES-NUMPY-BROADCASTING, RES-NUMPY-INDEXING]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash fc936cc2'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M02-educational-review.md + docs/agent-reports/RV-M02-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M02-technical-qa.md + docs/agent-reports/RV-M02-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M02-L02
+    title: Importing and inspecting DataFrames
+    status: qa_passed
+    path: content/m02-numpy-and-pandas/m02-l02-importing-and-inspecting-dataframes
+    outcomes: [OUT-M02-02]
+    prerequisites: [M02-L01, M01-L07]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 75
+    resources: [RES-PANDAS-INTRO-TABLES, RES-PANDAS-INTRO-READ-WRITE, RES-PANDAS-DOCS]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash a08093fb'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M02-educational-review.md + docs/agent-reports/RV-M02-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M02-technical-qa.md + docs/agent-reports/RV-M02-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M02-L03
+    title: Cleaning missing values
+    status: qa_passed
+    path: content/m02-numpy-and-pandas/m02-l03-cleaning-missing-values
+    outcomes: [OUT-M02-03]
+    prerequisites: [M02-L02]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 75
+    resources: [RES-PANDAS-MISSING-DATA, RES-PANDAS-INTRO-SUBSET]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 0c343eba'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M02-educational-review.md + docs/agent-reports/RV-M02-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M02-technical-qa.md + docs/agent-reports/RV-M02-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M02-L04
+    title: Filtering and grouping
+    status: qa_passed
+    path: content/m02-numpy-and-pandas/m02-l04-filtering-and-grouping
+    outcomes: [OUT-M02-04]
+    prerequisites: [M02-L03]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 80
+    resources: [RES-PANDAS-INTRO-SUBSET, RES-PANDAS-GROUPBY]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash e3472559'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M02-educational-review.md + docs/agent-reports/RV-M02-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M02-technical-qa.md + docs/agent-reports/RV-M02-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M02-L05
+    title: Merging and joining
+    status: qa_passed
+    path: content/m02-numpy-and-pandas/m02-l05-merging-and-joining
+    outcomes: [OUT-M02-04]
+    prerequisites: [M02-L04]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 80
+    resources: [RES-PANDAS-INTRO-COMBINE, RES-PANDAS-MERGING]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash c632ffd1'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M02-educational-review.md + docs/agent-reports/RV-M02-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M02-technical-qa.md + docs/agent-reports/RV-M02-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M02-L06
+    title: SQL basics with SQLite
+    status: qa_passed
+    path: content/m02-numpy-and-pandas/m02-l06-sql-basics-with-sqlite
+    outcomes: [OUT-M02-05]
+    prerequisites: [M02-L05]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 85
+    resources: [RES-PYDOCS-SQLITE3, RES-SQLITE-SELECT, RES-PANDAS-COMPARISON-SQL]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash e537a866'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M02-educational-review.md + docs/agent-reports/RV-M02-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M02-technical-qa.md + docs/agent-reports/RV-M02-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+- id: M03
+  order: 3
+  title: Statistics, visualisation and ML workflow
+  origin: benchmark
+  summary: Describing and visualising data, and the end-to-end ML workflow.
+  path: content/m03-statistics-visualisation-ml-workflow
+  status: in_progress
+  assessment: {pre_post_quiz_questions: 10, status: planned}
+  lessons:
+  - id: M03-L01
+    title: Descriptive statistics
+    status: qa_passed
+    path: content/m03-statistics-visualisation-ml-workflow/m03-l01-descriptive-statistics
+    outcomes: [OUT-M03-01]
+    prerequisites: [M02-L04, M00-L04]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 80
+    resources: [RES-PANDAS-INTRO-STATS, RES-PYDOCS-STATISTICS]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash f437af0e'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M03-educational-review.md + docs/agent-reports/RV-M03-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M03-technical-qa.md + docs/agent-reports/RV-M03-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M03-L02
+    title: Plotting with Matplotlib
+    status: qa_passed
+    path: content/m03-statistics-visualisation-ml-workflow/m03-l02-plotting-with-matplotlib
+    outcomes: [OUT-M03-02]
+    prerequisites: [M03-L01]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 80
+    resources: [RES-MATPLOTLIB-QUICK-START, RES-MATPLOTLIB-DOCS, RES-MATPLOTLIB-COLORMAPS]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 7942743b'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M03-educational-review.md + docs/agent-reports/RV-M03-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M03-technical-qa.md + docs/agent-reports/RV-M03-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M03-L03
+    title: Statistical plots with Seaborn
+    status: qa_passed
+    path: content/m03-statistics-visualisation-ml-workflow/m03-l03-statistical-plots-with-seaborn
+    outcomes: [OUT-M03-02]
+    prerequisites: [M03-L02]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 75
+    resources: [RES-SEABORN-DISTRIBUTIONS, RES-SEABORN-CATEGORICAL, RES-SEABORN-PALETTES]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash c599ac59'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M03-educational-review.md + docs/agent-reports/RV-M03-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M03-technical-qa.md + docs/agent-reports/RV-M03-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M03-L04
+    title: Scaling and feature engineering
+    status: qa_passed
+    path: content/m03-statistics-visualisation-ml-workflow/m03-l04-scaling-and-feature-engineering
+    outcomes: [OUT-M03-03]
+    prerequisites: [M03-L01, M02-L03]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 80
+    resources: [RES-SKLEARN-PREPROCESSING, RES-SKLEARN-SCALING-EXAMPLE]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 22f93a39'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M03-educational-review.md + docs/agent-reports/RV-M03-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M03-technical-qa.md + docs/agent-reports/RV-M03-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M03-L05
+    title: Train/validation/test splits and data leakage
+    status: qa_passed
+    path: content/m03-statistics-visualisation-ml-workflow/m03-l05-train-validation-test-splits-and-data-leakage
+    outcomes: [OUT-M03-05, OUT-M03-06]
+    prerequisites: [M03-L04]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 85
+    resources: [RES-SKLEARN-TRAIN-TEST-SPLIT, RES-SKLEARN-PITFALLS]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash faf97137'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M03-educational-review.md + docs/agent-reports/RV-M03-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M03-technical-qa.md + docs/agent-reports/RV-M03-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M03-L06
+    title: ML pipelines with scikit-learn
+    status: qa_passed
+    path: content/m03-statistics-visualisation-ml-workflow/m03-l06-ml-pipelines-with-scikit-learn
+    outcomes: [OUT-M03-04, OUT-M03-07]
+    prerequisites: [M03-L05]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 85
+    resources: [RES-SKLEARN-COMPOSE, RES-SKLEARN-PITFALLS, RES-SKLEARN-CROSS-VALIDATION]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 79368d47'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M03-educational-review.md + docs/agent-reports/RV-M03-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M03-technical-qa.md + docs/agent-reports/RV-M03-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M03-L07
+    title: Storytelling with charts
+    status: qa_passed
+    path: content/m03-statistics-visualisation-ml-workflow/m03-l07-storytelling-with-charts
+    outcomes: [OUT-M03-08]
+    prerequisites: [M03-L03]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 70
+    resources: [RES-MATPLOTLIB-ANNOTATIONS, RES-MATPLOTLIB-COLORMAPS, RES-SEABORN-PALETTES]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash afd17897'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M03-educational-review.md + docs/agent-reports/RV-M03-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M03-technical-qa.md + docs/agent-reports/RV-M03-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+- id: M04
+  order: 4
+  title: Supervised learning
+  origin: benchmark
+  summary: Regression and classification models and how to evaluate them.
+  path: content/m04-supervised-learning
+  status: in_progress
+  assessment: {pre_post_quiz_questions: 10, status: planned}
+  lessons:
+  - id: M04-L01
+    title: Linear regression
+    status: qa_passed
+    path: content/m04-supervised-learning/m04-l01-linear-regression
+    outcomes: [OUT-M04-01]
+    prerequisites: [M03-L06, M00-L02]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 60
+    resources: [RES-SKLEARN-LINEAR-MODELS, RES-SKLEARN-EX-OLS-RIDGE]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 6e674e07'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M04-educational-review.md + docs/agent-reports/RV-M04-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M04-technical-qa.md + docs/agent-reports/RV-M04-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M04-L02
+    title: Multiple regression, MSE and R-squared
+    status: qa_passed
+    path: content/m04-supervised-learning/m04-l02-multiple-regression-mse-and-r-squared
+    outcomes: [OUT-M04-01, OUT-M04-02]
+    prerequisites: [M04-L01]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 75
+    resources: [RES-SKLEARN-LINEAR-MODELS, RES-SKLEARN-MODEL-EVALUATION]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 6cbe01d9'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M04-educational-review.md + docs/agent-reports/RV-M04-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M04-technical-qa.md + docs/agent-reports/RV-M04-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M04-L03
+    title: Gradient descent from scratch
+    status: qa_passed
+    path: content/m04-supervised-learning/m04-l03-gradient-descent-from-scratch
+    outcomes: [OUT-M04-05]
+    prerequisites: [M04-L02, M00-L05]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 90
+    resources: [RES-SKLEARN-SGD, RES-NUMPY-BROADCASTING, RES-NUMPY-DOCS]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash bae98dde'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M04-educational-review.md + docs/agent-reports/RV-M04-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M04-technical-qa.md + docs/agent-reports/RV-M04-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M04-L04
+    title: Logistic regression
+    status: qa_passed
+    path: content/m04-supervised-learning/m04-l04-logistic-regression
+    outcomes: [OUT-M04-03]
+    prerequisites: [M04-L03, M00-L04]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 75
+    resources: [RES-SKLEARN-LINEAR-MODELS, RES-SKLEARN-LOGREG-API]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 0b1e6e8e'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M04-educational-review.md + docs/agent-reports/RV-M04-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M04-technical-qa.md + docs/agent-reports/RV-M04-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M04-L05
+    title: Decision trees
+    status: qa_passed
+    path: content/m04-supervised-learning/m04-l05-decision-trees
+    outcomes: [OUT-M04-03]
+    prerequisites: [M04-L04]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 80
+    resources: [RES-SKLEARN-TREES, RES-SKLEARN-EX-TREE-STRUCTURE]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 579d6525'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M04-educational-review.md + docs/agent-reports/RV-M04-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M04-technical-qa.md + docs/agent-reports/RV-M04-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M04-L06
+    title: KNN and SVM
+    status: qa_passed
+    path: content/m04-supervised-learning/m04-l06-knn-and-svm
+    outcomes: [OUT-M04-06]
+    prerequisites: [M04-L04, M03-L04]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 75
+    resources: [RES-SKLEARN-NEIGHBORS, RES-SKLEARN-SVM, RES-SKLEARN-EX-CLASSIFIER-COMPARISON]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 134db3ad'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M04-educational-review.md + docs/agent-reports/RV-M04-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M04-technical-qa.md + docs/agent-reports/RV-M04-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M04-L07
+    title: 'Classification metrics: confusion matrix, precision, recall, F1'
+    status: qa_passed
+    path: content/m04-supervised-learning/m04-l07-classification-metrics-confusion-matrix-precisio
+    outcomes: [OUT-M04-04]
+    prerequisites: [M04-L04]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 75
+    resources: [RES-SKLEARN-MODEL-EVALUATION, RES-SKLEARN-EX-CONFUSION-MATRIX]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 9c65eea9'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M04-educational-review.md + docs/agent-reports/RV-M04-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M04-technical-qa.md + docs/agent-reports/RV-M04-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+- id: M05
+  order: 5
+  title: Advanced ML and unsupervised learning
+  origin: benchmark
+  summary: Ensembles, model selection, tuning and unsupervised learning.
+  path: content/m05-advanced-ml-unsupervised
+  status: in_progress
+  assessment: {pre_post_quiz_questions: 10, status: planned}
+  lessons:
+  - id: M05-L01
+    title: Bias-variance and cross-validation
+    status: qa_passed
+    path: content/m05-advanced-ml-unsupervised/m05-l01-bias-variance-and-cross-validation
+    outcomes: [OUT-M05-01]
+    prerequisites: [M04-L07]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 80
+    resources: [RES-SKLEARN-CROSS-VALIDATION, RES-SKLEARN-EX-UNDERFIT-OVERFIT, RES-SKLEARN-VALIDATION-CURVES]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 012e7d5c'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-educational-review.md + docs/agent-reports/RV-M05-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-technical-qa.md + docs/agent-reports/RV-M05-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M05-L02
+    title: Random forests
+    status: qa_passed
+    path: content/m05-advanced-ml-unsupervised/m05-l02-random-forests
+    outcomes: [OUT-M05-02]
+    prerequisites: [M05-L01, M04-L05]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 70
+    resources: [RES-SKLEARN-ENSEMBLE, RES-SKLEARN-PERMUTATION-IMPORTANCE]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 780d1018'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-educational-review.md + docs/agent-reports/RV-M05-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-technical-qa.md + docs/agent-reports/RV-M05-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M05-L03
+    title: Gradient boosting, XGBoost and LightGBM
+    status: qa_passed
+    path: content/m05-advanced-ml-unsupervised/m05-l03-gradient-boosting-xgboost-and-lightgbm
+    outcomes: [OUT-M05-02, OUT-M05-05]
+    prerequisites: [M05-L02]
+    recommended: []
+    difficulty: advanced
+    duration_minutes: 90
+    resources: [RES-XGBOOST-BOOSTED-TREES-INTRO, RES-LIGHTGBM-PYTHON-INTRO, RES-SKLEARN-ENSEMBLE]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 6c190141'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-educational-review.md + docs/agent-reports/RV-M05-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-technical-qa.md + docs/agent-reports/RV-M05-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M05-L04
+    title: Hyperparameter tuning and class imbalance
+    status: qa_passed
+    path: content/m05-advanced-ml-unsupervised/m05-l04-hyperparameter-tuning-and-class-imbalance
+    outcomes: [OUT-M05-03, OUT-M05-07]
+    prerequisites: [M05-L03]
+    recommended: []
+    difficulty: advanced
+    duration_minutes: 90
+    resources: [RES-SKLEARN-GRID-SEARCH, RES-SKLEARN-MODEL-EVALUATION]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash da4eb414'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-educational-review.md + docs/agent-reports/RV-M05-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-technical-qa.md + docs/agent-reports/RV-M05-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M05-L05
+    title: K-means clustering
+    status: qa_passed
+    path: content/m05-advanced-ml-unsupervised/m05-l05-k-means-clustering
+    outcomes: [OUT-M05-04]
+    prerequisites: [M03-L04, M00-L03]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 70
+    resources: [RES-SKLEARN-CLUSTERING, RES-SKLEARN-EX-KMEANS-SILHOUETTE]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash ba808bf6'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-educational-review.md + docs/agent-reports/RV-M05-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-technical-qa.md + docs/agent-reports/RV-M05-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M05-L06
+    title: PCA
+    status: qa_passed
+    path: content/m05-advanced-ml-unsupervised/m05-l06-pca
+    outcomes: [OUT-M05-06]
+    prerequisites: [M00-L03, M03-L04]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 75
+    resources: [RES-SKLEARN-DECOMPOSITION, RES-SKLEARN-EX-PCA-IRIS]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 3b68ce11'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-educational-review.md + docs/agent-reports/RV-M05-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-technical-qa.md + docs/agent-reports/RV-M05-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+- id: M05B
+  order: 6
+  title: Neural networks bridge
+  origin: new
+  summary: From the perceptron to neural networks, embeddings and transformers.
+  path: content/m05b-neural-networks-bridge
+  status: in_progress
+  assessment: {pre_post_quiz_questions: 10, status: planned}
+  lessons:
+  - id: M05B-L01
+    title: From perceptron to MLP
+    status: qa_passed
+    path: content/m05b-neural-networks-bridge/m05b-l01-from-perceptron-to-mlp
+    outcomes: [OUT-M05B-01]
+    prerequisites: [M04-L03, M00-L03]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 80
+    resources: [RES-SKLEARN-NEURAL-NETWORKS, RES-NUMPY-DOCS]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash e0220707'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-educational-review.md + docs/agent-reports/RV-M05-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-technical-qa.md + docs/agent-reports/RV-M05-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M05B-L02
+    title: Training a network in PyTorch
+    status: qa_passed
+    path: content/m05b-neural-networks-bridge/m05b-l02-training-a-network-in-pytorch
+    outcomes: [OUT-M05B-02]
+    prerequisites: [M05B-L01]
+    recommended: []
+    difficulty: advanced
+    duration_minutes: 90
+    resources: [RES-PYTORCH-TUTORIALS, RES-PYTORCH-BUILD-MODEL, RES-PYTORCH-OPTIMIZATION]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 760717e8'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-educational-review.md + docs/agent-reports/RV-M05-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-technical-qa.md + docs/agent-reports/RV-M05-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M05B-L03
+    title: Embeddings
+    status: qa_passed
+    path: content/m05b-neural-networks-bridge/m05b-l03-embeddings
+    outcomes: [OUT-M05B-03]
+    prerequisites: [M05B-L02]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 75
+    resources: [RES-PYTORCH-WORD-EMBEDDINGS, RES-PYTORCH-NN-EMBEDDING, RES-HF-LLM-COURSE-SEMANTIC-SEARCH]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 915641bb'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-educational-review.md + docs/agent-reports/RV-M05-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-technical-qa.md + docs/agent-reports/RV-M05-confirmation.md
+          + docs/agent-reports/AT-1-confirmation.md (attribution only, 2026-12-01) + repository name set in Colab
+          links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M05B-L04
+    title: Transformer intuition
+    status: qa_passed
+    path: content/m05b-neural-networks-bridge/m05b-l04-transformer-intuition
+    outcomes: [OUT-M05B-04]
+    prerequisites: [M05B-L03]
+    recommended: []
+    difficulty: advanced
+    duration_minutes: 90
+    resources: [RES-HF-LLM-COURSE-HOW-TRANSFORMERS-WORK, RES-NUMPY-MATMUL, RES-PYTORCH-MULTIHEAD-ATTENTION]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash ccc62612'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-educational-review.md + docs/agent-reports/RV-M05-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-M05-technical-qa.md + docs/agent-reports/RV-M05-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+- id: M06
+  order: 7
+  title: Generative AI
+  origin: benchmark
+  summary: Foundation models, prompting, retrieval, agents and responsible use.
+  path: content/m06-generative-ai
+  status: in_progress
+  assessment: {pre_post_quiz_questions: 10, status: planned}
+  lessons:
+  - id: M06-L01
+    title: Foundation models (GPT, Gemini, Llama)
+    status: qa_passed
+    path: content/m06-generative-ai/m06-l01-foundation-models
+    outcomes: [OUT-M06-01]
+    prerequisites: [M05B-L04]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 60
+    resources: [RES-HF-LLM-COURSE, RES-HF-MODEL-CARDS]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 7971f390'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M06-educational-review.md + docs/agent-reports/RV-M06-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M06-technical-qa.md + docs/agent-reports/RV-M06-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M06-L02
+    title: 'Prompting: chain-of-thought and few-shot'
+    status: qa_passed
+    path: content/m06-generative-ai/m06-l02-prompting-chain-of-thought-and-few-shot
+    outcomes: [OUT-M06-02]
+    prerequisites: [M06-L01]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 60
+    resources: [RES-HF-LLM-COURSE, RES-HF-TRANSFORMERS-PROMPTING]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 3d4326c7'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M06-educational-review.md + docs/agent-reports/RV-M06-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M06-technical-qa.md + docs/agent-reports/RV-M06-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M06-L03
+    title: Embeddings and vector databases
+    status: qa_passed
+    path: content/m06-generative-ai/m06-l03-embeddings-and-vector-databases
+    outcomes: [OUT-M06-05]
+    prerequisites: [M06-L01, M05B-L03]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 75
+    resources: [RES-SKLEARN-TFIDF, RES-SKLEARN-NEIGHBORS, RES-NUMPY-DOCS]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 9cff077b'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M06-educational-review.md + docs/agent-reports/RV-M06-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M06-technical-qa.md + docs/agent-reports/RV-M06-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M06-L04
+    title: Retrieval-augmented generation (RAG)
+    status: qa_passed
+    path: content/m06-generative-ai/m06-l04-retrieval-augmented-generation
+    outcomes: [OUT-M06-03]
+    prerequisites: [M06-L03]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 75
+    resources: [RES-HF-COOKBOOK-ADVANCED-RAG, RES-SKLEARN-TFIDF]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 70ad6d79'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M06-educational-review.md + docs/agent-reports/RV-M06-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M06-technical-qa.md + docs/agent-reports/RV-M06-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M06-L05
+    title: 'Agents: planning and tools'
+    status: qa_passed
+    path: content/m06-generative-ai/m06-l05-agents-planning-and-tools
+    outcomes: [OUT-M06-04]
+    prerequisites: [M06-L02]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 80
+    resources: [RES-HF-AGENTS-COURSE, RES-HF-LLM-COURSE]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 232f4e82'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M06-educational-review.md + docs/agent-reports/RV-M06-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M06-technical-qa.md + docs/agent-reports/RV-M06-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M06-L06
+    title: LLM evaluation, cost/latency, safety and responsible AI
+    status: qa_passed
+    path: content/m06-generative-ai/m06-l06-llm-evaluation-cost-latency-safety-and-responsib
+    outcomes: [OUT-M06-06, OUT-M06-07]
+    prerequisites: [M06-L02]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 90
+    resources: [RES-HF-EVALUATE-DOCS, RES-HF-MODEL-CARDS, RES-SKLEARN-MODEL-EVAL]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 5e1bf5b9'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M06-educational-review.md + docs/agent-reports/RV-M06-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M06-technical-qa.md + docs/agent-reports/RV-M06-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M06-L07
+    title: Running open models locally
+    status: qa_passed
+    path: content/m06-generative-ai/m06-l07-running-open-models-locally
+    outcomes: [OUT-M06-08]
+    prerequisites: [M06-L01]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 60
+    resources: [RES-OLLAMA-DOWNLOAD, RES-OLLAMA-LIBRARY, RES-HF-GGUF]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 8f3ec66c'}
+      educational_review: {date: '2026-11-21', report: 'docs/agent-reports/RV-M06-educational-review.md + docs/agent-reports/RV-M06-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-21', report: 'docs/agent-reports/RV-M06-technical-qa.md + docs/agent-reports/RV-M06-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+- id: M07
+  order: 8
+  title: Capstone
+  origin: benchmark
+  summary: A guided end-to-end project from scoping to a documented demo.
+  path: content/m07-capstone
+  status: in_progress
+  assessment: {pre_post_quiz_questions: 10, status: planned}
+  lessons:
+  - id: M07-L01
+    title: Scoping, data sourcing and preparation
+    status: qa_passed
+    path: content/m07-capstone/m07-l01-scoping-data-sourcing-and-preparation
+    outcomes: [OUT-M07-01]
+    prerequisites: [M05-L04, M05-L06]
+    recommended: [CX-L01]
+    difficulty: intermediate
+    duration_minutes: 75
+    resources: [RES-SKLEARN-TOY-DATASETS, RES-HF-DATASET-CARDS, RES-PANDAS-DOCS]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 060d09f5'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-CXM07-educational-review.md + docs/agent-reports/RV-CXM07-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-CXM07-technical-qa.md + docs/agent-reports/RV-CXM07-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M07-L02
+    title: Model selection and evaluation
+    status: qa_passed
+    path: content/m07-capstone/m07-l02-model-selection-and-evaluation
+    outcomes: [OUT-M07-02, OUT-M07-03]
+    prerequisites: [M07-L01]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 90
+    resources: [RES-SKLEARN-CROSS-VALIDATION, RES-SKLEARN-GRID-SEARCH, RES-SKLEARN-MODEL-EVAL]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 87fe67a1'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-CXM07-educational-review.md + docs/agent-reports/RV-CXM07-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-CXM07-technical-qa.md + docs/agent-reports/RV-CXM07-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M07-L03
+    title: Documentation, GitHub portfolio and presenting results
+    status: qa_passed
+    path: content/m07-capstone/m07-l03-documentation-github-portfolio-and-presenting-re
+    outcomes: [OUT-M07-03, OUT-M07-05, OUT-M07-06]
+    prerequisites: [M07-L02, CX-L01, CX-L02]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 75
+    resources: [RES-HF-MODEL-CARDS, RES-GITHUB-DOCS-ABOUT-READMES, RES-GITHUB-DOCS-PROFILE-README]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 9831f01c'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-CXM07-educational-review.md + docs/agent-reports/RV-CXM07-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-CXM07-technical-qa.md + docs/agent-reports/RV-CXM07-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: M07-L04
+    title: Deploying a demo on Hugging Face Spaces
+    status: qa_passed
+    path: content/m07-capstone/m07-l04-deploying-a-demo-on-hugging-face-spaces
+    outcomes: [OUT-M07-04]
+    prerequisites: [M07-L03, CX-L01]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 75
+    resources: [RES-HF-SPACES-OVERVIEW, RES-HF-SPACES-GRADIO, RES-SKLEARN-MODEL-PERSISTENCE]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 994283b6'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-CXM07-educational-review.md + docs/agent-reports/RV-CXM07-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-CXM07-technical-qa.md + docs/agent-reports/RV-CXM07-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+- id: CX
+  order: 9
+  title: Career extras
+  origin: new
+  summary: 'Skills for collaboration and careers: Git, READMEs, interviews, open source.'
+  path: content/cx-career-extras
+  status: in_progress
+  assessment: {pre_post_quiz_questions: 10, status: planned}
+  lessons:
+  - id: CX-L01
+    title: Git and GitHub
+    status: qa_passed
+    path: content/cx-career-extras/cx-l01-git-and-github
+    outcomes: [OUT-CX-01]
+    prerequisites: [M00-L01, M01-L04]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 75
+    resources: [RES-PROGIT-BOOK, RES-GITHUB-DOCS-HELLO-WORLD, RES-GIT-DOCS-REFERENCE]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 7dce2867'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-CXM07-educational-review.md + docs/agent-reports/RV-CXM07-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-CXM07-technical-qa.md + docs/agent-reports/RV-CXM07-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: CX-L02
+    title: Writing a README
+    status: qa_passed
+    path: content/cx-career-extras/cx-l02-writing-a-readme
+    outcomes: [OUT-CX-02]
+    prerequisites: [CX-L01, M01-L06]
+    recommended: []
+    difficulty: beginner
+    duration_minutes: 45
+    resources: [RES-GITHUB-DOCS-ABOUT-READMES, RES-GITHUB-DOCS-BASIC-WRITING, RES-GITHUB-DOCS-LICENSING]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 9909fa41'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-CXM07-educational-review.md + docs/agent-reports/RV-CXM07-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-CXM07-technical-qa.md + docs/agent-reports/RV-CXM07-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: CX-L03
+    title: Interview preparation
+    status: qa_passed
+    path: content/cx-career-extras/cx-l03-interview-preparation
+    outcomes: [OUT-CX-03]
+    prerequisites: [M05-L01, M02-L06]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 75
+    resources: [RES-SKLEARN-MODEL-EVAL, RES-PYDOCS-TUTORIAL-DATASTRUCTURES]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 8cd79cf9'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-CXM07-educational-review.md + docs/agent-reports/RV-CXM07-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-CXM07-technical-qa.md + docs/agent-reports/RV-CXM07-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+  - id: CX-L04
+    title: Contributing to open source
+    status: qa_passed
+    path: content/cx-career-extras/cx-l04-contributing-to-open-source
+    outcomes: [OUT-CX-04]
+    prerequisites: [CX-L01, M01-L08]
+    recommended: []
+    difficulty: intermediate
+    duration_minutes: 60
+    resources: [RES-GITHUB-DOCS-CONTRIBUTING-TO-A-PROJECT, RES-SKLEARN-CONTRIBUTING, RES-GITHUB-DOCS-LICENSING]
+    evidence:
+      brief: {approved_by: project-owner, approved_on: '2026-11-20', basis: delegated decision D-038/D-054 after
+          automated validation}
+      automated_checks: {date: '2026-12-03', result: pass, command: 'orchestrator gate: kb validate-lessons; kb
+          validate-notebooks --execute; kb test-exercises -- hash 494e49ce'}
+      educational_review: {date: '2026-11-30', report: 'docs/agent-reports/RV-CXM07-educational-review.md + docs/agent-reports/RV-CXM07-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:educational-reviewer'}
+      technical_qa: {date: '2026-11-30', report: 'docs/agent-reports/RV-CXM07-technical-qa.md + docs/agent-reports/RV-CXM07-confirmation.md
+          + repository name set in Colab links (mechanical, 2026-12-03)', result: pass, reviewer: 'ai:technical-qa'}
+    authoring: {drafted_by: 'ai:lesson-writer'}
+projects:
+- id: PRJ-M01
+  module: M01
+  title: Expense tracker CLI
+  tier: guided
+  prerequisites: [M01-L01, M01-L02, M01-L03, M01-L04, M01-L05, M01-L06, M01-L07, M01-L08]
+  public_demo: optional
+  status: reviewed
+  path: projects/PRJ-M01
+  authoring: {drafted_by: 'ai:project-author'}
+  evidence:
+    automated_checks: {date: '2026-11-30', result: pass, command: kb validate-notebooks starter + reference-solution
+        --execute; rubric schema}
+    educational_review: {reviewer: 'ai:educational-reviewer', date: '2026-11-30', result: pass, report: docs/agent-reports/RV-P1a-review.md
+        + docs/agent-reports/RV-P1a-confirmation.md}
+    technical_qa: {reviewer: 'ai:technical-qa', date: '2026-11-30', result: pass, report: docs/agent-reports/RV-P1a-review.md
+        + docs/agent-reports/RV-P1a-confirmation.md}
+- id: PRJ-M02
+  module: M02
+  title: Clean a messy public-style dataset
+  tier: guided
+  prerequisites: [M02-L01, M02-L02, M02-L03, M02-L04, M02-L05, M02-L06]
+  public_demo: optional
+  status: reviewed
+  path: projects/PRJ-M02
+  authoring: {drafted_by: 'ai:project-author'}
+  evidence:
+    automated_checks: {date: '2026-11-30', result: pass, command: kb validate-notebooks starter + reference-solution
+        --execute; rubric schema}
+    educational_review: {reviewer: 'ai:educational-reviewer', date: '2026-11-30', result: pass, report: docs/agent-reports/RV-P1a-review.md
+        + docs/agent-reports/RV-P1a-confirmation.md}
+    technical_qa: {reviewer: 'ai:technical-qa', date: '2026-11-30', result: pass, report: docs/agent-reports/RV-P1a-review.md
+        + docs/agent-reports/RV-P1a-confirmation.md}
+- id: PRJ-M03
+  module: M03
+  title: Exploratory analysis report
+  tier: guided
+  prerequisites: [M03-L01, M03-L02, M03-L03, M03-L04, M03-L05, M03-L06, M03-L07]
+  public_demo: optional
+  status: reviewed
+  path: projects/PRJ-M03
+  authoring: {drafted_by: 'ai:project-author'}
+  evidence:
+    automated_checks: {date: '2026-11-30', result: pass, command: kb validate-notebooks starter + reference-solution
+        --execute; rubric schema}
+    educational_review: {reviewer: 'ai:educational-reviewer', date: '2026-11-30', result: pass, report: docs/agent-reports/RV-P1a-review.md
+        + docs/agent-reports/RV-P1a-confirmation.md}
+    technical_qa: {reviewer: 'ai:technical-qa', date: '2026-11-30', result: pass, report: docs/agent-reports/RV-P1a-review.md
+        + docs/agent-reports/RV-P1a-confirmation.md}
+- id: PRJ-M04
+  module: M04
+  title: House-price or loan-default model
+  tier: portfolio
+  prerequisites: [M04-L01, M04-L02, M04-L03, M04-L04, M04-L05, M04-L06, M04-L07, M03-L07]
+  public_demo: optional
+  status: reviewed
+  path: projects/PRJ-M04
+  authoring: {drafted_by: 'ai:project-author'}
+  evidence:
+    automated_checks: {date: '2026-11-30', result: pass, command: 'kb validate-notebooks starter + reference-solution
+        --execute (strict reference, weak-check starter); rubric schema'}
+    educational_review: {reviewer: 'ai:educational-reviewer', date: '2026-11-30', result: pass, report: docs/agent-reports/RV-P1b-1-review.md
+        + docs/agent-reports/RV-P1b-1-confirmation.md}
+    technical_qa: {reviewer: 'ai:technical-qa', date: '2026-11-30', result: pass, report: docs/agent-reports/RV-P1b-1-review.md
+        + docs/agent-reports/RV-P1b-1-confirmation.md}
+- id: PRJ-M05
+  module: M05
+  title: Customer segmentation
+  tier: portfolio
+  prerequisites: [M05-L01, M05-L02, M05-L03, M05-L04, M05-L05, M05-L06, M03-L07]
+  public_demo: optional
+  status: reviewed
+  path: projects/PRJ-M05
+  authoring: {drafted_by: 'ai:project-author'}
+  evidence:
+    automated_checks: {date: '2026-11-30', result: pass, command: 'kb validate-notebooks starter + reference-solution
+        --execute (strict reference, weak-check starter); rubric schema'}
+    educational_review: {reviewer: 'ai:educational-reviewer', date: '2026-11-30', result: pass, report: docs/agent-reports/RV-P1b-1-review.md
+        + docs/agent-reports/RV-P1b-1-confirmation.md}
+    technical_qa: {reviewer: 'ai:technical-qa', date: '2026-11-30', result: pass, report: docs/agent-reports/RV-P1b-1-review.md
+        + docs/agent-reports/RV-P1b-1-confirmation.md}
+- id: PRJ-M05B
+  module: M05B
+  title: Digit classifier
+  tier: portfolio
+  prerequisites: [M05B-L01, M05B-L02, M05B-L03, M05B-L04, M03-L07]
+  public_demo: optional
+  status: reviewed
+  path: projects/PRJ-M05B
+  authoring: {drafted_by: 'ai:project-author'}
+  evidence:
+    automated_checks: {date: '2026-11-30', result: pass, command: 'kb validate-notebooks starter + reference-solution
+        --execute (strict reference, weak-check starter); rubric schema'}
+    educational_review: {reviewer: 'ai:educational-reviewer', date: '2026-11-30', result: pass, report: docs/agent-reports/RV-P1b-1-review.md
+        + docs/agent-reports/RV-P1b-1-confirmation.md}
+    technical_qa: {reviewer: 'ai:technical-qa', date: '2026-11-30', result: pass, report: docs/agent-reports/RV-P1b-1-review.md
+        + docs/agent-reports/RV-P1b-1-confirmation.md}
+- id: PRJ-M06
+  module: M06
+  title: RAG chatbot over a free textbook
+  tier: portfolio
+  prerequisites: [M06-L01, M06-L02, M06-L03, M06-L04, M06-L05, M06-L06, M06-L07, M03-L07]
+  public_demo: optional
+  status: reviewed
+  path: projects/PRJ-M06
+  authoring: {drafted_by: 'ai:project-author'}
+  evidence:
+    automated_checks: {date: '2026-11-30', result: pass, command: 'kb validate-notebooks starter + reference-solution
+        --execute (strict reference, weak-check starter); rubric schema'}
+    educational_review: {reviewer: 'ai:educational-reviewer', date: '2026-11-30', result: pass, report: docs/agent-reports/RV-P1b-2-review.md
+        + docs/agent-reports/RV-P1b-2-confirmation.md}
+    technical_qa: {reviewer: 'ai:technical-qa', date: '2026-11-30', result: pass, report: docs/agent-reports/RV-P1b-2-review.md
+        + docs/agent-reports/RV-P1b-2-confirmation.md}
+- id: PRJ-M07
+  module: M07
+  title: End-to-end project with demo
+  tier: portfolio
+  prerequisites: [M07-L01, M07-L02, M07-L03, M07-L04, M03-L07]
+  public_demo: optional
+  status: reviewed
+  path: projects/PRJ-M07
+  authoring: {drafted_by: 'ai:project-author'}
+  evidence:
+    automated_checks: {date: '2026-11-30', result: pass, command: 'kb validate-notebooks starter + reference-solution
+        --execute (strict reference, weak-check starter); rubric schema'}
+    educational_review: {reviewer: 'ai:educational-reviewer', date: '2026-11-30', result: pass, report: docs/agent-reports/RV-P1b-2-review.md
+        + docs/agent-reports/RV-P1b-2-confirmation.md}
+    technical_qa: {reviewer: 'ai:technical-qa', date: '2026-11-30', result: pass, report: docs/agent-reports/RV-P1b-2-review.md
+        + docs/agent-reports/RV-P1b-2-confirmation.md}
+outcomes:
+- {id: OUT-M00-01, module: M00, text: How programs run; Colab setup, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M00-02, module: M00, text: Algebra and functions, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M00-03, module: M00, text: Vectors and matrices, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M00-04, module: M00, text: Probability, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M00-05, module: M00, text: Slopes and derivatives (intuition only), origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M01-01, module: M01, text: 'Data types, variables, strings', origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M01-02, module: M01, text: 'Lists, dicts, tuples, sets', origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M01-03, module: M01, text: 'if/else, loops', origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M01-04, module: M01, text: Functions, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M01-05, module: M01, text: Files, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M01-06, module: M01, text: Errors and exceptions, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M01-07, module: M01, text: Modules, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M01-08, module: M01, text: Reading others' code, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M02-01, module: M02, text: Vectorization, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M02-02, module: M02, text: DataFrame import and inspection, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M02-03, module: M02, text: Cleaning missing values, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M02-04, module: M02, text: 'Group, filter, merge', origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M02-05, module: M02, text: SQL basics with SQLite, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M03-01, module: M03, text: Descriptive statistics, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M03-02, module: M03, text: Matplotlib/Seaborn, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M03-03, module: M03, text: Scaling and feature engineering, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M03-04, module: M03, text: ML pipelines, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M03-05, module: M03, text: Train/validation/test split, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M03-06, module: M03, text: Data leakage, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M03-07, module: M03, text: sklearn Pipelines, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M03-08, module: M03, text: Storytelling with charts, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M04-01, module: M04, text: Linear and multiple regression, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M04-02, module: M04, text: 'MSE, R-squared', origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M04-03, module: M04, text: 'Logistic regression, decision trees', origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M04-04, module: M04, text: 'Confusion matrix, precision, recall, F1', origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M04-05, module: M04, text: Gradient descent from scratch, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M04-06, module: M04, text: 'KNN, SVM', origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M05-01, module: M05, text: 'Bias-variance, cross-validation', origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M05-02, module: M05, text: 'Random forests, gradient boosting', origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M05-03, module: M05, text: Hyperparameter tuning, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M05-04, module: M05, text: K-means, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M05-05, module: M05, text: XGBoost/LightGBM, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M05-06, module: M05, text: PCA, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M05-07, module: M05, text: Class imbalance, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M05B-01, module: M05B, text: Perceptron to MLP, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M05B-02, module: M05B, text: Training in PyTorch, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M05B-03, module: M05B, text: Embeddings, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M05B-04, module: M05B, text: Transformer intuition, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M06-01, module: M06, text: 'Foundation models (GPT, Gemini, Llama)', origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M06-02, module: M06, text: Chain-of-thought and few-shot prompting, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M06-03, module: M06, text: RAG, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M06-04, module: M06, text: Agents with planning and tools, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M06-05, module: M06, text: Embeddings and vector DBs, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M06-06, module: M06, text: 'LLM evaluation, cost/latency', origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M06-07, module: M06, text: Safety and responsible AI, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M06-08, module: M06, text: Running open models locally, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M07-01, module: M07, text: 'Scoping, data sourcing and prep', origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M07-02, module: M07, text: Model selection, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M07-03, module: M07, text: Evaluation and documentation, origin: benchmark, benchmark_mapping: unverified}
+- {id: OUT-M07-04, module: M07, text: Deploy on Hugging Face Spaces, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M07-05, module: M07, text: GitHub portfolio, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-M07-06, module: M07, text: Presenting results, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-CX-01, module: CX, text: Git/GitHub, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-CX-02, module: CX, text: Writing a README, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-CX-03, module: CX, text: Interview prep, origin: extension, benchmark_mapping: not-applicable}
+- {id: OUT-CX-04, module: CX, text: Contributing to open source, origin: extension, benchmark_mapping: not-applicable}

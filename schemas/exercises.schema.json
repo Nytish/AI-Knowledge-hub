@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb:exercises",
+  "title": "Lesson exercises and reference solutions",
+  "type": "object",
+  "required": ["lesson_id", "exercises"],
+  "additionalProperties": false,
+  "properties": {
+    "lesson_id": {"$ref": "kb:common#/$defs/lesson_id"},
+    "exercises": {"type": "array", "minItems": 3, "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "level", "title", "solution"],
+      "properties": {
+        "id": {"$ref": "kb:common#/$defs/exercise_id"},
+        "level": {"enum": ["warm-up", "practice", "challenge"]},
+        "title": {"$ref": "kb:common#/$defs/nonempty"},
+        "objective": {"type": "integer", "minimum": 1, "maximum": 3},
+        "solution": {"type": "string", "minLength": 1}
+      }}}
+  }
+}

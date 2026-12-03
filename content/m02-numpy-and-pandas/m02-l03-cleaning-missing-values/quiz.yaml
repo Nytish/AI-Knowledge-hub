@@ -1,0 +1,39 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: "M02-L03"
+questions:
+  - id: q1
+    type: predict-output
+    prompt: "What does this code print?"
+    code: "import numpy as np\nimport pandas as pd\nprint(pd.Series([1, np.nan, 3]).isna().sum())"
+    answer: "1"
+    explanation: "`isna()` gives `False, True, False`: only the middle value is missing. `sum()` counts the `True` values, so the answer is 1, the number of gaps (not 4, the sum of the values)."
+    objective: 1
+  - id: q2
+    type: single-choice
+    prompt: "A column `x` has 3 missing values. Why does `(df[\"x\"] == np.nan).sum()` give 0?"
+    options: ["Because NaN is not equal to anything, not even to another NaN, so == with NaN always gives False", "Because pandas deletes missing values before comparing", "Because np.nan must be written as the text \"nan\"", "Because == only works on numbers, and NaN is text"]
+    answer: 0
+    explanation: "`NaN` means \"unknown\". Two unknown values are not known to be equal, so `np.nan == np.nan` is `False`: `==`, `<` and `>` with `NaN` always give `False` (only `!=` gives `True`). Nothing is deleted, and `NaN` is a special float value, not text. Use `df[\"x\"].isna()` to find missing values."
+    objective: 1
+  - id: q3
+    type: single-choice
+    prompt: "A table has 10 rows. One column has a missing value in 3 rows; all other columns are complete. What does `df.dropna()` (no options) return?"
+    options: ["The table with only the 3 empty cells removed; the rows keep their other values", "A table of 7 rows: each row with a gap is removed completely", "The table without that column", "The same 10 rows, because you did not give subset="]
+    answer: 1
+    explanation: "Without options, `dropna()` removes every **row** that has a gap in any column, so the 3 rows go and 7 remain. A table cannot have a hole removed from one cell. Removing columns needs `axis=\"columns\"`. `subset=` limits which columns are looked at; without it, all columns are. And `df` itself stays unchanged unless you assign the result."
+    objective: 2
+  - id: q4
+    type: single-choice
+    prompt: "A shop's daily sales sheet leaves the sales cell empty on days the shop was closed. You want the average sales on days the shop was open. What should you do with the empty cells?"
+    options: ["Fill them with 0, then take the mean", "Leave them missing (or drop those days), then take the mean", "Forward-fill them with the previous day's sales, then take the mean", "Fill them with the largest sales value, then take the mean"]
+    answer: 1
+    explanation: "An empty cell here means \"closed\", not \"zero sales on an open day\". Leaving it as `NaN` works because `mean()` skips missing values, so only open days count; dropping those days gives the same result. Filling with 0 adds invented zero-sales days and pulls the average down. Forward fill and the largest value invent sales that never happened."
+    objective: 3
+  - id: q5
+    type: single-choice
+    prompt: "A humidity column has the values 10, 11, 12 and 13, one faulty reading of 500, and two gaps. Which fill value keeps the two filled values typical of the column?"
+    options: ["The mean, 109.2", "The median, 12", "Both, because the mean and the median are the same here", "0"]
+    answer: 1
+    explanation: "The mean is (10 + 11 + 12 + 13 + 500) / 5 = 109.2: the one faulty value drags it far above every normal reading. The median is the middle of the sorted values, 12, and one extreme value barely moves it. That is why the median is the safer fill when a column has outliers. 0 would be far below every real value."
+    objective: 3

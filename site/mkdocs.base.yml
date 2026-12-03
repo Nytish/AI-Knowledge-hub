@@ -1,0 +1,69 @@
+# Base MkDocs configuration. `sitegen build` merges the generated `nav`, absolute `docs_dir`/`site_dir`/`custom_dir`
+# (and, for the offline bundle, use_directory_urls: false + the offline plugin) into build/mkdocs*.yml.
+# Do not run mkdocs directly on this file.
+site_name: Free AI/ML Knowledge Base
+site_description: Free, practical AI and machine-learning lessons. No account, no tracking, works offline.
+copyright: Content CC BY-SA 4.0, code MIT. Independent project, not affiliated with any institution.
+strict: true
+use_directory_urls: true
+theme:
+  name: material
+  language: en
+  font: false            # system fonts only: no Google Fonts request (privacy, D-052)
+  features:
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+extra_css:
+  - assets/css/extra.css
+extra_javascript:
+  - assets/js/a11y.js
+extra:
+  generator: false
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      permalink_title: Link to this section
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+plugins:
+  - search
+  - privacy:
+      # Material's JS bundle names mermaid on unpkg (only used for mermaid diagrams, which we do not use).
+      # Never download or load it: this site makes no third-party requests.
+      assets_exclude:
+        - unpkg.com/*
+        - '*mermaid*'
+validation:
+  omitted_files: info
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn

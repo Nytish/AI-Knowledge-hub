@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb:resources",
+  "title": "Free learning-resource and dataset catalogue",
+  "type": "object",
+  "required": ["schema_version", "resources"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "resources": {"type": "array", "items": {"$ref": "#/$defs/resource"}}
+  },
+  "$defs": {
+    "resource": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "title", "provider", "url", "kind", "topics", "level", "languages", "cost_access", "requires_account",
+                   "license", "reuse", "attribution", "license_checked", "url_checked", "url_check_method", "status", "evidence"],
+      "properties": {
+        "id": {"$ref": "kb:common#/$defs/resource_id"},
+        "title": {"$ref": "kb:common#/$defs/nonempty"},
+        "provider": {"$ref": "kb:common#/$defs/nonempty"},
+        "url": {"type": "string", "pattern": "^https://"},
+        "redirect_url": {"type": ["string", "null"]},
+        "kind": {"enum": ["documentation", "course", "video", "book", "article", "dataset", "tool", "interactive"]},
+        "topics": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "level": {"enum": ["beginner", "intermediate", "advanced", "mixed"]},
+        "languages": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$"}},
+        "cost_access": {"enum": ["free-to-access", "free-with-account", "limited-free-tier", "audit-access", "open-licence",
+                                 "public-documentation", "trial", "paid"]},
+        "requires_account": {"type": ["boolean", "null"], "description": "null = not observed"},
+        "license": {"type": "string", "minLength": 1, "description": "SPDX identifier, 'proprietary', 'unknown' or 'custom:<name>'"},
+        "license_url": {"type": ["string", "null"]},
+        "reuse": {"enum": ["link-only", "adapt-with-attribution", "redistribute-with-attribution", "redistribute", "unknown"]},
+        "attribution": {"type": ["string", "null"]},
+        "lessons": {"type": "array", "items": {"$ref": "kb:common#/$defs/lesson_id"}},
+        "license_checked": {"oneOf": [{"type": "null"}, {"$ref": "kb:common#/$defs/date"}], "description": "Date the licence evidence was observed; null = no licence confirmed."},
+        "url_checked": {"oneOf": [{"type": "null"}, {"$ref": "kb:common#/$defs/date"}], "description": "Date the hosted URL was opened/fetched; null = never."},
+        "url_check_method": {"type": ["string", "null"]},
+        "url_scope": {"enum": ["page", "site-root", "repository"]},
+        "status": {"enum": ["url-and-licence-verified", "licence-source-verified", "unverified", "needs_recheck", "dead"]},
+        "evidence": {"type": ["string", "null"], "description": "Licence evidence: how and where access/licence were checked (method, source, observed text)."},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

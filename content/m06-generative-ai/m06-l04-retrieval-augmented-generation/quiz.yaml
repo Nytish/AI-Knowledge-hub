@@ -1,0 +1,61 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in notebook.ipynb with answers inside <details> blocks.
+lesson_id: M06-L04
+questions:
+- id: q1
+  type: single-choice
+  prompt: Which order of RAG steps is correct?
+  options:
+  - generate, retrieve, chunk, embed, augment, cite
+  - chunk, embed, retrieve, augment the prompt, generate, cite
+  - embed, generate, chunk, retrieve, cite, augment
+  - retrieve, chunk, generate, embed, augment, cite
+  answer: 1
+  explanation: Documents are chunked and embedded in advance; at question time the question is embedded, the most similar chunks are retrieved, pasted into the prompt (augment), the model generates an answer, and the answer cites the source ids.
+  objective: 1
+- id: q2
+  type: true-false
+  prompt: 'True or false: with RAG, a model can no longer make things up.'
+  answer: false
+  explanation: RAG reduces made-up answers by supplying real text, but retrieval can return the wrong chunk (the sofa question), and a generator can still ignore or misread what it was given. Citations must be checked too.
+  objective: 1
+- id: q3
+  type: predict-output
+  prompt: What does this code print?
+  code: |-
+    def chunk_words_demo(text, size, overlap):
+        words = text.split()
+        step = size - overlap
+        chunks = []
+        for start in range(0, len(words), step):
+            chunks.append(" ".join(words[start:start + size]))
+            if start + size >= len(words):
+                break
+        return chunks
+
+    print(len(chunk_words_demo(" ".join(["w"] * 20), 8, 2)))
+  answer: '3'
+  explanation: 'The chunks start at word 0, 6 and 12 (every 8 - 2 = 6 words). The chunk starting at 12 reaches the last word (12 + 8 >= 20), so the loop stops: 3 chunks.'
+  objective: 2
+- id: q4
+  type: single-choice
+  prompt: For one question, the generator's answer is wrong, and the paragraph with the right answer was not among the retrieved chunks. Which measurement shows this?
+  options:
+  - recall@k of the retrieval step
+  - the temperature of the generator
+  - the number of words in the answer
+  - the length of the prompt
+  answer: 0
+  explanation: Recall@k checks whether the gold source is among the top k retrieved chunks. If it is not, the error is in retrieval, and changing the generator will not help. That is why retrieval is evaluated separately.
+  objective: 3
+- id: q5
+  type: single-choice
+  prompt: No chunk is similar enough to the question (the top score is below the threshold). What should the system do?
+  options:
+  - answer from the top chunk anyway
+  - say "I don't know" (or ask for more information)
+  - make up a plausible answer
+  - retrieve chunks at random
+  answer: 1
+  explanation: If the sources do not support an answer, the honest response is to abstain. Answering anyway produces confident answers with irrelevant citations.
+  objective: 3

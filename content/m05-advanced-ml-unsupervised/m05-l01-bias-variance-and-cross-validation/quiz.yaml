@@ -1,0 +1,60 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: M05-L01
+questions:
+- id: q1
+  type: single-choice
+  prompt: A model scores 0.99 on its training rows and 0.60 on its validation rows. What is the best description?
+  options:
+  - Underfitting (high bias)
+  - Overfitting (high variance)
+  - A good fit
+  - Nothing can be said without the test score
+  answer: 1
+  explanation: 'A very high training score with a much lower validation score is the signature of overfitting: the model has learned the training rows, accidents included, and does not carry that over to new rows. Underfitting would show low scores on both.'
+  objective: 1
+- id: q2
+  type: single-choice
+  prompt: A model scores 0.55 on its training rows and 0.54 on its validation rows, and you believe the data contain a clearer pattern. What should you try next?
+  options:
+  - A more flexible model or better features
+  - A simpler model
+  - Reporting 0.54 as final
+  - Using the test set to check
+  answer: 0
+  explanation: 'Both scores are low and close together: the model is too rigid to capture the pattern (high bias). More flexibility or better features may help. A simpler model would make underfitting worse.'
+  objective: 1
+- id: q3
+  type: predict-output
+  prompt: What does this code print?
+  code: 'import numpy as np
+
+    from sklearn.model_selection import cross_val_score
+
+    from sklearn.linear_model import LinearRegression
+
+    X = np.arange(40, dtype=float).reshape(20, 2)
+
+    y = X[:, 0]
+
+    print(len(cross_val_score(LinearRegression(), X, y, cv=4)))'
+  answer: '4'
+  explanation: cross_val_score returns one score per fold, and cv=4 means four folds, so the array has four entries and len() prints 4.
+  objective: 2
+- id: q4
+  type: single-choice
+  prompt: You want to cross-validate a model that needs StandardScaler. Where should the scaler go?
+  options:
+  - Fit it on the whole table first, then cross-validate the model
+  - Inside a Pipeline together with the model, and cross-validate the pipeline
+  - On the test set only
+  - 'Nowhere: scaling is not allowed with cross-validation'
+  answer: 1
+  explanation: Inside a Pipeline, the scaler is refitted on the fitting rows of each fold, so the validation rows never influence it. Scaling the whole table first lets information from the validation rows leak into the fit.
+  objective: 3
+- id: q5
+  type: true-false
+  prompt: 'True or false: to choose the polynomial degree, you should pick the degree with the best test-set score.'
+  answer: false
+  explanation: The test set must be kept for one final check. Choose the degree with cross-validation on the training data, then evaluate the chosen model once on the test set. Choosing by test score makes the test score optimistic.
+  objective: 3

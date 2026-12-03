@@ -1,0 +1,51 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: M03-L01
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: Four numbers for Pune
+  objective: 1
+  solution: |
+    pune = deliveries.loc[deliveries["city"] == "Pune", "minutes"]
+    mean_t = pune.mean()
+    median_t = pune.median()
+    std_t = pune.std()
+    iqr_t = pune.quantile(0.75) - pune.quantile(0.25)
+    range_t = pune.max() - pune.min()
+    var_t = pune.var()
+- id: practice-1
+  level: practice
+  title: Flag the slow Lisbon orders
+  objective: 2
+  solution: |
+    lisbon = deliveries[deliveries["city"] == "Lisbon"].copy()
+    q1 = lisbon["minutes"].quantile(0.25)
+    q3 = lisbon["minutes"].quantile(0.75)
+    iqr = q3 - q1
+    lisbon["is_outlier"] = (lisbon["minutes"] < q1 - 1.5 * iqr) | (lisbon["minutes"] > q3 + 1.5 * iqr)
+    mean_all = lisbon["minutes"].mean()
+    median_all = lisbon["minutes"].median()
+    mean_clean = lisbon.loc[~lisbon["is_outlier"], "minutes"].mean()
+    median_clean = lisbon.loc[~lisbon["is_outlier"], "minutes"].median()
+- id: challenge-1
+  level: challenge
+  title: A per-city summary in two sentences
+  objective: 3
+  solution: |
+    def iqr_of(values):
+        return values.quantile(0.75) - values.quantile(0.25)
+
+    def pct_over_60(values):
+        return (values > 60).mean() * 100
+
+    summary = (
+        deliveries.groupby("city")
+        .agg(n=("minutes", "size"), median=("minutes", "median"),
+             iqr=("minutes", iqr_of), pct_over_60=("minutes", pct_over_60))
+        .sort_values("median")
+    )
+    slowest = summary.index[-1]
+    summary_text = (f"{slowest} is the slowest city, with a median delivery time of "
+                    f"{summary['median'].iloc[-1]:.0f} minutes. "
+                    f"{summary['pct_over_60'].iloc[-1]:.1f}% of its orders took more than an hour.")

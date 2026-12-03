@@ -1,0 +1,111 @@
+# Weekly full validation (decision D-009) and before releases (run manually).
+# Executes ALL lesson notebooks and exercises, rechecks every catalogue link (report only), builds the site,
+# audits dependencies (report only) and scans the full git history for secrets with the repo's own scanner.
+# A link failure is reported, not auto-fixed: a transient failure means needs_recheck, never dead (QUALITY_GATES.md).
+# NOTE: actions are tag-pinned (D-021); run scripts/pin_actions.sh online before going public (P1-16).
+name: scheduled-full
+
+on:
+  schedule:
+    - cron: "23 3 * * 1"   # Mondays 03:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-full
+  cancel-in-progress: false
+
+env:
+  PYTHONPATH: tools
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  full:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            requirements-notebooks.txt
+            requirements-site.txt
+
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pip install -r requirements-notebooks.txt --extra-index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements-site.txt pip-audit
+
+      - name: Unit tests
+        run: python -m pytest
+
+      - name: Static validation
+        run: python -m kb validate-all
+
+      - name: Execute all notebooks and test all exercises
+        run: python -m kb run-lessons --all
+
+      - name: Execute project notebooks (starter + reference solution)
+        run: |
+          shopt -s nullglob
+          nbs=(projects/*/*.ipynb)
+          if [ ${#nbs[@]} -gt 0 ]; then python -m kb validate-notebooks "${nbs[@]}" --execute; fi
+
+      - name: Recheck resource links (report only)
+        continue-on-error: true
+        run: python -m kb validate-resources --check-urls | tee link-report.txt
+
+      - name: Build site (if generator present)
+        run: |
+          if [ -d tools/sitegen ]; then python -m sitegen build; else echo "tools/sitegen not found; skipped"; fi
+
+      - name: Dependency audit (report only)
+        continue-on-error: true
+        run: |
+          for f in requirements-*.txt; do
+            echo "== $f"
+            pip-audit -r "$f" --no-deps --disable-pip || echo "pip-audit did not complete for $f"
+          done 2>&1 | tee audit-report.txt
+
+      - name: Secret scan of full history (report-first, fails on a finding)
+        run: |
+          python -m kb scan-secrets
+          python - <<'PY'
+          import subprocess, sys
+          from kb.common import Report
+          from kb.security import scan_text
+          log = subprocess.run(["git", "log", "--all", "-p", "--no-color", "--format=commit %H"],
+                               capture_output=True, text=True, errors="replace", check=True).stdout
+          r = Report("history secret scan")
+          scan_text(log, "git-history", r)
+          print(r.render())
+          sys.exit(0 if r.ok else 1)
+          PY
+
+      - name: Publish reports
+        if: always()
+        run: |
+          {
+            echo '## Resource link check'; echo '```'; tail -n 60 link-report.txt 2>/dev/null || echo "no report"; echo '```'
+            echo '## Dependency audit'; echo '```'; tail -n 60 audit-report.txt 2>/dev/null || echo "no report"; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scheduled-reports
+          path: |
+            link-report.txt
+            audit-report.txt
+          if-no-files-found: ignore
+          retention-days: 30

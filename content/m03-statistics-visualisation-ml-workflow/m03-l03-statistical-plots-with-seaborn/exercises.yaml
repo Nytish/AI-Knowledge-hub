@@ -1,0 +1,39 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: M03-L03
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: Melt the exam scores
+  objective: 1
+  solution: |
+    long_scores = pd.melt(scores_wide, var_name="school", value_name="score")
+- id: practice-1
+  level: practice
+  title: A grouped box plot of yield
+  objective: 2
+  solution: |
+    fig, ax = plt.subplots(figsize=(7, 3.8))
+    ax = sns.boxplot(data=farms, x="region", y="yield_t_ha", hue="irrigation", palette="colorblind", ax=ax)
+    ax.set_title("Wheat yield by region and irrigation type")
+    ax.set_ylabel("Yield (t/ha)")
+    plt.show()
+- id: challenge-1
+  level: challenge
+  title: The most predictable way to commute
+  objective: 3
+  solution: |
+    grouped = commute.groupby("mode")["minutes"]
+    mode_summary = pd.DataFrame({"median": grouped.median(),
+                                 "iqr": grouped.quantile(0.75) - grouped.quantile(0.25)})
+    most_predictable = mode_summary["iqr"].idxmin()
+    least_predictable = mode_summary["iqr"].idxmax()
+    finding = (f"{most_predictable} is the most predictable mode (IQR {mode_summary.loc[most_predictable, 'iqr']:.1f} minutes); "
+               f"{least_predictable} is the least predictable (IQR {mode_summary.loc[least_predictable, 'iqr']:.1f} minutes).")
+
+    fig, ax = plt.subplots(figsize=(7, 3.8))
+    ax = sns.histplot(data=commute, x="minutes", hue="mode", element="step", palette="colorblind", ax=ax)
+    ax.set_title("Commute time by transport mode")
+    ax.set_xlabel("Commute time (minutes)")
+    ax.set_ylabel("Number of trips")
+    plt.show()

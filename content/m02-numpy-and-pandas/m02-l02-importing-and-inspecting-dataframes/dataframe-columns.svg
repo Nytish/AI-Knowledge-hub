@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" role="img" aria-labelledby="df-title df-desc">
+  <title id="df-title">A DataFrame is columns (Series) that share one index</title>
+  <desc id="df-desc">On the left, a narrow column headed index holds the row labels 0, 1, 2 and 3. To its right stand four separate column boxes: train_no (dtype int64), route (text), departure_date (datetime) and arrival_delay_min (float64), each with four values. Under each box is the word Series. A bracket over the four boxes reads: DataFrame = Series that share one index. A dashed line runs across row 3 through every column, showing that the values in one row belong to the same train run.</desc>
+  <rect x="0" y="0" width="680" height="360" fill="#ffffff"/>
+  <text x="390" y="28" font-family="sans-serif" fill="#000000" font-size="16" text-anchor="middle">DataFrame = Series that share one index</text>
+  <path d="M 110 42 L 110 50 L 670 50 L 670 42" fill="none" stroke="#000000" stroke-width="2"/>
+  <rect x="20" y="70" width="60" height="200" fill="#e6e6e6" stroke="#000000"/>
+  <text x="50" y="96" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle" font-style="italic">index</text>
+  <text x="50" y="136" font-family="sans-serif" fill="#000000" font-size="15" text-anchor="middle">0</text>
+  <text x="50" y="176" font-family="sans-serif" fill="#000000" font-size="15" text-anchor="middle">1</text>
+  <text x="50" y="216" font-family="sans-serif" fill="#000000" font-size="15" text-anchor="middle">2</text>
+  <text x="50" y="256" font-family="sans-serif" fill="#000000" font-size="15" text-anchor="middle">3</text>
+  <rect x="110" y="70" width="100" height="200" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <line x1="110" y1="110" x2="210" y2="110" stroke="#000000"/>
+  <text x="160.0" y="88" font-family="sans-serif" fill="#000000" font-size="13" text-anchor="middle" font-weight="bold">train_no</text>
+  <text x="160.0" y="104" font-family="sans-serif" fill="#000000" font-size="12" text-anchor="middle">dtype: int64</text>
+  <text x="160.0" y="136" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">90110</text>
+  <text x="160.0" y="176" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">90180</text>
+  <text x="160.0" y="216" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">90122</text>
+  <text x="160.0" y="256" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">90125</text>
+  <text x="160.0" y="294" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle" font-style="italic">Series</text>
+  <rect x="220" y="70" width="130" height="200" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <line x1="220" y1="110" x2="350" y2="110" stroke="#000000"/>
+  <text x="285.0" y="88" font-family="sans-serif" fill="#000000" font-size="13" text-anchor="middle" font-weight="bold">route</text>
+  <text x="285.0" y="104" font-family="sans-serif" fill="#000000" font-size="12" text-anchor="middle">dtype: text</text>
+  <text x="285.0" y="136" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">Mumbai-Pune</text>
+  <text x="285.0" y="176" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">Delhi-Agra</text>
+  <text x="285.0" y="216" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">Delhi-Agra</text>
+  <text x="285.0" y="256" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">Delhi-Agra</text>
+  <text x="285.0" y="294" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle" font-style="italic">Series</text>
+  <rect x="360" y="70" width="140" height="200" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <line x1="360" y1="110" x2="500" y2="110" stroke="#000000"/>
+  <text x="430.0" y="88" font-family="sans-serif" fill="#000000" font-size="13" text-anchor="middle" font-weight="bold">departure_date</text>
+  <text x="430.0" y="104" font-family="sans-serif" fill="#000000" font-size="12" text-anchor="middle">dtype: datetime</text>
+  <text x="430.0" y="136" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">2025-03-25</text>
+  <text x="430.0" y="176" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">2025-03-23</text>
+  <text x="430.0" y="216" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">2025-03-22</text>
+  <text x="430.0" y="256" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">2025-03-13</text>
+  <text x="430.0" y="294" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle" font-style="italic">Series</text>
+  <rect x="510" y="70" width="150" height="200" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <line x1="510" y1="110" x2="660" y2="110" stroke="#000000"/>
+  <text x="585.0" y="88" font-family="sans-serif" fill="#000000" font-size="13" text-anchor="middle" font-weight="bold">arrival_delay_min</text>
+  <text x="585.0" y="104" font-family="sans-serif" fill="#000000" font-size="12" text-anchor="middle">dtype: float64</text>
+  <text x="585.0" y="136" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">13.0</text>
+  <text x="585.0" y="176" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">18.0</text>
+  <text x="585.0" y="216" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">31.0</text>
+  <text x="585.0" y="256" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">10.0</text>
+  <text x="585.0" y="294" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle" font-style="italic">Series</text>
+  <line x1="20" y1="262" x2="660" y2="262" stroke="#000000" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="20" y="330" font-family="sans-serif" fill="#000000" font-size="14">Dashed line: row 3 is one train run; its values sit at the same index label in every column.</text>
+</svg>

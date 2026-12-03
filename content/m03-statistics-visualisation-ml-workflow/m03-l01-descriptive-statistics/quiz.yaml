@@ -1,0 +1,59 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: M03-L01
+questions:
+- id: q1
+  type: single-choice
+  prompt: Five households used 10, 12, 13, 14 and 200 kWh of electricity last month. Which number is closer to what most of these households used?
+  options:
+  - The mean (49.8 kWh)
+  - The median (13 kWh)
+  - Both are equally close
+  - 'Neither: only the mode can describe this data'
+  answer: 1
+  explanation: 'Four of the five values are between 10 and 14. The median, 13, is the middle value and sits among them. The single value 200 pulls the mean up to 49.8, far above every household except one. There is no single most frequent value here: every value appears once, so the mode does not help.'
+  objective: 2
+- id: q2
+  type: predict-output
+  prompt: What does this code print?
+  code: 'import numpy as np
+
+    import pandas as pd
+
+    print(round(pd.Series([2, 4, 4, 6]).std(), 2), round(float(np.std([2, 4, 4, 6])), 2))'
+  answer: 1.63 1.41
+  explanation: 'Both start from the same squared distances from the mean 4: 4 + 0 + 0 + 4 = 8. pandas divides by n - 1 = 3 (the sample formula, ddof=1): the square root of 8 / 3 is about 1.63. NumPy divides by n = 4 (the population formula, ddof=0): the square root of 2 is about 1.41.'
+  objective: 1
+- id: q3
+  type: single-choice
+  prompt: A city's delivery times have an IQR of 15 minutes. What does that mean?
+  options:
+  - Every delivery is within 15 minutes of the mean
+  - The middle half of the deliveries (from Q1 to Q3) spans 15 minutes
+  - The slowest delivery took 15 minutes longer than the fastest
+  - A typical delivery takes 15 minutes
+  answer: 1
+  explanation: 'IQR = Q3 - Q1: a quarter of the deliveries are faster than Q1 and a quarter slower than Q3, so the middle 50 percent lie in a band 15 minutes wide. Max - min is the range, not the IQR. The IQR says nothing about the typical time itself; that is the median.'
+  objective: 1
+- id: q4
+  type: single-choice
+  prompt: 'A district''s monthly rainfall is very skewed: most months are dry, and the monsoon months bring huge totals. Which pair of numbers summarises it best?'
+  options:
+  - Mean and standard deviation
+  - Median and IQR
+  - Mean and range
+  - Mode and standard deviation
+  answer: 1
+  explanation: The median and the IQR depend on the middle of the sorted values, so a few huge months barely move them. The mean and the standard deviation are pulled strongly by those months, and the range depends only on the two most extreme values.
+  objective: 2
+- id: q5
+  type: single-choice
+  prompt: City A has a median delivery time of 32 minutes from 500 orders. City B has a median of 28 minutes from 6 orders. Which statement is justified?
+  options:
+  - City B is faster than city A
+  - City B's median rests on only 6 orders, so it could change a lot with more data; report the group sizes and do not call B faster yet
+  - The medians are wrong because the groups have different sizes
+  - City A is faster because it has more orders
+  answer: 1
+  explanation: With 6 orders, one or two unusual deliveries can move the median a lot, so the 4-minute difference may not hold with more data. A per-group summary should always show the group size (n) next to the median.
+  objective: 3

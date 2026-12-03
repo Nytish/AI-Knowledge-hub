@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb:rubric",
+  "title": "Project rubric",
+  "type": "object",
+  "required": ["project_id", "tier", "criteria", "pass_threshold"],
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {"$ref": "kb:common#/$defs/project_id"},
+    "tier": {"enum": ["guided", "portfolio"]},
+    "pass_threshold": {"type": "integer", "minimum": 1},
+    "criteria": {"type": "array", "minItems": 3, "items": {"type": "object", "required": ["id", "name", "levels"],
+      "properties": {"id": {"type": "string"}, "name": {"type": "string"},
+        "levels": {"type": "array", "minItems": 3, "maxItems": 4, "items": {"type": "object", "required": ["score", "descriptor"],
+          "properties": {"score": {"type": "integer", "minimum": 0}, "descriptor": {"type": "string"}}}}}}}
+  }
+}

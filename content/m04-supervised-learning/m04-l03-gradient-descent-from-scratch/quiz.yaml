@@ -1,0 +1,55 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which objective it assesses.
+# The same questions appear in notebook.ipynb with answers inside <details> blocks.
+lesson_id: M04-L03
+questions:
+- id: q1
+  type: predict-output
+  prompt: What does this code print?
+  code: |-
+    w = 2
+    grad = 4
+    lr = 0.25
+    w = w - lr * grad
+    print(w)
+  answer: '1.0'
+  explanation: 'The step is lr times grad = 0.25 x 4 = 1, and it is subtracted: 2 - 1 = 1. Because 0.25 is a float, Python prints 1.0.'
+  objective: 1
+- id: q2
+  type: single-choice
+  prompt: 'Why does the update rule have a minus sign: w = w - lr * grad?'
+  options:
+  - The gradient points uphill, and we want to go downhill, so we move against it
+  - Learning rates are always negative
+  - The minus keeps w from becoming negative
+  - It makes the loss larger so the model learns faster
+  answer: 0
+  explanation: The slope (gradient) points in the direction in which the loss rises fastest. To lower the loss we step the opposite way, hence the minus sign. With a plus sign the loss would grow at every step.
+  objective: 1
+- id: q3
+  type: single-choice
+  prompt: A training loop for linear regression has just updated the weight (`w = w - lr * grad_w`). Which line correctly updates the bias `b`, whose slope is stored in `grad_b`?
+  options:
+  - b = b - lr * grad_b
+  - b = b + lr * grad_b
+  - b = b - grad_b
+  - b = lr * grad_b
+  answer: 0
+  explanation: 'The bias is a parameter like any other: move it against its own slope, scaled by the learning rate. `+` walks uphill, dropping `lr` ignores the step size, and replacing b with the step throws away its current value.'
+  objective: 2
+- id: q4
+  type: single-choice
+  prompt: 'You print the loss every 20 steps and see: 8900, 9400, 21000, 160000, 1500000. What is the most likely cause?'
+  options:
+  - The learning rate is too large
+  - The learning rate is too small
+  - The model has converged
+  - The features are standardised
+  answer: 0
+  explanation: 'A loss that grows (and grows faster and faster) means each step overshoots the bottom by more than it started away: the learning rate is too large. A rate that is too small would show a loss that falls very slowly, and a converged model shows a flat curve at a low value. (The numbers here are illustrative.)'
+  objective: 3
+- id: q5
+  type: true-false
+  prompt: 'True or false: scaling the features changes the predictions of the least-squares solution for linear regression.'
+  answer: false
+  explanation: 'The best-fitting line (and so its predictions) is the same whether or not you rescale the inputs; only the coefficient values change. What scaling changes is the path of gradient descent: with similar-sized features the loss surface is a round bowl rather than a long narrow valley, so one learning rate works for all parameters.'
+  objective: 3

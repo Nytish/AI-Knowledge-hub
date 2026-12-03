@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb:quiz",
+  "title": "Lesson self-check quiz",
+  "type": "object",
+  "required": ["lesson_id", "questions"],
+  "additionalProperties": false,
+  "properties": {
+    "lesson_id": {"$ref": "kb:common#/$defs/lesson_id"},
+    "questions": {"type": "array", "minItems": 5, "maxItems": 5, "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "type", "prompt", "answer", "explanation", "objective"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^q[1-5]$"},
+        "type": {"enum": ["single-choice", "multiple-choice", "true-false", "predict-output"]},
+        "prompt": {"$ref": "kb:common#/$defs/nonempty"},
+        "code": {"type": "string"},
+        "options": {"type": "array", "minItems": 2, "maxItems": 6, "items": {"type": "string"}},
+        "answer": {},
+        "explanation": {"$ref": "kb:common#/$defs/nonempty"},
+        "objective": {"type": "integer", "minimum": 1, "maximum": 3}
+      }}}
+  }
+}

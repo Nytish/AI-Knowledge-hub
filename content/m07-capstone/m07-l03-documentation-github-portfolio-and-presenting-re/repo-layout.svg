@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" role="img" aria-labelledby="rl-title rl-desc">
+  <title id="rl-title">A clean portfolio repository: what to keep and what never to commit</title>
+  <desc id="rl-desc">A folder tree on the left and a label for each entry on the right. Keep: README.md (the front page), LICENSE (what others may do), requirements.txt (pinned versions), a notebooks folder (a notebook that reruns from top to bottom) and a reports folder with the model card. Never commit: a .env file with tokens or passwords, key files that end in .pem, and raw data files in data/raw. A .gitignore file lists these so Git skips them. The portfolio can be public or private.</desc>
+  <style>
+    .head { font-family: sans-serif; font-size: 15px; font-weight: bold; fill: #1a1a1a; }
+    .mono { font-family: monospace; font-size: 14px; fill: #1a1a1a; }
+    .body { font-family: sans-serif; font-size: 13px; fill: #1a1a1a; }
+    .keep { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .never { fill: #d9d9d9; stroke: #1a1a1a; stroke-width: 2; stroke-dasharray: 6 3; }
+    .tag { font-family: sans-serif; font-size: 12px; font-weight: bold; fill: #1a1a1a; }
+  </style>
+  <rect width="680" height="330" fill="#ffffff"/>
+  <text x="20" y="26" class="head">my-capstone/</text>
+  <text x="330" y="26" class="head">Why</text>
+
+  <rect x="20" y="38" width="290" height="28" rx="4" class="keep"/>
+  <text x="30" y="57" class="mono">README.md</text><text x="240" y="57" class="tag">KEEP</text>
+  <text x="330" y="57" class="body">front page: what, how to run, results, limits</text>
+
+  <rect x="20" y="72" width="290" height="28" rx="4" class="keep"/>
+  <text x="30" y="91" class="mono">LICENSE</text><text x="240" y="91" class="tag">KEEP</text>
+  <text x="330" y="91" class="body">what others may do with your code</text>
+
+  <rect x="20" y="106" width="290" height="28" rx="4" class="keep"/>
+  <text x="30" y="125" class="mono">requirements.txt</text><text x="240" y="125" class="tag">KEEP</text>
+  <text x="330" y="125" class="body">pinned versions, so others get the same results</text>
+
+  <rect x="20" y="140" width="290" height="28" rx="4" class="keep"/>
+  <text x="30" y="159" class="mono">notebooks/</text><text x="240" y="159" class="tag">KEEP</text>
+  <text x="330" y="159" class="body">runs top to bottom, fixed seed</text>
+
+  <rect x="20" y="174" width="290" height="28" rx="4" class="keep"/>
+  <text x="30" y="193" class="mono">reports/model_card.md</text><text x="240" y="193" class="tag">KEEP</text>
+  <text x="330" y="193" class="body">what the model is for and where it fails</text>
+
+  <rect x="20" y="214" width="290" height="28" rx="4" class="never"/>
+  <text x="30" y="233" class="mono">.env</text><text x="226" y="233" class="tag">NEVER</text>
+  <text x="330" y="233" class="body">tokens and passwords leak once published</text>
+
+  <rect x="20" y="248" width="290" height="28" rx="4" class="never"/>
+  <text x="30" y="267" class="mono">keys/server.pem</text><text x="226" y="267" class="tag">NEVER</text>
+  <text x="330" y="267" class="body">private keys</text>
+
+  <rect x="20" y="282" width="290" height="28" rx="4" class="never"/>
+  <text x="30" y="301" class="mono">data/raw/</text><text x="226" y="301" class="tag">NEVER</text>
+  <text x="330" y="301" class="body">raw or personal data stays out; list it in .gitignore</text>
+</svg>

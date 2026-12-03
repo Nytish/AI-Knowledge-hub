@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="gap-title gap-desc">
+  <title id="gap-title">Three kinds of gaps, and which ones isna() can see</title>
+  <desc id="gap-desc">Three boxes in a row show three kinds of missing value. Box 1: NaN, a true gap; under it the words "isna() sees it: yes". Box 2: -99, a sentinel code written by a broken logger; "isna() sees it: no". Box 3: empty text "", for example a blank name; "isna() sees it: no". Arrows from boxes 2 and 3 point down to a step labelled replace(-99, np.nan) and replace("", np.nan). An arrow from box 1 and the arrow from the replace step meet at a final box: NaN everywhere, now isna().sum() counts all gaps. Then choose: leave, drop or fill.</desc>
+  <rect x="0" y="0" width="640" height="330" fill="#ffffff"/>
+  <rect x="30" y="20" width="180" height="100" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <text x="120" y="58" font-family="monospace" fill="#000000" font-size="26" text-anchor="middle">NaN</text>
+  <text x="120" y="82" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">a true gap</text>
+  <text x="120" y="106" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle" font-weight="bold">isna() sees it: YES</text>
+  <rect x="230" y="20" width="180" height="100" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <text x="320" y="58" font-family="monospace" fill="#000000" font-size="26" text-anchor="middle">-99</text>
+  <text x="320" y="82" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">a sentinel code</text>
+  <text x="320" y="106" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle" font-weight="bold">isna() sees it: NO</text>
+  <rect x="430" y="20" width="180" height="100" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <text x="520" y="58" font-family="monospace" fill="#000000" font-size="26" text-anchor="middle">&quot;&quot;</text>
+  <text x="520" y="82" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle">empty text</text>
+  <text x="520" y="106" font-family="sans-serif" fill="#000000" font-size="14" text-anchor="middle" font-weight="bold">isna() sees it: NO</text>
+  <rect x="230" y="160" width="380" height="50" fill="#e6e6e6" stroke="#000000" stroke-dasharray="6 4"/>
+  <text x="420" y="182" font-family="monospace" fill="#000000" font-size="14" text-anchor="middle">replace(-99, np.nan)</text>
+  <text x="420" y="200" font-family="monospace" fill="#000000" font-size="14" text-anchor="middle">replace("", np.nan)</text>
+  <line x1="320" y1="120" x2="320" y2="150" stroke="#000000" stroke-width="2"/>
+  <polygon points="314,148 326,148 320,160" fill="#000000"/>
+  <line x1="520" y1="120" x2="520" y2="150" stroke="#000000" stroke-width="2"/>
+  <polygon points="514,148 526,148 520,160" fill="#000000"/>
+  <line x1="120" y1="120" x2="120" y2="240" stroke="#000000" stroke-width="2"/>
+  <polygon points="114,238 126,238 120,250" fill="#000000"/>
+  <line x1="420" y1="210" x2="420" y2="240" stroke="#000000" stroke-width="2"/>
+  <polygon points="414,238 426,238 420,250" fill="#000000"/>
+  <rect x="30" y="250" width="580" height="60" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <text x="320" y="274" font-family="sans-serif" fill="#000000" font-size="15" text-anchor="middle">NaN everywhere: now isna().sum() counts every gap.</text>
+  <text x="320" y="296" font-family="sans-serif" fill="#000000" font-size="15" text-anchor="middle">Then choose per column: leave, drop or fill.</text>
+</svg>

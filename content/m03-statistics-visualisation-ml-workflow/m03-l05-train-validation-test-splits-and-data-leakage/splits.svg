@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-labelledby="sp-title sp-desc" font-family="sans-serif" font-size="14">
+  <title id="sp-title">One table of rows cut into training, validation and test sets, and a timeline split</title>
+  <desc id="sp-desc">Top: one long bar standing for all rows, cut into three parts from left to right: a large plain training part (about 70 percent, "learn from it"), a dotted validation part (about 15 percent, "choose settings with it") and a cross-hatched test part (about 15 percent, "final check, used once"). Bottom: a time arrow from month 1 to month 12; a plain bar covers months 1 to 9 and is labelled "train on the past"; a cross-hatched bar covers months 10 to 12 and is labelled "test on the later months".</desc>
+  <defs>
+    <pattern id="sp-dots" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#e8e8e8"/><circle cx="4" cy="4" r="1.6" fill="#555"/></pattern>
+    <pattern id="sp-cross" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#bdbdbd"/><path d="M0 0L8 8M8 0L0 8" stroke="#222" stroke-width="1"/></pattern>
+    <marker id="sp-arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#222"/></marker>
+  </defs>
+  <rect width="720" height="360" fill="#ffffff"/>
+  <text x="20" y="26" font-weight="bold">1. Random split: every row goes to exactly one set</text>
+  <text x="230" y="58" text-anchor="middle" font-weight="bold">TRAINING (about 70%)</text>
+  <text x="505" y="58" text-anchor="middle" font-weight="bold">VALIDATION</text>
+  <text x="635" y="58" text-anchor="middle" font-weight="bold">TEST</text>
+  <rect x="20" y="68" width="420" height="50" fill="#ffffff" stroke="#222" stroke-width="2"/>
+  <rect x="440" y="68" width="130" height="50" fill="url(#sp-dots)" stroke="#222" stroke-width="2"/>
+  <rect x="570" y="68" width="130" height="50" fill="url(#sp-cross)" stroke="#222" stroke-width="2"/>
+  <text x="230" y="142" text-anchor="middle">learn from it</text>
+  <text x="505" y="142" text-anchor="middle">choose settings</text>
+  <text x="505" y="160" text-anchor="middle">with it (15%)</text>
+  <text x="635" y="142" text-anchor="middle">final check,</text>
+  <text x="635" y="160" text-anchor="middle">used once (15%)</text>
+  <text x="20" y="214" font-weight="bold">2. Time split: the test rows come after the training rows</text>
+  <text x="245" y="246" text-anchor="middle" font-weight="bold">TRAIN on the past</text>
+  <text x="545" y="246" text-anchor="middle" font-weight="bold">TEST on the later months</text>
+  <rect x="20" y="256" width="450" height="40" fill="#ffffff" stroke="#222" stroke-width="2"/>
+  <rect x="470" y="256" width="150" height="40" fill="url(#sp-cross)" stroke="#222" stroke-width="2"/>
+  <line x1="20" y1="320" x2="700" y2="320" stroke="#222" stroke-width="2" marker-end="url(#sp-arr)"/>
+  <text x="20" y="344">month 1</text>
+  <text x="245" y="344" text-anchor="middle">months 1 to 9</text>
+  <text x="545" y="344" text-anchor="middle">months 10 to 12</text>
+  <text x="700" y="344" text-anchor="end">time</text>
+</svg>

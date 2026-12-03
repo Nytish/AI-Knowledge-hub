@@ -1,0 +1,65 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in notebook.ipynb with answers inside <details> blocks.
+lesson_id: M05B-L01
+questions:
+- id: q1
+  type: predict-output
+  prompt: What does this code print?
+  code: 'import numpy as np
+
+    print(np.maximum(0.0, 2 * 1.0 + (-1) * 3.0 + 0.5))'
+  answer: '0.0'
+  explanation: The weighted sum plus bias is 2 - 3 + 0.5 = -0.5, which is negative, and ReLU turns negative values
+    into 0 (here written with np.maximum(0.0, ...)).
+  objective: 1
+- id: q2
+  type: single-choice
+  prompt: What does the bias of a neuron do?
+  options:
+  - It scales every input by the same factor.
+  - It is the output of the neuron.
+  - It shifts the weighted sum up or down before the activation, moving where the neuron switches on.
+  - It chooses which activation function is used.
+  answer: 2
+  explanation: The bias is a constant added to the weighted sum. A larger bias makes the neuron switch on more easily;
+    a negative one makes it more reluctant. The weights scale the inputs; the output is what comes out of the activation;
+    the activation is chosen by the designer.
+  objective: 1
+- id: q3
+  type: single-choice
+  prompt: Why can a single step neuron not solve XOR?
+  options:
+  - It has too few inputs.
+  - XOR needs a learning rate.
+  - Step activations are not allowed in networks.
+  - Its decision boundary is a straight line, and no straight line separates the on corners from the off corners.
+  answer: 3
+  explanation: A single neuron splits the plane with one straight line. For XOR the two on points are on opposite
+    corners of a square, so any line that puts them together also catches an off corner. A hidden layer fixes this
+    by combining several lines.
+  objective: 2
+- id: q4
+  type: single-choice
+  prompt: Two linear layers are stacked with no activation between them. What is the result equivalent to?
+  options:
+  - 'A single linear layer: the two weight matrices multiply into one matrix.'
+  - A network with a ReLU in the middle.
+  - A network that can solve XOR.
+  - A layer with twice as many inputs.
+  answer: 0
+  explanation: '(X @ W1) @ W2 equals X @ (W1 @ W2): one linear map. Depth only helps when an activation bends the
+    signal between layers.'
+  objective: 2
+- id: q5
+  type: single-choice
+  prompt: Which statement about backpropagation and gradient descent is right?
+  options:
+  - They are two competing learning rules.
+  - Gradient descent computes the gradients, and backpropagation updates the biases.
+  - Backpropagation is only used for step activations.
+  - Backpropagation computes the gradients of the loss for all weights efficiently, and gradient descent uses them
+    to update the weights.
+  answer: 3
+  explanation: Backpropagation is the chain rule applied from the output back to the input to get all gradients
+    in one sweep. Gradient descent (M04-L03) takes those gradients and steps the weights downhill. They work together.
+  objective: 3

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" role="img" aria-labelledby="pa-title pa-desc">
+  <title id="pa-title">The parts of a reusable prompt</title>
+  <desc id="pa-desc">A prompt drawn as a stack of five labelled blocks, top to bottom: 1 Role ("You are a careful assistant..."), 2 Task ("Classify the review as positive, negative or mixed"), 3 Examples, drawn with a dashed border because only few-shot prompts include them ("Text: ... Answer: positive"), 4 Output format ("Reply with one line: Answer: label", or for chain-of-thought "Think step by step, then Answer: label"), 5 Input ("Text: the review to classify"). An arrow from the stack points to the model's response, which then goes to a parser that returns a label or None.</desc>
+  <style>
+    .b { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .d { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; stroke-dasharray: 7 4; }
+    .g { fill: #e6e6e6; stroke: #1a1a1a; stroke-width: 2; }
+    .h { font: bold 15px sans-serif; fill: #1a1a1a; }
+    .t { font: 14px monospace; fill: #1a1a1a; }
+    .l { font: 14px sans-serif; fill: #1a1a1a; }
+    .arrow { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#ah); }
+  </style>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker></defs>
+  <rect width="680" height="330" fill="#ffffff"/>
+  <rect x="20" y="20" width="430" height="46" class="b"/><text x="30" y="40" class="h">1 Role</text><text x="30" y="58" class="t">You are a careful assistant ...</text>
+  <rect x="20" y="76" width="430" height="46" class="b"/><text x="30" y="96" class="h">2 Task</text><text x="30" y="114" class="t">Classify the review: positive/negative/mixed</text>
+  <rect x="20" y="132" width="430" height="46" class="d"/><text x="30" y="152" class="h">3 Examples (few-shot only)</text><text x="30" y="170" class="t">Text: ...  Answer: positive</text>
+  <rect x="20" y="188" width="430" height="46" class="b"/><text x="30" y="208" class="h">4 Output format (CoT: reason first)</text><text x="30" y="226" class="t">Reply with one line: 'Answer: &lt;label&gt;'</text>
+  <rect x="20" y="244" width="430" height="46" class="b"/><text x="30" y="264" class="h">5 Input</text><text x="30" y="282" class="t">Text: the review to classify</text>
+  <path d="M455 155 L498 155" class="arrow"/>
+  <rect x="500" y="120" width="160" height="60" rx="8" class="g"/><text x="512" y="146" class="h">model response</text><text x="512" y="166" class="l">free text</text>
+  <path d="M580 182 L580 228" class="arrow"/>
+  <rect x="500" y="230" width="160" height="60" rx="8" class="b"/><text x="512" y="256" class="h">parser</text><text x="512" y="276" class="l">label or None</text>
+</svg>

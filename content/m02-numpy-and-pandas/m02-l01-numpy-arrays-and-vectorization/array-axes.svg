@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="ax-title ax-desc">
+  <title id="ax-title">A 5 x 14 temperature array and the two axis directions</title>
+  <desc id="ax-desc">A grid with 5 rows and 14 columns. Each row is one city: Lisbon, Nairobi, Jaipur, Oslo and Cairo, from top to bottom (row positions 0 to 4). Each column is one day, from day 1 on the left (column 0) to day 14 on the right (column 13). The shape is written (5, 14): rows first, then columns. A solid arrow pointing down beside the grid is labelled axis=0: it goes down the rows and gives one result per day, 14 values. A dashed arrow pointing right below the grid is labelled axis=1: it goes across the columns and gives one result per city, 5 values. The Jaipur row is shaded grey only to show one row; no information depends on the shading.</desc>
+  <rect x="0" y="0" width="640" height="400" fill="#ffffff"/>
+  <text x="320" y="32" font-family="sans-serif" fill="#000000" font-size="17" text-anchor="middle">temps: shape (5, 14) = 5 rows (cities) x 14 columns (days)</text>
+  <text x="133.0" y="78" font-family="sans-serif" fill="#000000" font-size="13" text-anchor="middle">day 1</text>
+  <text x="471.0" y="78" font-family="sans-serif" fill="#000000" font-size="13" text-anchor="middle">day 14</text>
+  <text x="110" y="112.0" font-family="sans-serif" fill="#000000" font-size="15" text-anchor="end">0: Lisbon</text>
+  <rect x="120" y="90" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="146" y="90" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="172" y="90" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="198" y="90" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="224" y="90" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="250" y="90" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="276" y="90" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="302" y="90" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="328" y="90" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="354" y="90" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="380" y="90" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="406" y="90" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="432" y="90" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="458" y="90" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <text x="110" y="146.0" font-family="sans-serif" fill="#000000" font-size="15" text-anchor="end">1: Nairobi</text>
+  <rect x="120" y="124" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="146" y="124" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="172" y="124" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="198" y="124" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="224" y="124" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="250" y="124" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="276" y="124" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="302" y="124" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="328" y="124" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="354" y="124" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="380" y="124" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="406" y="124" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="432" y="124" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="458" y="124" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <text x="110" y="180.0" font-family="sans-serif" fill="#000000" font-size="15" text-anchor="end">2: Jaipur</text>
+  <rect x="120" y="158" width="26" height="34" fill="#d9d9d9" stroke="#000000" stroke-width="1"/>
+  <rect x="146" y="158" width="26" height="34" fill="#d9d9d9" stroke="#000000" stroke-width="1"/>
+  <rect x="172" y="158" width="26" height="34" fill="#d9d9d9" stroke="#000000" stroke-width="1"/>
+  <rect x="198" y="158" width="26" height="34" fill="#d9d9d9" stroke="#000000" stroke-width="1"/>
+  <rect x="224" y="158" width="26" height="34" fill="#d9d9d9" stroke="#000000" stroke-width="1"/>
+  <rect x="250" y="158" width="26" height="34" fill="#d9d9d9" stroke="#000000" stroke-width="1"/>
+  <rect x="276" y="158" width="26" height="34" fill="#d9d9d9" stroke="#000000" stroke-width="1"/>
+  <rect x="302" y="158" width="26" height="34" fill="#d9d9d9" stroke="#000000" stroke-width="1"/>
+  <rect x="328" y="158" width="26" height="34" fill="#d9d9d9" stroke="#000000" stroke-width="1"/>
+  <rect x="354" y="158" width="26" height="34" fill="#d9d9d9" stroke="#000000" stroke-width="1"/>
+  <rect x="380" y="158" width="26" height="34" fill="#d9d9d9" stroke="#000000" stroke-width="1"/>
+  <rect x="406" y="158" width="26" height="34" fill="#d9d9d9" stroke="#000000" stroke-width="1"/>
+  <rect x="432" y="158" width="26" height="34" fill="#d9d9d9" stroke="#000000" stroke-width="1"/>
+  <rect x="458" y="158" width="26" height="34" fill="#d9d9d9" stroke="#000000" stroke-width="1"/>
+  <text x="110" y="214.0" font-family="sans-serif" fill="#000000" font-size="15" text-anchor="end">3: Oslo</text>
+  <rect x="120" y="192" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="146" y="192" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="172" y="192" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="198" y="192" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="224" y="192" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="250" y="192" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="276" y="192" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="302" y="192" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="328" y="192" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="354" y="192" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="380" y="192" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="406" y="192" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="432" y="192" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="458" y="192" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <text x="110" y="248.0" font-family="sans-serif" fill="#000000" font-size="15" text-anchor="end">4: Cairo</text>
+  <rect x="120" y="226" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="146" y="226" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="172" y="226" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="198" y="226" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="224" y="226" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="250" y="226" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="276" y="226" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="302" y="226" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="328" y="226" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="354" y="226" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="380" y="226" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="406" y="226" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="432" y="226" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <rect x="458" y="226" width="26" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+  <line x1="510" y1="90" x2="510" y2="250" stroke="#000000" stroke-width="3"/>
+  <polygon points="502,246 518,246 510,264" fill="#000000"/>
+  <text x="524" y="120" font-family="sans-serif" fill="#000000" font-size="16">axis=0</text>
+  <text x="524" y="142" font-family="sans-serif" fill="#000000" font-size="14">down the rows:</text>
+  <text x="524" y="164" font-family="sans-serif" fill="#000000" font-size="14">one result</text>
+  <text x="524" y="186" font-family="sans-serif" fill="#000000" font-size="14">per day</text>
+  <text x="524" y="208" font-family="sans-serif" fill="#000000" font-size="14">(14 values)</text>
+  <line x1="120" y1="296" x2="472" y2="296" stroke="#000000" stroke-width="3" stroke-dasharray="10 5"/>
+  <polygon points="468,288 468,304 486,296" fill="#000000"/>
+  <text x="120" y="324" font-family="sans-serif" fill="#000000" font-size="16">axis=1: across the columns,</text>
+  <text x="120" y="346" font-family="sans-serif" fill="#000000" font-size="14">one result per city (5 values)</text>
+  <text x="120" y="370" font-family="sans-serif" fill="#000000" font-size="13">Grey row: Jaipur, row 2 (row positions start at 0)</text>
+</svg>

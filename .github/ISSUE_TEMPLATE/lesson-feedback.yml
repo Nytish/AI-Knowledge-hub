@@ -1,0 +1,76 @@
+name: Lesson feedback
+description: Tell us how a lesson felt to learn (clarity, pace, difficulty). Beta testers can use this too.
+title: "[Feedback] <lesson ID>"
+labels: ["lesson-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your feedback. All of it is optional; answer only what you want.
+        **Privacy:** issues are public and show your GitHub username. Please do not include
+        your name, email, location or any other personal data.
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson ID
+      placeholder: M01-L01
+    validations:
+      required: true
+  - type: dropdown
+    id: finished
+    attributes:
+      label: Did you finish the lesson?
+      options:
+        - "Yes, all of it"
+        - "Partly"
+        - "No"
+    validations:
+      required: false
+  - type: dropdown
+    id: clarity
+    attributes:
+      label: How clear was the lesson?
+      options:
+        - "1 - very unclear"
+        - "2"
+        - "3"
+        - "4"
+        - "5 - very clear"
+    validations:
+      required: false
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: How difficult was it for you?
+      options:
+        - "Too easy"
+        - "About right"
+        - "Too hard"
+    validations:
+      required: false
+  - type: input
+    id: time
+    attributes:
+      label: About how many minutes did it take?
+      placeholder: "60"
+    validations:
+      required: false
+  - type: textarea
+    id: unclear
+    attributes:
+      label: What was confusing, slow or broken?
+    validations:
+      required: false
+  - type: textarea
+    id: liked
+    attributes:
+      label: What helped you most?
+    validations:
+      required: false
+  - type: checkboxes
+    id: beta
+    attributes:
+      label: Beta testing
+      options:
+        - label: I am a beta tester and completed this lesson from start to finish.
+          required: false

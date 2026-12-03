@@ -1,0 +1,47 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: "M03-L05"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "Split into train, validation and test"
+    objective: 1
+    solution: |
+      # Your turn: two calls to train_test_split.
+      train_df, rest_df = train_test_split(churn, test_size=0.40, random_state=0, stratify=churn["churn"])
+      val_df, test_df = train_test_split(rest_df, test_size=0.50, random_state=0, stratify=rest_df["churn"])
+      print("Cell finished. Now run the check below.")
+  - id: practice-1
+    level: practice
+    title: "Fit the scaler on the training rows only"
+    objective: 2
+    solution: |
+      # Given: a 70/15/15 split of the four feature columns (made as in Step 2).
+      X = churn[FEATURES]
+      y = churn["churn"]
+      X_train, X_rest, y_train, y_rest = train_test_split(X, y, test_size=0.30, random_state=1, stratify=y)
+      X_val, X_test, y_val, y_test = train_test_split(X_rest, y_rest, test_size=0.50, random_state=1, stratify=y_rest)
+
+      # Your turn: create a StandardScaler, let it learn from the training rows only, then transform all three parts.
+      scaler = StandardScaler().fit(X_train)
+      X_train_s = scaler.transform(X_train)
+      X_val_s = scaler.transform(X_val)
+      X_test_s = scaler.transform(X_test)
+      print("Cell finished. Now run the check below.")
+  - id: challenge-1
+    level: challenge
+    title: "Find the leaks and measure their effect"
+    objective: 3
+    solution: |
+      candidate_columns = [c for c in challenge_table.columns if c != "churn"]
+      print("rows:", len(challenge_table))
+      print("candidate columns:", candidate_columns)
+      print(challenge_table.head(3))
+
+      leaky_columns = ["refund_on_closing", "exit_survey_completed"]
+      table_clean = challenge_table.drop_duplicates()
+      train_c, val_c = train_test_split(table_clean, test_size=0.25, random_state=0, stratify=table_clean["churn"])
+      clean_columns = [c for c in candidate_columns if c not in leaky_columns]
+      val_score_leaky = fit_and_score(train_c, val_c, candidate_columns)
+      val_score_clean = fit_and_score(train_c, val_c, clean_columns)
+      print("Cell finished. Now run the check below.")

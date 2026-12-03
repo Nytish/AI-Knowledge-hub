@@ -1,0 +1,48 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# `kb test-exercises` proves: the starter FAILS its check, and the solution PASSES.
+lesson_id: M04-L05
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: Write the Gini impurity function
+  objective: 2
+  solution: |
+    def gini(counts):
+        total = sum(counts)
+        return 1 - sum((c / total) ** 2 for c in counts)
+- id: practice-1
+  level: practice
+  title: Read a printed iris tree
+  objective: 1
+  solution: |
+    iris = load_iris()
+    flower = [[6.1, 2.8, 4.7, 1.6]]
+    iris_tree = DecisionTreeClassifier(max_depth=2, random_state=0).fit(iris.data, iris.target)
+    root_feature = iris.feature_names[iris_tree.tree_.feature[0]]
+    traced_class = 1
+    predicted_class = iris_tree.predict(flower)[0]
+- id: challenge-1
+  level: challenge
+  title: Choose the depth on validation, use the test set once
+  objective: 3
+  solution: |
+    bc = load_breast_cancer()
+    X_rest, X_test, y_rest, y_test = train_test_split(bc.data, bc.target, test_size=0.2, random_state=0, stratify=bc.target)
+    X_tr, X_va, y_tr, y_va = train_test_split(X_rest, y_rest, test_size=0.25, random_state=0, stratify=y_rest)
+
+    test_calls = 0
+    def test_accuracy(model):
+        global test_calls
+        test_calls += 1
+        return model.score(X_test, y_test)
+
+    depths = list(range(1, 11)) + [None]
+
+    val_acc = {}
+    for depth in depths:
+        model = DecisionTreeClassifier(max_depth=depth, random_state=0).fit(X_tr, y_tr)
+        val_acc[depth] = model.score(X_va, y_va)
+    train_acc_unlimited = DecisionTreeClassifier(max_depth=None, random_state=0).fit(X_tr, y_tr).score(X_tr, y_tr)
+    best_depth = max(depths, key=lambda d: val_acc[d])
+    final_model = DecisionTreeClassifier(max_depth=best_depth, random_state=0).fit(X_tr, y_tr)
+    test_acc = test_accuracy(final_model)

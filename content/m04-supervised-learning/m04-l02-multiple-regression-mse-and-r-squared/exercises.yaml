@@ -1,0 +1,50 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+# `kb test-exercises M04-L02` proves: the starter FAILS its check, and the solution PASSES.
+lesson_id: M04-L02
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: MSE, RMSE and R-squared by hand
+  objective: 2
+  solution: |
+    import numpy as np
+
+    y_true = np.array([3.0, 5.0, 2.5, 7.0, 4.0])
+    y_pred = np.array([2.5, 5.0, 4.0, 8.0, 3.5])
+    mse = np.mean((y_true - y_pred) ** 2)
+    rmse = np.sqrt(mse)
+    r2 = 1 - np.sum((y_true - y_pred) ** 2) / np.sum((y_true - y_true.mean()) ** 2)
+- id: practice-1
+  level: practice
+  title: Fit a three-feature model
+  objective: 1
+  solution: |
+    df = make_flats3(0, 200, 10, 0.06, 4, -2.5, 8)
+    X_train, X_test, y_train, y_test = train_test_split(df[features], df["price_lakh"], test_size=0.25, random_state=0)
+    model = LinearRegression().fit(X_train, y_train)
+    coefs = model.coef_
+    test_r2 = r2_score(y_test, model.predict(X_test))
+- id: challenge-1
+  level: challenge
+  title: Does a whole table beat one feature?
+  objective: 3
+  solution: |
+    def make_crops(seed=42, n=442):
+        rng = np.random.default_rng(seed)
+        names = ["rainfall_mm", "fertiliser_kg", "irrigation_hrs", "soil_ph", "soil_organic",
+                 "temp_c", "seed_quality", "sowing_delay", "pest_index", "field_slope"]
+        data = pd.DataFrame(rng.standard_normal((n, 10)), columns=names)
+        data["yield_kg"] = (150 + 40 * data["rainfall_mm"] + 25 * data["fertiliser_kg"] + 15 * data["irrigation_hrs"]
+                            + 10 * data["soil_organic"] - 12 * data["pest_index"] - 8 * data["sowing_delay"]
+                            + rng.normal(0, 30, n))
+        return data
+
+    crops = make_crops()
+    all_features = [c for c in crops.columns if c != "yield_kg"]
+    tr, te = train_test_split(crops, test_size=0.2, random_state=42)
+    rain_model = LinearRegression().fit(tr[["rainfall_mm"]], tr["yield_kg"])
+    all_model = LinearRegression().fit(tr[all_features], tr["yield_kg"])
+    r2_rain = r2_score(te["yield_kg"], rain_model.predict(te[["rainfall_mm"]]))
+    r2_all = r2_score(te["yield_kg"], all_model.predict(te[all_features]))
+    better = "all" if r2_all > r2_rain else "rainfall"

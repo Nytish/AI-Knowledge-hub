@@ -1,0 +1,56 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+lesson_id: M05B-L02
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: Tensors and autograd
+  objective: 1
+  solution: |
+    X_np = load_digits().data
+
+    X_tensor = torch.from_numpy(X_np / 16.0).float()
+    x = torch.tensor(3.0, requires_grad=True)
+    y = x ** 2
+    y.backward()
+- id: practice-1
+  level: practice
+  title: Define a model and count its parameters
+  objective: 1
+  solution: |
+    torch.manual_seed(0)
+
+    model = nn.Sequential(nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 10))
+    n_params = sum(p.numel() for p in model.parameters())
+- id: challenge-1
+  level: challenge
+  title: Train and evaluate
+  objective: 2
+  solution: |
+    X_tr, X_te, y_tr, y_te = train_test_split(
+        (load_digits().data / 16.0).astype(np.float32), load_digits().target,
+        test_size=0.25, random_state=0, stratify=load_digits().target)
+    X_train_t, X_test_t = torch.from_numpy(X_tr), torch.from_numpy(X_te)
+    y_train_t, y_test_t = torch.from_numpy(y_tr), torch.from_numpy(y_te)
+
+    torch.manual_seed(0)
+    model = nn.Sequential(nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 10))
+    loss_fn = nn.CrossEntropyLoss()
+    gen = torch.Generator().manual_seed(0)
+
+    optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
+    train_losses = []
+    for epoch in range(30):
+        model.train()
+        order = torch.randperm(len(X_train_t), generator=gen)
+        total = 0.0
+        for start in range(0, len(order), 64):
+            idx = order[start:start + 64]
+            optimizer.zero_grad()
+            loss = loss_fn(model(X_train_t[idx]), y_train_t[idx])
+            loss.backward()
+            optimizer.step()
+            total += loss.item() * len(idx)
+        train_losses.append(total / len(order))
+    model.eval()
+    with torch.no_grad():
+        test_acc = (model(X_test_t).argmax(dim=1) == y_test_t).float().mean().item()

@@ -1,0 +1,1025 @@
+# Verified catalogue entries for work order WO-A4 (and reused M06/M07/CX IDs), checked 2026-11-20 by WO-R1d (independent agent, D-041; automated, not a human check).
+# Screenshots: docs/phase1/verification/screenshots/r1d/<id>.png. Report: docs/agent-reports/WO-R1d-resources.md
+- id: RES-HF-MODEL-CARDS
+  title: Model Cards (Hugging Face Hub documentation)
+  provider: Hugging Face
+  url: https://huggingface.co/docs/hub/model-cards
+  kind: documentation
+  topics:
+  - model-cards
+  - documentation
+  - responsible-ai
+  - licences
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: Apache-2.0
+  license_url: https://github.com/huggingface/hub-docs/blob/main/LICENSE
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Hugging Face documentation/course material (github.com/huggingface/hub-docs), Apache License 2.0.
+  lessons:
+  - M06-L01
+  - M06-L06
+  - M07-L03
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://huggingface.co/docs/hub/model-cards, title "Model Cards · Hugging Face", h1 "Hub / Model Cards",
+    h2 [''What are Model Cards?'', ''Model card metadata'', ''Model Card text'', ''FAQ'']. No sign-in wall, paywall or cookie wall blocked reading (page opened in
+    a fresh anonymous context). Licence (project source repo): curl of https://raw.githubusercontent.com/huggingface/hub-docs/main/LICENSE (HTTP 200): "Apache License
+    Version 2.0, January 2004". Hugging Face Hub documentation, source repository huggingface/hub-docs (README: ''documentation in the `docs` folder at hf.co/docs/hub'').
+    The page itself shows no licence line; the licence is the repository''s.  Reading needs no account (observed anonymously); the ''Log In''/''Sign Up'' text seen
+    is site navigation only.'
+  notes: 'Free to read, no account. Licence is repository-level (page shows none); Apache requires attribution and a change notice if adapted. Lesson use: link and
+    short paraphrase of the idea, no copied text.'
+- id: RES-HF-DATASET-CARDS
+  title: Dataset Cards (Hugging Face Hub documentation)
+  provider: Hugging Face
+  url: https://huggingface.co/docs/hub/datasets-cards
+  kind: documentation
+  topics:
+  - datasets
+  - datasheets
+  - documentation
+  - licences
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: Apache-2.0
+  license_url: https://github.com/huggingface/hub-docs/blob/main/LICENSE
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Hugging Face documentation/course material (github.com/huggingface/hub-docs), Apache License 2.0.
+  lessons:
+  - M07-L01
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://huggingface.co/docs/hub/datasets-cards, title "Dataset Cards · Hugging Face", h1 "Hub / Dataset
+    Cards", h2 [''What are Dataset Cards?'', ''Dataset card metadata'']. No sign-in wall, paywall or cookie wall blocked reading (page opened in a fresh anonymous
+    context). Licence (project source repo): curl of https://raw.githubusercontent.com/huggingface/hub-docs/main/LICENSE (HTTP 200): "Apache License Version 2.0,
+    January 2004". Hugging Face Hub documentation, source repository huggingface/hub-docs (README: ''documentation in the `docs` folder at hf.co/docs/hub''). The
+    page itself shows no licence line; the licence is the repository''s.  Reading needs no account (observed anonymously); the ''Log In''/''Sign Up'' text seen is
+    site navigation only.'
+  notes: Free to read, no account. Used as a model for a project datasheet (link only in lessons).
+- id: RES-HF-SPACES-OVERVIEW
+  title: Spaces Overview (Hugging Face Hub documentation)
+  provider: Hugging Face
+  url: https://huggingface.co/docs/hub/spaces-overview
+  kind: documentation
+  topics:
+  - deployment
+  - spaces
+  - demos
+  - secrets
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: Apache-2.0
+  license_url: https://github.com/huggingface/hub-docs/blob/main/LICENSE
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Hugging Face documentation/course material (github.com/huggingface/hub-docs), Apache License 2.0.
+  lessons:
+  - M07-L04
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://huggingface.co/docs/hub/spaces-overview, title "Spaces Overview · Hugging Face", h1 "Hub / Spaces
+    Overview", h2 [''Creating a new Space'', ''Space visibility'', ''Hardware resources'', ''Managing secrets and environment variables'', ''Duplicating a Space'',
+    ''Networking'']. No sign-in wall, paywall or cookie wall blocked reading (page opened in a fresh anonymous context). Licence (project source repo): curl of https://raw.githubusercontent.com/huggingface/hub-docs/main/LICENSE
+    (HTTP 200): "Apache License Version 2.0, January 2004". Hugging Face Hub documentation, source repository huggingface/hub-docs (README: ''documentation in the
+    `docs` folder at hf.co/docs/hub''). The page itself shows no licence line; the licence is the repository''s.  Reading needs no account (observed anonymously);
+    the ''Log In''/''Sign Up'' text seen is site navigation only.'
+  notes: Reading is free without an account; creating a Space needs a free account. The page lists hardware/quota details that change; do not copy figures into lessons.
+- id: RES-HF-SPACES-GRADIO
+  title: Gradio Spaces (Hugging Face Hub documentation)
+  provider: Hugging Face
+  url: https://huggingface.co/docs/hub/spaces-sdks-gradio
+  kind: documentation
+  topics:
+  - deployment
+  - gradio
+  - demos
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: Apache-2.0
+  license_url: https://github.com/huggingface/hub-docs/blob/main/LICENSE
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Hugging Face documentation/course material (github.com/huggingface/hub-docs), Apache License 2.0.
+  lessons:
+  - M07-L04
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://huggingface.co/docs/hub/spaces-sdks-gradio, title "Gradio Spaces · Hugging Face", h1 "Hub / Gradio
+    Spaces", h2 [''Your First Gradio Space: Hot Dog Classifier'', ''Create a new Gradio Space'', ''Add the dependencies'', ''Create the Gradio interface'', ''Embed
+    Gradio Spaces on other webpages'']. No sign-in wall, paywall or cookie wall blocked reading (page opened in a fresh anonymous context). Licence (project source
+    repo): curl of https://raw.githubusercontent.com/huggingface/hub-docs/main/LICENSE (HTTP 200): "Apache License Version 2.0, January 2004". Hugging Face Hub documentation,
+    source repository huggingface/hub-docs (README: ''documentation in the `docs` folder at hf.co/docs/hub''). The page itself shows no licence line; the licence
+    is the repository''s.  Reading needs no account (observed anonymously); the ''Log In''/''Sign Up'' text seen is site navigation only.'
+  notes: 'Reading is free without an account; creating a Space needs a free account (D-051: any deployment cell stays optional).'
+- id: RES-HF-GGUF
+  title: GGUF (Hugging Face Hub documentation)
+  provider: Hugging Face
+  url: https://huggingface.co/docs/hub/gguf
+  kind: documentation
+  topics:
+  - local-models
+  - quantisation
+  - gguf
+  - llama-cpp
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: Apache-2.0
+  license_url: https://github.com/huggingface/hub-docs/blob/main/LICENSE
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Hugging Face documentation/course material (github.com/huggingface/hub-docs), Apache License 2.0.
+  lessons:
+  - M06-L07
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://huggingface.co/docs/hub/gguf, title "GGUF · Hugging Face", h1 "Hub / GGUF", h2 [''Finding GGUF
+    files'', ''Viewer for metadata & tensors info'', ''Usage with open-source tools'', ''Parsing the metadata with @huggingface/gguf'', ''Quantization Types'']. No
+    sign-in wall, paywall or cookie wall blocked reading (page opened in a fresh anonymous context). Licence (project source repo): curl of https://raw.githubusercontent.com/huggingface/hub-docs/main/LICENSE
+    (HTTP 200): "Apache License Version 2.0, January 2004". Hugging Face Hub documentation, source repository huggingface/hub-docs (README: ''documentation in the
+    `docs` folder at hf.co/docs/hub''). The page itself shows no licence line; the licence is the repository''s.  Reading needs no account (observed anonymously);
+    the ''Log In''/''Sign Up'' text seen is site navigation only.'
+  notes: Free to read. Route to llama.cpp and other local tools; no download needed to read.
+- id: RES-HF-TRANSFORMERS-PROMPTING
+  title: Prompt engineering (Transformers documentation)
+  provider: Hugging Face
+  url: https://huggingface.co/docs/transformers/main/en/tasks/prompting
+  kind: documentation
+  topics:
+  - prompting
+  - few-shot
+  - chain-of-thought
+  - llm
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: Apache-2.0
+  license_url: https://github.com/huggingface/transformers/blob/main/LICENSE
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Hugging Face Transformers documentation (github.com/huggingface/transformers), Apache License 2.0.
+  lessons:
+  - M06-L02
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://huggingface.co/docs/transformers/main/en/tasks/prompting, title "Prompt engineering · Hugging Face",
+    h1 "Transformers / Prompt engineering", h2 [''Best practices'', ''Techniques'', ''Fine-tuning'', ''Examples'']. No sign-in wall, paywall or cookie wall blocked
+    reading (page opened in a fresh anonymous context). Licence (source repo): raw.githubusercontent.com/huggingface/transformers/main/docs/source/en/tasks/prompting.md
+    (HTTP 200) begins: "Copyright 2024 The HuggingFace Team. All rights reserved. Licensed under the Apache License, Version 2.0 (the \"License\")"; LICENSE (HTTP
+    200) "Copyright 2018- The Hugging Face team ... Apache License Version 2.0, January 2004". The path in the proposal was correct: the page exists at /docs/transformers/main/en/tasks/prompting
+    (HTTP 200, h1 ''Prompt engineering''); the stable alternative https://huggingface.co/docs/transformers/en/tasks/prompting also returned 200 with the same title.
+    The related page /docs/transformers/en/llm_tutorial is ''Text generation'', not prompting. Reading needs no account (observed anonymously); the ''Log In''/''Sign
+    Up'' text seen is site navigation only.'
+  notes: Path confirmed (both 'main' and 'en' forms resolve). Entry keeps the 'main' URL; the version-neutral '/docs/transformers/en/tasks/prompting' is a safer long-term
+    link if 'main' is ever re-versioned. Title in the page is 'Prompt engineering' (sections Best practices, Techniques, Fine-tuning, Examples).
+- id: RES-HF-COOKBOOK-ADVANCED-RAG
+  title: Advanced RAG on Hugging Face documentation using LangChain (Open-Source AI Cookbook)
+  provider: Hugging Face
+  url: https://huggingface.co/learn/cookbook/advanced_rag
+  kind: article
+  topics:
+  - rag
+  - retrieval
+  - embeddings
+  - evaluation
+  level: intermediate
+  languages:
+  - en
+  cost_access: free-to-access
+  requires_account: false
+  license: Apache-2.0
+  license_url: https://github.com/huggingface/cookbook/blob/main/LICENSE
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M06-L04
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://huggingface.co/learn/cookbook/advanced_rag, title "Advanced RAG on Hugging Face documentation using
+    LangChain · Hugging Face", h1 "Open-Source AI Cookbook / Advanced RAG on Hugging Face documentation using LangChain". No sign-in wall, paywall or cookie wall
+    blocked reading (page opened in a fresh anonymous context). Licence (source repo): curl of https://raw.githubusercontent.com/huggingface/cookbook/main/LICENSE
+    (HTTP 200): "Apache License Version 2.0, January 2004"; notebook source notebooks/en/advanced_rag.ipynb present (HTTP 200). The page itself shows no licence line.
+    The proposal path was correct: /learn/cookbook/advanced_rag (HTTP 200); /learn/cookbook/en/advanced_rag also 200 with the same page. Title is ''Advanced RAG on
+    Hugging Face documentation using LangChain'' (proposal title said ''Advanced RAG on Hugging Face documentation''). Reading needs no account (observed anonymously);
+    the ''Log In''/''Sign Up'' text seen is site navigation only.'
+  notes: 'A notebook that uses hosted models and downloads (LangChain, large models): further-study link only, not required for the lesson (D-051). Reuse kept link-only
+    because the lesson does not adapt it.'
+- id: RES-HF-AGENTS-COURSE
+  title: Hugging Face Agents Course (introduction)
+  provider: Hugging Face
+  url: https://huggingface.co/learn/agents-course/unit0/introduction
+  kind: course
+  topics:
+  - agents
+  - tools
+  - planning
+  - llm
+  level: intermediate
+  languages:
+  - en
+  cost_access: free-to-access
+  requires_account: false
+  license: Apache-2.0
+  license_url: https://github.com/huggingface/agents-course/blob/main/LICENSE
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Hugging Face documentation/course material (github.com/huggingface/agents-course), Apache License 2.0.
+  lessons:
+  - M06-L05
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://huggingface.co/learn/agents-course/unit0/introduction, title "Welcome to the 🤗 AI Agents Course
+    · Hugging Face", h1 "Agents Course / Welcome to the 🤗 AI Agents Course", h2 [''What to expect from this course?'', ''What does the course look like?'', ''What’s
+    the syllabus?'', ''What are the prerequisites?'', ''What tools do I need?'', ''The Certification Process'']. No sign-in wall, paywall or cookie wall blocked reading
+    (page opened in a fresh anonymous context). Licence (project source repo): curl of https://raw.githubusercontent.com/huggingface/agents-course/main/LICENSE (HTTP
+    200): "Apache License Version 2.0, January 2004". Course repo huggingface/agents-course; unit source units/en/unit0/introduction.mdx present (HTTP 200); its README
+    names no separate content licence, so the repository LICENSE applies.  Reading needs no account (observed anonymously); the ''Log In''/''Sign Up'' text seen is
+    site navigation only.'
+  notes: Reading is free without an account. Some units use hosted inference, certificate or Space steps that need a free account/token; the lesson does not depend
+    on them. Repository README states no separate content licence; relies on repo-level Apache-2.0.
+- id: RES-HF-EVALUATE-DOCS
+  title: Evaluate library documentation
+  provider: Hugging Face
+  url: https://huggingface.co/docs/evaluate/index
+  kind: documentation
+  topics:
+  - evaluation
+  - metrics
+  - llm-evaluation
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: Apache-2.0
+  license_url: https://github.com/huggingface/evaluate/blob/main/LICENSE
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Hugging Face documentation/course material (github.com/huggingface/evaluate), Apache License 2.0.
+  lessons:
+  - M06-L06
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://huggingface.co/docs/evaluate/index, title "Evaluate on the Hub · Hugging Face", h1 "Evaluate /
+    Evaluate on the Hub", h2 [''Community Leaderboards'', ''Model Cards'', ''Libraries and packages'']. No sign-in wall, paywall or cookie wall blocked reading (page
+    opened in a fresh anonymous context). Licence (project source repo): curl of https://raw.githubusercontent.com/huggingface/evaluate/main/LICENSE (HTTP 200): "Apache
+    License Version 2.0, January 2004". Library repo huggingface/evaluate (README shows an Apache-2.0 licence badge); docs hosted from the same repository.  Reading
+    needs no account (observed anonymously); the ''Log In''/''Sign Up'' text seen is site navigation only.'
+  notes: 'Docs home for the Evaluate library; the HTML <title> reads ''Evaluate on the Hub'' while the page nav shows ''Evaluate'' (versions listed up to v0.4.6).
+    Library not installed in our notebooks: link for further study only.'
+- id: RES-HF-LLM-COURSE
+  title: Hugging Face LLM Course (formerly NLP Course)
+  provider: Hugging Face
+  url: https://huggingface.co/learn/llm-course/chapter1/1
+  kind: course
+  topics:
+  - transformers
+  - llm
+  - nlp
+  - hugging-face
+  level: intermediate
+  languages:
+  - en
+  cost_access: free-to-access
+  requires_account: false
+  license: Apache-2.0
+  license_url: https://github.com/huggingface/course/blob/main/LICENSE
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Hugging Face course (github.com/huggingface/course), Apache License 2.0.
+  lessons:
+  - M05B-L04
+  - M06-L01
+  - M06-L02
+  - M06-L05
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://huggingface.co/learn/llm-course/chapter1/1, title "Introduction · Hugging Face", h1 "LLM Course
+    / Introduction", h2 [''Welcome to the 🤗 Course!'', ''Understanding NLP and LLMs'', ''What to expect?'', ''Who are we?'', ''FAQ'', ''Languages and translations''].
+    No sign-in wall, paywall or cookie wall blocked reading (page opened in a fresh anonymous context). Licence: page FAQ (verbatim): "Can I reuse this course? Of
+    course! The course is released under the permissive Apache 2 license. This means that you must give appropriate credit, provide a link to the license, and indicate
+    if changes were made." Repo LICENSE (raw.githubusercontent.com/huggingface/course/main/LICENSE, HTTP 200): "Apache License Version 2.0, January 2004". Reading
+    needs no account (observed anonymously); the ''Log In''/''Sign Up'' text seen is site navigation only.'
+  notes: Reading is free without login; Hub features used in exercises (pushing models, Spaces, tokens) need a free account. Page title 'Introduction' (LLM Course);
+    path llm-course confirmed. Also used by M06-L01, M06-L02, M06-L05, M07-L04.
+- id: RES-OLLAMA-DOWNLOAD
+  title: Download Ollama
+  provider: Ollama
+  url: https://ollama.com/download
+  kind: tool
+  topics:
+  - local-models
+  - installation
+  level: beginner
+  languages:
+  - en
+  cost_access: free-to-access
+  requires_account: false
+  license: unknown
+  license_url: null
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M06-L07
+  license_checked: null
+  status: unverified
+  url_checked: null
+  url_check_method: null
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://ollama.com/download, title "Download Ollama on Linux", h1 "Download Ollama", h2 [''Install'', ''Building
+    with an agent?'']. No sign-in wall, paywall or cookie wall blocked reading (page opened in a fresh anonymous context). Site footer: "© 2026 Ollama / Blog / Docs
+    / GitHub / Discord / X (Twitter) / Support / Careers / Privacy / Terms"; no content licence statement observed (Terms page not opened). Software licence observed
+    in source repo: raw.githubusercontent.com/ollama/ollama/main/LICENSE (HTTP 200) "MIT License Copyright (c) Ollama"; that covers the software, not website content.
+    Download page: Install tab (macOS/Linux/Windows), Linux curl install command shown; also describes cloud models ('':cloud'') that run on Ollama''s servers.'
+  notes: 'Website content licence not observed, so licence stays ''unknown'' and use is link-only. Page opened anonymously; viewing needs no account (a ''Sign in''
+    link is in the nav; cloud models/pricing may need one - not tested). Content changes quickly: lessons say ''checked on 2026-11-20'' and copy no model names or
+    figures.'
+- id: RES-OLLAMA-LIBRARY
+  title: Ollama model library
+  provider: Ollama
+  url: https://ollama.com/library
+  kind: tool
+  topics:
+  - local-models
+  - open-weights
+  - model-licences
+  level: beginner
+  languages:
+  - en
+  cost_access: free-to-access
+  requires_account: false
+  license: unknown
+  license_url: null
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M06-L07
+  license_checked: null
+  status: unverified
+  url_checked: null
+  url_check_method: null
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://ollama.com/library, title "library", h1 "", h2 [''llama3.1'', ''nomic-embed-text'', ''deepseek-r1'',
+    ''llama3.2'', ''qwen2.5'', ''qwen3'']. No sign-in wall, paywall or cookie wall blocked reading (page opened in a fresh anonymous context). Site footer: "© 2026
+    Ollama / Blog / Docs / GitHub / Discord / X (Twitter) / Support / Careers / Privacy / Terms"; no content licence statement observed (Terms page not opened). Software
+    licence observed in source repo: raw.githubusercontent.com/ollama/ollama/main/LICENSE (HTTP 200) "MIT License Copyright (c) Ollama"; that covers the software,
+    not website content. Library listing shows models (llama3.1, nomic-embed-text, deepseek-r1, ...) each with its own licence text (e.g. ''Released under Apache
+    2.0 license'' on some entries).'
+  notes: 'Website content licence not observed, so licence stays ''unknown'' and use is link-only. Page opened anonymously; viewing needs no account (a ''Sign in''
+    link is in the nav; cloud models/pricing may need one - not tested). Content changes quickly: lessons say ''checked on 2026-11-20'' and copy no model names or
+    figures.'
+- id: RES-SKLEARN-TFIDF
+  title: 'Feature extraction: text feature extraction and TF-IDF (scikit-learn user guide)'
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/feature_extraction.html
+  kind: documentation
+  topics:
+  - tf-idf
+  - text
+  - vectorisation
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+  reuse: adapt-with-attribution
+  attribution: Adapted from the scikit-learn documentation, Copyright (c) 2007-2026 The scikit-learn developers, BSD 3-Clause License.
+  lessons:
+  - M06-L03
+  - M06-L04
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://scikit-learn.org/stable/modules/feature_extraction.html, title "8.2. Feature extraction — scikit-learn
+    1.9.1 documentation", h1 "8.2. Feature extraction", h2 [''8.2.1. Loading features from dicts'', ''8.2.2. Feature hashing'', ''8.2.3. Text feature extraction'',
+    ''8.2.4. Image feature extraction'']. No sign-in wall, paywall or cookie wall blocked reading (page opened in a fresh anonymous context). Licence (page footer,
+    verbatim): "© Copyright 2007 - 2026, scikit-learn developers (BSD License)." Source repo COPYING (raw.githubusercontent.com/scikit-learn/scikit-learn/main/COPYING,
+    HTTP 200): "BSD 3-Clause License Copyright (c) 2007-2026 The scikit-learn developers." '
+  notes: Page is chapter 8.2 'Feature extraction' (proposal title said text feature extraction and TF-IDF); relevant section 8.2.3 'Text feature extraction'. Section
+    numbering depends on the scikit-learn version (page shows 1.9.1).
+- id: RES-SKLEARN-NEIGHBORS
+  title: Nearest Neighbors (scikit-learn user guide)
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/neighbors.html
+  kind: documentation
+  topics:
+  - nearest-neighbours
+  - similarity-search
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+  reuse: adapt-with-attribution
+  attribution: Adapted from the scikit-learn documentation, Copyright (c) 2007-2026 The scikit-learn developers, BSD 3-Clause License.
+  lessons:
+  - M06-L03
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://scikit-learn.org/stable/modules/neighbors.html, title "1.6. Nearest Neighbors — scikit-learn 1.9.1
+    documentation", h1 "1.6. Nearest Neighbors", h2 [''1.6.1. Unsupervised Nearest Neighbors'', ''1.6.2. Nearest Neighbors Classification'', ''1.6.3. Nearest Neighbors
+    Regression'', ''1.6.4. Nearest Neighbor Algorithms'', ''1.6.5. Nearest Centroid Classifier'', ''1.6.6. Nearest Neighbors Transformer'']. No sign-in wall, paywall
+    or cookie wall blocked reading (page opened in a fresh anonymous context). Licence (page footer, verbatim): "© Copyright 2007 - 2026, scikit-learn developers
+    (BSD License)." Source repo COPYING (raw.githubusercontent.com/scikit-learn/scikit-learn/main/COPYING, HTTP 200): "BSD 3-Clause License Copyright (c) 2007-2026
+    The scikit-learn developers." '
+  notes: Chapter 1.6; numbering is version-dependent (page shows 1.9.1).
+- id: RES-SKLEARN-MODEL-EVAL
+  title: 'Metrics and scoring: quantifying the quality of predictions (scikit-learn user guide)'
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/model_evaluation.html
+  kind: documentation
+  topics:
+  - evaluation
+  - metrics
+  - precision
+  - recall
+  - f1
+  - confusion-matrix
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+  reuse: adapt-with-attribution
+  attribution: Adapted from the scikit-learn documentation, Copyright (c) 2007-2026 The scikit-learn developers, BSD 3-Clause License.
+  lessons:
+  - M06-L06
+  - M07-L02
+  - CX-L03
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://scikit-learn.org/stable/modules/model_evaluation.html, title "3.4. Metrics and scoring: quantifying
+    the quality of predictions — scikit-learn 1.9.1 documentation", h1 "3.4. Metrics and scoring: quantifying the quality of predictions", h2 [''3.4.1. Which scoring
+    function should I use?'', ''3.4.2. Scoring API overview'', ''3.4.3. The scoring parameter: defining model evaluation rules'', ''3.4.4. Classification metrics'',
+    ''3.4.5. Multilabel ranking metrics'', ''3.4.6. Regression metrics'']. No sign-in wall, paywall or cookie wall blocked reading (page opened in a fresh anonymous
+    context). Licence (page footer, verbatim): "© Copyright 2007 - 2026, scikit-learn developers (BSD License)." Source repo COPYING (raw.githubusercontent.com/scikit-learn/scikit-learn/main/COPYING,
+    HTTP 200): "BSD 3-Clause License Copyright (c) 2007-2026 The scikit-learn developers." '
+  notes: Chapter 3.4; numbering is version-dependent.
+- id: RES-SKLEARN-CROSS-VALIDATION
+  title: 'Cross-validation: evaluating estimator performance (scikit-learn user guide)'
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/cross_validation.html
+  kind: documentation
+  topics:
+  - cross-validation
+  - model-selection
+  - data-leakage
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+  reuse: adapt-with-attribution
+  attribution: Adapted from the scikit-learn documentation, Copyright (c) 2007-2026 The scikit-learn developers, BSD 3-Clause License.
+  lessons:
+  - M07-L02
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://scikit-learn.org/stable/modules/cross_validation.html, title "3.1. Cross-validation: evaluating
+    estimator performance — scikit-learn 1.9.1 documentation", h1 "3.1. Cross-validation: evaluating estimator performance", h2 [''3.1.1. Computing cross-validated
+    metrics'', ''3.1.2. Cross validation iterators'', ''3.1.3. A note on shuffling'', ''3.1.4. Cross validation and model selection'', ''3.1.5. Permutation test score''].
+    No sign-in wall, paywall or cookie wall blocked reading (page opened in a fresh anonymous context). Licence (page footer, verbatim): "© Copyright 2007 - 2026,
+    scikit-learn developers (BSD License)." Source repo COPYING (raw.githubusercontent.com/scikit-learn/scikit-learn/main/COPYING, HTTP 200): "BSD 3-Clause License
+    Copyright (c) 2007-2026 The scikit-learn developers." '
+  notes: Chapter 3.1; numbering is version-dependent.
+- id: RES-SKLEARN-GRID-SEARCH
+  title: Tuning the hyper-parameters of an estimator (scikit-learn user guide)
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/grid_search.html
+  kind: documentation
+  topics:
+  - hyperparameter-tuning
+  - grid-search
+  - model-selection
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+  reuse: adapt-with-attribution
+  attribution: Adapted from the scikit-learn documentation, Copyright (c) 2007-2026 The scikit-learn developers, BSD 3-Clause License.
+  lessons:
+  - M07-L02
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://scikit-learn.org/stable/modules/grid_search.html, title "3.2. Tuning the hyper-parameters of an
+    estimator — scikit-learn 1.9.1 documentation", h1 "3.2. Tuning the hyper-parameters of an estimator", h2 [''3.2.1. Exhaustive Grid Search'', ''3.2.2. Randomized
+    Parameter Optimization'', ''3.2.3. Searching for optimal parameters with successive halving'', ''3.2.4. Tips for parameter search'', ''3.2.5. Alternatives to
+    brute force parameter search'']. No sign-in wall, paywall or cookie wall blocked reading (page opened in a fresh anonymous context). Licence (page footer, verbatim):
+    "© Copyright 2007 - 2026, scikit-learn developers (BSD License)." Source repo COPYING (raw.githubusercontent.com/scikit-learn/scikit-learn/main/COPYING, HTTP
+    200): "BSD 3-Clause License Copyright (c) 2007-2026 The scikit-learn developers." '
+  notes: Chapter 3.2; numbering is version-dependent.
+- id: RES-SKLEARN-MODEL-PERSISTENCE
+  title: Model persistence (scikit-learn user guide)
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/model_persistence.html
+  kind: documentation
+  topics:
+  - model-persistence
+  - pickle
+  - security
+  - deployment
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+  reuse: adapt-with-attribution
+  attribution: Adapted from the scikit-learn documentation, Copyright (c) 2007-2026 The scikit-learn developers, BSD 3-Clause License.
+  lessons:
+  - M07-L04
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://scikit-learn.org/stable/model_persistence.html, title "11. Model persistence — scikit-learn 1.9.1
+    documentation", h1 "11. Model persistence", h2 [''11.1. Workflow Overview'', ''11.2. ONNX'', ''11.3. skops.io'', ''11.4. pickle, joblib, and cloudpickle'', ''11.5.
+    Security & Maintainability Limitations'', ''11.6. Summarizing the key points'']. No sign-in wall, paywall or cookie wall blocked reading (page opened in a fresh
+    anonymous context). Licence (page footer, verbatim): "© Copyright 2007 - 2026, scikit-learn developers (BSD License)." Source repo COPYING (raw.githubusercontent.com/scikit-learn/scikit-learn/main/COPYING,
+    HTTP 200): "BSD 3-Clause License Copyright (c) 2007-2026 The scikit-learn developers." '
+  notes: Page 11 'Model persistence'; sections include 11.5 'Security & Maintainability Limitations' (the pickle security warning used in the lesson).
+- id: RES-SKLEARN-CONTRIBUTING
+  title: Contributing (scikit-learn developer's guide)
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/developers/contributing.html
+  kind: documentation
+  topics:
+  - open-source
+  - contributing
+  - pull-requests
+  - bug-reports
+  level: intermediate
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+  reuse: link-only
+  attribution: null
+  lessons:
+  - CX-L04
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://scikit-learn.org/stable/developers/contributing.html, title "Contributing — scikit-learn 1.9.1
+    documentation", h1 "Contributing", h2 [''Ways to contribute'', ''Automated Contributions Policy'', ''Licensing your contribution'', ''Submitting a bug report
+    or a feature request'', ''Contributing code and documentation'', ''Documentation'']. No sign-in wall, paywall or cookie wall blocked reading (page opened in a
+    fresh anonymous context). Licence (page footer, verbatim): "© Copyright 2007 - 2026, scikit-learn developers (BSD License)." Source repo COPYING (raw.githubusercontent.com/scikit-learn/scikit-learn/main/COPYING,
+    HTTP 200): "BSD 3-Clause License Copyright (c) 2007-2026 The scikit-learn developers." '
+  notes: 'Page also contains an ''Automated Contributions Policy'' and ''Licensing your contribution'' section: "Pull requests are accepted under the project''s BSD
+    3-Clause License."'
+- id: RES-SKLEARN-TOY-DATASETS
+  title: scikit-learn toy datasets (iris, diabetes, digits, wine, breast cancer, linnerud)
+  provider: scikit-learn developers (data from original creators)
+  url: https://scikit-learn.org/stable/datasets/toy_dataset.html
+  kind: dataset
+  topics:
+  - datasets
+  - classification
+  - regression
+  level: beginner
+  languages:
+  - en
+  cost_access: free-to-access
+  requires_account: false
+  license: unknown
+  license_url: null
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M07-L01
+  - M07-L02
+  license_checked: null
+  status: unverified
+  url_checked: null
+  url_check_method: null
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://scikit-learn.org/stable/datasets/toy_dataset.html, title "9.1. Toy datasets — scikit-learn 1.9.1
+    documentation", h1 "9.1. Toy datasets", h2 [''9.1.1. Iris plants dataset'', ''9.1.2. Diabetes dataset'', ''9.1.3. Optical recognition of handwritten digits dataset'',
+    ''9.1.4. Linnerrud dataset'', ''9.1.5. Wine recognition dataset'', ''9.1.6. Breast cancer Wisconsin (diagnostic) dataset'']. No sign-in wall, paywall or cookie
+    wall blocked reading (page opened in a fresh anonymous context). Page footer: "© Copyright 2007 - 2026, scikit-learn developers (BSD License)." covers the documentation
+    and software only. Licence of the bundled DATA not observed: descr files (raw.githubusercontent.com/scikit-learn/scikit-learn/main/sklearn/datasets/descr/*.rst,
+    HTTP 200) name creators/donors (iris and wine: ":Creator: R.A. Fisher :Donor: Michael Marshall"; breast cancer: ":Creator: Dr. William H. Wolberg, W. Nick Street,
+    Olvi L. Mangasarian"; digits: ":Creator: E. Alpaydin") but no licence line.'
+  notes: Page exists and lists Iris, Diabetes, Digits, Linnerrud, Wine, Breast cancer (h2 9.1.1-9.1.6). Kept unverified/unknown because dataset licences are not stated;
+    use only via load_* in notebooks, never redistribute data files (D-050). Brief must record origin per dataset.
+- id: RES-PROGIT-BOOK
+  title: Pro Git (2nd edition)
+  provider: Scott Chacon and Ben Straub, hosted by git-scm.com
+  url: https://git-scm.com/book/en/v2
+  kind: book
+  topics:
+  - git
+  - version-control
+  - branching
+  - github
+  level: beginner
+  languages:
+  - en
+  cost_access: open-licence
+  requires_account: false
+  license: CC-BY-NC-SA-3.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+  reuse: link-only
+  attribution: null
+  lessons:
+  - CX-L01
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://git-scm.com/book/en/v2, title "Git", h1 "Book", h2 [''Download Ebook'', ''1. Getting Started'',
+    ''2. Git Basics'', ''3. Git Branching'', ''4. Git on the Server'', ''5. Distributed Git'']. No sign-in wall, paywall or cookie wall blocked reading (page opened
+    in a fresh anonymous context). Licence (page text, verbatim): "The entire Pro Git book, written by Scott Chacon and Ben Straub and published by Apress, is available
+    here. All content is licensed under the Creative Commons Attribution Non Commercial Share Alike 3.0 license." Source repo progit/progit2 LICENSE.asc (HTTP 200):
+    "This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License."'
+  notes: 'NC licence: link-only, no adaptation (our content is CC BY-SA 4.0). Free in HTML/PDF/EPUB; no account.'
+- id: RES-GIT-DOCS-REFERENCE
+  title: Git Reference documentation
+  provider: Git project
+  url: https://git-scm.com/docs
+  kind: documentation
+  topics:
+  - git
+  - commands
+  - reference
+  level: mixed
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: GPL-2.0-only
+  license_url: https://github.com/git/git/blob/master/COPYING
+  reuse: link-only
+  attribution: null
+  lessons:
+  - CX-L01
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://git-scm.com/docs, title "Git - Reference", h1 "Reference". No sign-in wall, paywall or cookie wall
+    blocked reading (page opened in a fresh anonymous context). Licence: the page shows no licence line (Git reference manual pages are generated from Documentation/
+    in git/git). raw.githubusercontent.com/git/git/master/COPYING (HTTP 200) contains the GNU GENERAL PUBLIC LICENSE text and: "Note that the only valid version of
+    the GPL as far as this project is concerned is _this_ particular version of the license (ie v2, not v2.2 or v3.x". git-scm.com site source (git/git-scm.com README):
+    site code MIT, graphical assets CC BY 3.0.'
+  notes: 'Documentation licence inferred from the Git source repository (repo-level GPL-2.0), not stated on the page: treated as link-only. Free, no account.'
+- id: RES-GITHUB-DOCS-HELLO-WORLD
+  title: Hello World (GitHub Docs, Get started)
+  provider: GitHub
+  url: https://docs.github.com/en/get-started/start-your-journey/hello-world
+  redirect_url: https://docs.github.com/en/get-started/using-github/hello-world
+  kind: documentation
+  topics:
+  - github
+  - repositories
+  - branches
+  - pull-requests
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: CC-BY-4.0
+  license_url: https://github.com/github/docs/blob/main/LICENSE
+  reuse: adapt-with-attribution
+  attribution: Adapted from GitHub Docs (docs.github.com, github/docs repository), (c) GitHub, licensed under CC BY 4.0.
+  lessons:
+  - CX-L01
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://docs.github.com/en/get-started/using-github/hello-world, title "Hello World - GitHub Docs", h1
+    "Hello World", h2 [''Get started'', ''In this article'', ''Introduction'', ''Step 1: Create a repository'', ''Step 2: Create a branch'', ''Step 3: Make and commit
+    changes'']. No sign-in wall, paywall or cookie wall blocked reading (page opened in a fresh anonymous context). Licence (source repo github/docs): README ''dual-licensed
+    ... Creative Commons Attribution 4.0 - for documentation and content in the assets, content, and data folders (see LICENSE) ... MIT License - for code (see LICENSE-CODE)'';
+    raw LICENSE (HTTP 200) begins "Attribution 4.0 International"; page footer: "All Docs are open source." '
+  notes: The proposed path redirected to the current page (recorded in redirect_url). Exercises in it need a free GitHub account; our lesson does not.
+- id: RES-GITHUB-DOCS-ABOUT-READMES
+  title: About READMEs (GitHub Docs)
+  provider: GitHub
+  url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
+  kind: documentation
+  topics:
+  - readme
+  - documentation
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: CC-BY-4.0
+  license_url: https://github.com/github/docs/blob/main/LICENSE
+  reuse: adapt-with-attribution
+  attribution: Adapted from GitHub Docs (docs.github.com, github/docs repository), (c) GitHub, licensed under CC BY 4.0.
+  lessons:
+  - CX-L02
+  - M07-L03
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes,
+    title "About the repository README file - GitHub Docs", h1 "About the repository README file", h2 [''Repositories'', ''In this article'', ''About READMEs'', ''Auto-generated
+    table of contents for markdown files'', ''Section links in markdown files and blob pages'', ''Relative links and image paths in markdown files'']. No sign-in
+    wall, paywall or cookie wall blocked reading (page opened in a fresh anonymous context). Licence (source repo github/docs): README ''dual-licensed ... Creative
+    Commons Attribution 4.0 - for documentation and content in the assets, content, and data folders (see LICENSE) ... MIT License - for code (see LICENSE-CODE)'';
+    raw LICENSE (HTTP 200) begins "Attribution 4.0 International"; page footer: "All Docs are open source." '
+  notes: Page title now 'About the repository README file'.
+- id: RES-GITHUB-DOCS-BASIC-WRITING
+  title: Basic writing and formatting syntax (GitHub Docs)
+  provider: GitHub
+  url: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
+  kind: documentation
+  topics:
+  - markdown
+  - readme
+  - documentation
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: CC-BY-4.0
+  license_url: https://github.com/github/docs/blob/main/LICENSE
+  reuse: adapt-with-attribution
+  attribution: Adapted from GitHub Docs (docs.github.com, github/docs repository), (c) GitHub, licensed under CC BY 4.0.
+  lessons:
+  - CX-L02
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax,
+    title "Basic writing and formatting syntax - GitHub Docs", h1 "Basic writing and formatting syntax", h2 [''Get started'', ''Who can use this feature?'', ''In
+    this article'', ''Headings'', ''Styling text'', ''Quoting text'']. No sign-in wall, paywall or cookie wall blocked reading (page opened in a fresh anonymous context).
+    Licence (source repo github/docs): README ''dual-licensed ... Creative Commons Attribution 4.0 - for documentation and content in the assets, content, and data
+    folders (see LICENSE) ... MIT License - for code (see LICENSE-CODE)''; raw LICENSE (HTTP 200) begins "Attribution 4.0 International"; page footer: "All Docs are
+    open source." '
+  notes: Free to read.
+- id: RES-GITHUB-DOCS-LICENSING
+  title: Licensing a repository (GitHub Docs)
+  provider: GitHub
+  url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository
+  kind: documentation
+  topics:
+  - licences
+  - open-source
+  - repositories
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: CC-BY-4.0
+  license_url: https://github.com/github/docs/blob/main/LICENSE
+  reuse: adapt-with-attribution
+  attribution: Adapted from GitHub Docs (docs.github.com, github/docs repository), (c) GitHub, licensed under CC BY 4.0.
+  lessons:
+  - CX-L02
+  - CX-L04
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository,
+    title "Licensing a repository - GitHub Docs", h1 "Licensing a repository", h2 [''Repositories'', ''In this article'', ''Choosing the right license'', ''Determining
+    the location of your license'', ''Searching GitHub by license type'', ''Detecting a license'']. No sign-in wall, paywall or cookie wall blocked reading (page
+    opened in a fresh anonymous context). Licence (source repo github/docs): README ''dual-licensed ... Creative Commons Attribution 4.0 - for documentation and content
+    in the assets, content, and data folders (see LICENSE) ... MIT License - for code (see LICENSE-CODE)''; raw LICENSE (HTTP 200) begins "Attribution 4.0 International";
+    page footer: "All Docs are open source." '
+  notes: Not legal advice; lessons say so.
+- id: RES-GITHUB-DOCS-PROFILE-README
+  title: Managing your profile README (GitHub Docs)
+  provider: GitHub
+  url: https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/managing-your-profile-readme
+  redirect_url: https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme
+  kind: documentation
+  topics:
+  - portfolio
+  - github-profile
+  - readme
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: CC-BY-4.0
+  license_url: https://github.com/github/docs/blob/main/LICENSE
+  reuse: adapt-with-attribution
+  attribution: Adapted from GitHub Docs (docs.github.com, github/docs repository), (c) GitHub, licensed under CC BY 4.0.
+  lessons:
+  - M07-L03
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme,
+    title "Managing your profile README - GitHub Docs", h1 "Managing your profile README", h2 [''Account and profile'', ''Who can use this feature?'', ''In this article'',
+    ''Prerequisites'', ''Adding a profile README'', ''Removing a profile README'']. No sign-in wall, paywall or cookie wall blocked reading (page opened in a fresh
+    anonymous context). Licence (source repo github/docs): README ''dual-licensed ... Creative Commons Attribution 4.0 - for documentation and content in the assets,
+    content, and data folders (see LICENSE) ... MIT License - for code (see LICENSE-CODE)''; raw LICENSE (HTTP 200) begins "Attribution 4.0 International"; page footer:
+    "All Docs are open source." '
+  notes: The proposed path redirected to the current page (recorded in redirect_url). A public profile is optional (D-006).
+- id: RES-GITHUB-DOCS-CONTRIBUTING-TO-A-PROJECT
+  title: Contributing to a project (GitHub Docs)
+  provider: GitHub
+  url: https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project
+  kind: documentation
+  topics:
+  - open-source
+  - forks
+  - pull-requests
+  - contributing
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: CC-BY-4.0
+  license_url: https://github.com/github/docs/blob/main/LICENSE
+  reuse: adapt-with-attribution
+  attribution: Adapted from GitHub Docs (docs.github.com, github/docs repository), (c) GitHub, licensed under CC BY 4.0.
+  lessons:
+  - CX-L04
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project, title "Contributing
+    to a project - GitHub Docs", h1 "Contributing to a project", h2 [''Get started'', ''In this article'', ''About forking'', ''Creating your own copy of a project'',
+    ''Cloning a fork to your computer'', ''Creating a branch to work on'']. No sign-in wall, paywall or cookie wall blocked reading (page opened in a fresh anonymous
+    context). Licence (source repo github/docs): README ''dual-licensed ... Creative Commons Attribution 4.0 - for documentation and content in the assets, content,
+    and data folders (see LICENSE) ... MIT License - for code (see LICENSE-CODE)''; raw LICENSE (HTTP 200) begins "Attribution 4.0 International"; page footer: "All
+    Docs are open source." '
+  notes: Free to read.
+- id: RES-PYDOCS-TUTORIAL-DATASTRUCTURES
+  title: 'The Python Tutorial: Data Structures'
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/tutorial/datastructures.html
+  kind: documentation
+  topics:
+  - python
+  - lists
+  - dictionaries
+  - sets
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: PSF-2.0
+  license_url: https://docs.python.org/3/license.html
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Python Tutorial, (c) 2001 Python Software Foundation, used under the PSF License Version 2.
+  lessons:
+  - CX-L03
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://docs.python.org/3/tutorial/datastructures.html, title "5. Data Structures — Python 3.15.2 documentation",
+    h1 "5. Data Structures", h2 [''5.1. More on Lists'', ''5.2. The del statement'', ''5.3. Tuples and Sequences'', ''5.4. Sets'', ''5.5. Dictionaries'', ''5.6. Looping
+    Techniques'']. No sign-in wall, paywall or cookie wall blocked reading (page opened in a fresh anonymous context). Licence (page footer, verbatim): "© Copyright
+    2001 Python Software Foundation. This page is licensed under the Python Software Foundation License Version 2. Examples, recipes, and other code in the documentation
+    are additionally licensed under the Zero Clause BSD License." Page shows Python 3.15.2 documentation.'
+  notes: Free, no account.
+- id: RES-PANDAS-DOCS
+  title: 'pandas documentation: Getting started'
+  provider: pandas development team
+  url: https://pandas.pydata.org/docs/getting_started/index.html
+  kind: documentation
+  topics:
+  - pandas
+  - dataframes
+  - data-cleaning
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/pandas-dev/pandas/blob/main/LICENSE
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M02-L02
+  - M07-L01
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041); not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://pandas.pydata.org/docs/getting_started/index.html, title "Getting started — pandas 3.1.1 documentation",
+    h1 "Getting started", h2 [''Installation'', ''Intro to pandas'', ''Coming from…'', ''Tutorials'']. No sign-in wall, paywall or cookie wall blocked reading (page
+    opened in a fresh anonymous context). Licence (source repo): raw.githubusercontent.com/pandas-dev/pandas/main/LICENSE (HTTP 200): "BSD 3-Clause License ... Copyright
+    (c) 2011-2026, Open source contributors." The page has no licence footer; repository-level licence does not name documentation.'
+  notes: Repository-level BSD-3; kept link-only (licence text does not name documentation).
+- id: RES-STATQUEST
+  title: StatQuest with Josh Starmer (YouTube channel)
+  provider: Josh Starmer / StatQuest
+  url: https://www.youtube.com/@statquest
+  kind: video
+  topics:
+  - statistics
+  - machine-learning
+  - intuition
+  level: beginner
+  languages:
+  - en
+  cost_access: free-to-access
+  requires_account: null
+  license: unknown
+  license_url: null
+  reuse: link-only
+  attribution: null
+  lessons:
+  - CX-L03
+  license_checked: null
+  status: unverified
+  url_checked: null
+  url_check_method: null
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: https://www.youtube.com/@statquest failed with net::ERR_TUNNEL_CONNECTION_FAILED (youtube.com is blocked by the sandbox proxy),
+    so neither the channel URL/handle nor any licence was observed. Not verifiable here; a human or an unrestricted host is needed.'
+  notes: Linking/embedding only; do not copy content. Channel URL handle not confirmed. Relevant to M03 and M04.

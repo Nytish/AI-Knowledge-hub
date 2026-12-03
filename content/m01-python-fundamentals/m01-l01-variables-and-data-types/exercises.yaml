@@ -1,0 +1,39 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+# `kb test-exercises M01-L01` proves: the starter FAILS its check, and the solution PASSES.
+lesson_id: "M01-L01"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "Record a new weather reading"
+    objective: 1
+    solution: |
+      city = "Lisbon"
+      temperature = 18.5
+      rainy_days = 7
+      is_raining = False
+  - id: practice-1
+    level: practice
+    title: "Total cost on a shopping receipt"
+    objective: 3
+    solution: |
+      price_text = "249.50"
+      quantity_text = "3"
+      total_cost = float(price_text) * int(quantity_text)
+  - id: practice-2
+    level: practice
+    title: "Teams of two"
+    objective: 2
+    solution: |
+      players = 7
+      team_size = 2
+      full_teams = players // team_size
+      share = players / team_size
+  - id: challenge-1
+    level: challenge
+    title: "Build a scorecard line"
+    objective: 3
+    solution: |
+      runs = 45
+      strike_rate_text = "112.5"
+      summary = "Runs: " + str(runs) + ", strike rate: " + strike_rate_text

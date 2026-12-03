@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-labelledby="fl-title fl-desc">
+  <title id="fl-title">The fare rule as a function machine and as a straight line</title>
+  <desc id="fl-desc">Left: a function machine. The input 4 km goes into a box with the rule fare = 50 + 15 * km, and the output 110 rupees comes out. Right: a graph of fare (vertical axis, rupees) against distance (horizontal axis, km) from 0 to 6 km. The points (0, 50), (1, 65), (2, 80), (3, 95) and (4, 110) lie on one straight line. The line starts at 50 when km is 0: this is the intercept c. Between 2 km and 3 km a small step is drawn: 1 km to the right, 15 rupees up: this is the slope m.</desc>
+  <style>
+    .box { fill: #f2f2f2; stroke: #1a1a1a; stroke-width: 2; }
+    .t { font-size: 15px; font-family: sans-serif; fill: #1a1a1a; }
+    .b { font-weight: bold; font-size: 15px; font-family: sans-serif; fill: #1a1a1a; }
+    .c { font-size: 15px; font-family: monospace; fill: #1a1a1a; }
+    .s { font-size: 13px; font-family: sans-serif; fill: #1a1a1a; }
+    .axis { stroke: #1a1a1a; stroke-width: 2; fill: none; }
+    .line { stroke: #1a1a1a; stroke-width: 3; fill: none; }
+    .step { stroke: #1a1a1a; stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+    .grid { stroke: #bdbdbd; stroke-width: 1; }
+    .arrow { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#fl-ah); }
+  </style>
+  <defs>
+    <marker id="fl-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect width="680" height="380" fill="#ffffff"/>
+
+  <!-- function machine -->
+  <text x="20" y="30" class="b">A function is a rule</text>
+  <text x="95" y="70" class="t">input: km = 4</text>
+  <path d="M130 80 L130 118" class="arrow"/>
+  <rect x="20" y="120" width="240" height="60" rx="8" class="box"/>
+  <text x="34" y="146" class="c">fare = 50 + 15 * km</text>
+  <text x="34" y="168" class="s">rule: 50 + 15 * 4</text>
+  <path d="M130 180 L130 218" class="arrow"/>
+  <text x="80" y="240" class="t">output: fare = 110</text>
+  <text x="20" y="290" class="s">Same input, same rule:</text>
+  <text x="20" y="308" class="s">always the same output.</text>
+
+  <!-- graph -->
+  <text x="300" y="30" class="b">The same rule as a straight line</text>
+  <line x1="390" y1="330" x2="390" y2="60" class="grid"/>
+  <line x1="440" y1="330" x2="440" y2="60" class="grid"/>
+  <line x1="490" y1="330" x2="490" y2="60" class="grid"/>
+  <line x1="540" y1="330" x2="540" y2="60" class="grid"/>
+  <line x1="590" y1="330" x2="590" y2="60" class="grid"/>
+  <line x1="640" y1="330" x2="640" y2="60" class="grid"/>
+  <path d="M340 330 L660 330" class="axis"/>
+  <path d="M340 330 L340 55" class="axis"/>
+  <text x="335" y="355" class="s">0</text><text x="386" y="355" class="s">1</text><text x="436" y="355" class="s">2</text>
+  <text x="486" y="355" class="s">3</text><text x="536" y="355" class="s">4</text><text x="586" y="355" class="s">5</text><text x="636" y="355" class="s">6</text>
+  <text x="560" y="374" class="s">distance (km)</text>
+  <text x="306" y="244" class="s">50</text><text x="306" y="136" class="s">110</text>
+  <text x="300" y="50" class="s">fare (rupees)</text>
+  <path d="M340 240 L640 78" class="line"/>
+  <circle cx="340" cy="240" r="5" fill="#1a1a1a"/>
+  <circle cx="390" cy="213" r="5" fill="#1a1a1a"/>
+  <circle cx="440" cy="186" r="5" fill="#1a1a1a"/>
+  <circle cx="490" cy="159" r="5" fill="#1a1a1a"/>
+  <circle cx="540" cy="132" r="5" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <path d="M440 186 L490 186 L490 161" class="step"/>
+  <text x="446" y="204" class="s">+1 km</text>
+  <text x="496" y="180" class="s">+15 (slope m)</text>
+  <text x="350" y="268" class="s">starts at 50 when km = 0 (intercept c)</text>
+  <text x="550" y="152" class="s">(4, 110)</text>
+</svg>

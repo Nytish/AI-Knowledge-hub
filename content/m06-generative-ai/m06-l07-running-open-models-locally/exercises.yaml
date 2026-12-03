@@ -1,0 +1,37 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+# `kb test-exercises M06-L07` proves: the starter FAILS its check, and the solution PASSES.
+lesson_id: "M06-L07"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "Memory for the weights"
+    objective: 1
+    solution: |
+      def weights_gb(params_billion, bits_per_weight):
+          return params_billion * 1e9 * bits_per_weight / 8 / 1e9
+  - id: practice-1
+    level: practice
+    title: "Which models fit?"
+    objective: 1
+    solution: |
+      def fits(models, ram_gb, overhead_gb):
+          return [m["name"] for m in models
+                  if weights_gb(m["params_billion"], m["bits"]) + overhead_gb <= ram_gb]
+  - id: challenge-1
+    level: challenge
+    title: "A local-model client with a fallback"
+    objective: 3
+    solution: |
+      def build_request(model, prompt, temperature):
+          return {"model": model, "prompt": prompt, "stream": False, "options": {"temperature": temperature}}
+
+      def ask_local(prompt, transport, model=MODEL, temperature=0.2):
+          body = build_request(model, prompt, temperature)
+          try:
+              reply = transport(OLLAMA_URL + "/api/generate", body)
+          except ConnectionError:
+              return FALLBACK
+          if "error" in reply:
+              return "The local server answered with an error: " + reply["error"]
+          return reply["response"]

@@ -1,0 +1,36 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: M03-L04
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: Standardise area and rent
+  objective: 1
+  solution: |
+    X = rentals[["area_sqft", "rent"]]
+    scaler = StandardScaler()
+    scaled = scaler.fit_transform(X)
+- id: practice-1
+  level: practice
+  title: One-hot encode the city
+  objective: 2
+  solution: |
+    numeric = rentals[["area_sqft", "bedrooms", "floor", "rent"]]
+    city_dummies = pd.get_dummies(rentals["city"], prefix="city", dtype=int)
+    rental_encoded = pd.concat([numeric, city_dummies], axis=1)
+- id: challenge-1
+  level: challenge
+  title: A feature-adding function
+  objective: 3
+  solution: |
+    def add_features(df):
+        """Return a NEW DataFrame with rent_per_sqft, listing_month, is_ground_floor and log_rent added."""
+        out = df.copy()
+        out["rent_per_sqft"] = out["rent"] / out["area_sqft"]
+        out["listing_month"] = out["listed"].dt.month
+        out["is_ground_floor"] = out["floor"] == 0
+        out["log_rent"] = np.log(out["rent"])
+        return out
+
+    rentals_fe = add_features(rentals)
+    print(rentals_fe.columns.tolist())

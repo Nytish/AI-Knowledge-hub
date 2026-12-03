@@ -1,0 +1,55 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: CX-L03
+questions:
+- id: q1
+  type: single-choice
+  prompt: A model has 99% accuracy on the training data and 70% on the validation data. What is most likely happening?
+  options:
+  - 'Underfitting: the model is too simple'
+  - 'Overfitting: the model learned details of the training data that do not generalise'
+  - Data leakage from the validation set
+  - The model is fine; validation scores are always lower
+  answer: 1
+  explanation: A large gap between a very high training score and a much lower validation score is the typical sign of overfitting (high variance). Underfitting shows low scores on both. Leakage usually makes validation scores look too GOOD, not worse. A small gap is normal, but 29 points is not.
+  objective: 1
+- id: q2
+  type: single-choice
+  prompt: A bank's model flags transactions for a fraud check. Missing a real fraud case is very costly; checking an honest transaction costs a little staff time. Which metric matters most?
+  options:
+  - Precision
+  - Recall
+  - Training accuracy
+  - The number of trees in the model
+  answer: 1
+  explanation: Recall is the share of real fraud cases the model catches, so missed fraud (false negatives) lowers it. Precision would matter most if false alarms were the expensive error. Training accuracy says nothing about new data, and the number of trees is a setting, not a metric.
+  objective: 1
+- id: q3
+  type: predict-output
+  prompt: In a coding round you are asked to read this code aloud and say what it prints. What does it print?
+  code: "orders = [(\"Pune\", 2), (\"Lagos\", 1), (\"Pune\", 5)]\ncounts = {}\nfor city, items in orders:\n    counts[city] = counts.get(city, 0) + 1\nprint(counts)"
+  answer: '{''Pune'': 2, ''Lagos'': 1}'
+  explanation: 'The loop counts orders per city (like SQL''s GROUP BY city with COUNT(*)), it does not add up the items: each order adds 1. counts.get(city, 0) gives 0 the first time a city appears. Pune has two orders, Lagos one; a dictionary keeps the order in which keys were first added.'
+  objective: 2
+- id: q4
+  type: single-choice
+  prompt: You are given a short coding task in an interview. What should you do first?
+  options:
+  - Start typing immediately to save time
+  - Ask clarifying questions and agree on a few small example inputs and outputs
+  - Search for a library that solves it
+  - Write the most efficient solution you can think of, silently
+  answer: 1
+  explanation: Clarifying the task (input format, edge cases such as empty input, ties) and agreeing on small examples shows how you think, and the examples become your first tests. Typing at once or working silently hides your reasoning, which is what is assessed; a library may not be allowed and skips the point of the task.
+  objective: 2
+- id: q5
+  type: single-choice
+  prompt: Which STAR result is strongest?
+  options:
+  - '"The model was really good and everyone loved it."'
+  - '"We achieved state-of-the-art results."'
+  - '"Recall rose from 0.41 with a simple rule-based baseline to 0.68 on the test set; it is tested on synthetic data only."'
+  - '"I learned a lot."'
+  answer: 2
+  explanation: The strongest result is measurable (a number, compared with a baseline) and honest about its limits. The first and fourth have no measurable result, and "state-of-the-art" is a big claim that an interviewer will question, with no evidence and no comparison.
+  objective: 3

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-labelledby="wf-title wf-desc" font-family="sans-serif" font-size="14">
+  <title id="wf-title">The seven steps of a machine-learning workflow</title>
+  <desc id="wf-desc">Seven numbered boxes joined by arrows, in two rows. Row one, left to right: 1 question, 2 data, 3 split, 4 preprocess. An arrow leads from box 4 down to row two, which reads left to right: 5 train, 6 evaluate, 7 final test. Boxes 4 and 5 are light grey: together they live in one Pipeline object. Box 7 is cross-hatched: the test rows are used once, at the very end.</desc>
+  <defs>
+    <pattern id="wf-cross" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#d0d0d0"/><path d="M0 0L8 8M8 0L0 8" stroke="#333" stroke-width="1"/></pattern>
+    <marker id="wf-arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#222"/></marker>
+  </defs>
+  <rect width="720" height="320" fill="#ffffff"/>
+  <g stroke="#222" stroke-width="2" fill="#ffffff">
+    <rect x="20" y="30" width="140" height="64"/><rect x="190" y="30" width="140" height="64"/>
+    <rect x="360" y="30" width="140" height="64"/><rect x="530" y="30" width="170" height="64" fill="#e4e4e4"/>
+    <rect x="20" y="190" width="140" height="64" fill="#e4e4e4"/><rect x="190" y="190" width="140" height="64"/>
+    <rect x="360" y="190" width="140" height="64" fill="url(#wf-cross)"/>
+  </g>
+  <rect x="385" y="196" width="90" height="26" fill="#ffffff"/>
+  <g text-anchor="middle" font-weight="bold">
+    <text x="90" y="56">1 Question</text><text x="260" y="56">2 Data</text><text x="430" y="56">3 Split</text><text x="615" y="56">4 Preprocess</text>
+    <text x="90" y="216">5 Train</text><text x="260" y="216">6 Evaluate</text><text x="430" y="214">7 Final test</text>
+  </g>
+  <g text-anchor="middle" font-size="12">
+    <text x="90" y="78">what do we predict?</text><text x="260" y="78">table X and answers y</text><text x="430" y="78">train part, test part</text>
+    <text x="615" y="78">fill, scale, encode</text>
+    <text x="90" y="238">fit the model</text><text x="260" y="238">cross-validation</text>
+  </g>
+  <g stroke="#222" stroke-width="2" fill="none" marker-end="url(#wf-arr)">
+    <line x1="160" y1="62" x2="188" y2="62"/><line x1="330" y1="62" x2="358" y2="62"/><line x1="500" y1="62" x2="528" y2="62"/>
+    <path d="M615 94 L615 142 L90 142 L90 188"/>
+    <line x1="160" y1="222" x2="188" y2="222"/><line x1="330" y1="222" x2="358" y2="222"/>
+  </g>
+  <text x="20" y="286" font-size="13">Light grey boxes (4 and 5): together they live in one Pipeline object.</text>
+  <text x="20" y="306" font-size="13">Cross-hatched box (7): the test rows are used once, at the very end.</text>
+</svg>

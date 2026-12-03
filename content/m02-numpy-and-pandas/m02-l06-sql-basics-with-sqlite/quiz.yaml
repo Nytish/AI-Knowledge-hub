@@ -1,0 +1,55 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: "M02-L06"
+questions:
+  - id: q1
+    type: single-choice
+    prompt: "A user types a station name into a form, and the program stores it in the variable `name`. Which line inserts it safely into the table `stations`?"
+    options:
+      - "`conn.execute(f\"INSERT INTO stations VALUES ('S13', '{name}', 'Kerala')\")`"
+      - "`conn.execute(\"INSERT INTO stations VALUES ('S13', '\" + name + \"', 'Kerala')\")`"
+      - "`conn.execute(\"INSERT INTO stations VALUES (?, ?, ?)\", (\"S13\", name, \"Kerala\"))`"
+      - "`conn.execute(\"INSERT INTO stations VALUES ('S13', 'name', 'Kerala')\")`"
+    answer: 2
+    explanation: "With ? placeholders, sqlite3 passes the value separately from the SQL text, so quotes inside the name cannot break the query or change it (SQL injection). Options A and B paste the text into the SQL: a name such as Fisher's Point breaks them. Option D inserts the word name, not the value of the variable."
+    objective: 1
+  - id: q2
+    type: predict-output
+    prompt: "What does this code print?"
+    code: "import sqlite3\nconn = sqlite3.connect(\":memory:\")\nconn.execute(\"CREATE TABLE loans (genre TEXT, days INTEGER)\")\nconn.executemany(\"INSERT INTO loans VALUES (?, ?)\",\n                 [(\"poetry\", 7), (\"science\", 14), (\"poetry\", 3), (\"history\", 21), (\"poetry\", 10)])\nprint(conn.execute(\"SELECT genre, COUNT(*) FROM loans GROUP BY genre ORDER BY genre\").fetchall())"
+    answer: "[('history', 1), ('poetry', 3), ('science', 1)]"
+    explanation: "GROUP BY genre makes one group per genre; COUNT(*) counts the rows in each group (poetry has 3 loans). ORDER BY genre sorts the groups alphabetically. fetchall() returns a list of tuples, one per result row."
+    objective: 2
+  - id: q3
+    type: single-choice
+    prompt: "You want the states whose average delay is above 10 minutes. Where does the condition `AVG(delay_min) > 10` go?"
+    options:
+      - "In WHERE, before GROUP BY"
+      - "In HAVING, after GROUP BY"
+      - "In ORDER BY"
+      - "In SELECT, after the column names"
+    answer: 1
+    explanation: "WHERE filters single rows before grouping, so it cannot use an aggregate: SQLite reports \"misuse of aggregate\". HAVING filters groups after the aggregates are computed. The pandas version is to aggregate first and then filter the result."
+    objective: 2
+  - id: q4
+    type: single-choice
+    prompt: "Which pandas code gives the same result as `SELECT b.title, COUNT(*) FROM loans AS l JOIN books AS b ON l.book_id = b.id GROUP BY b.title`? (`loans_df` and `books_df` hold the two library tables.)"
+    options:
+      - "`pd.concat([loans_df, books_df]).groupby(\"title\").size()`"
+      - "`pd.merge(loans_df, books_df, left_on=\"book_id\", right_on=\"id\").groupby(\"title\").size()`"
+      - "`loans_df.groupby(\"book_id\").size()`"
+      - "`pd.merge(loans_df, books_df, left_on=\"book_id\", right_on=\"id\").groupby(\"genre\").size()`"
+    answer: 1
+    explanation: "JOIN ... ON l.book_id = b.id is an inner merge with left_on=\"book_id\" and right_on=\"id\"; GROUP BY b.title with COUNT(*) is groupby(\"title\") with size(). concat stacks rows instead of matching them; grouping loans_df by book_id counts per book number and never brings in the titles; and grouping by genre gives one count per genre, not per title."
+    objective: 3
+  - id: q5
+    type: single-choice
+    prompt: "What does `pd.read_sql_query(\"SELECT state, COUNT(*) AS n_runs FROM ... GROUP BY state\", conn)` return?"
+    options:
+      - "A list of tuples, like fetchall()"
+      - "A cursor; you still need to call fetchall()"
+      - "A DataFrame with the columns state and n_runs"
+      - "The SQL text, checked for errors"
+    answer: 2
+    explanation: "read_sql_query runs the query on the connection and returns a pandas DataFrame. Its column names come from the SELECT, including names given with AS. Without AS, the second column would be called COUNT(*)."
+    objective: 3

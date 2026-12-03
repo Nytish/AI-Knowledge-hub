@@ -1,0 +1,85 @@
+name: Resource suggestion
+description: Suggest a free learning resource or dataset for a lesson.
+title: "[Resource] <title>"
+labels: ["resource-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Maintainers verify access and licence before any resource is used.
+        **Free to access is not the same as open-licensed.** If you know the licence, please tell us.
+        We do not accept resources that require payment.
+        **Privacy:** issues are public and show your GitHub username. Please do not include personal data.
+  - type: input
+    id: url
+    attributes:
+      label: Link (https)
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title and provider
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - documentation
+        - course
+        - video
+        - book
+        - article
+        - dataset
+        - tool
+        - interactive
+    validations:
+      required: false
+  - type: dropdown
+    id: access
+    attributes:
+      label: Access, as far as you know
+      options:
+        - Free, no account needed
+        - Free, account needed
+        - Limited free tier
+        - Not sure
+    validations:
+      required: false
+  - type: input
+    id: license
+    attributes:
+      label: Licence, if known
+      description: For example CC BY 4.0, MIT, or "not stated".
+    validations:
+      required: false
+  - type: input
+    id: lessons
+    attributes:
+      label: Which lesson(s) or topic would it help?
+      placeholder: M01-L01, or "Python lists"
+    validations:
+      required: false
+  - type: input
+    id: language
+    attributes:
+      label: Language(s) of the resource
+      placeholder: English
+    validations:
+      required: false
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful for beginners?
+    validations:
+      required: false
+  - type: checkboxes
+    id: affiliation
+    attributes:
+      label: Disclosure
+      options:
+        - label: I am connected to this resource (for example I made it or work for the provider).
+          required: false

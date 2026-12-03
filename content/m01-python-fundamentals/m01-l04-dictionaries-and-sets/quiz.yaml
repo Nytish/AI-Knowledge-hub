@@ -1,0 +1,39 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in notebook.ipynb and lesson.md with answers inside <details> blocks.
+lesson_id: "M01-L04"
+questions:
+  - id: q1
+    type: predict-output
+    prompt: "What does this code print?"
+    code: "d = {'a': 1}\nd['a'] = 5\nprint(d)"
+    answer: "{'a': 5}"
+    explanation: "A key appears only once in a dictionary. Assigning to a key that is already there replaces its value, so the dictionary still has one pair, 'a': 5. It does not keep both 1 and 5."
+    objective: 1
+  - id: q2
+    type: single-choice
+    prompt: "stock is a dictionary without the key 'tea'. What happens with stock['tea']?"
+    options: ["It gives None", "It gives 0", "It stops with a KeyError", "It adds 'tea' with no value"]
+    answer: 2
+    explanation: "A look-up with square brackets needs the key to exist, so stock['tea'] stops with KeyError: 'tea'. It does not add the key. stock.get('tea') would give None, and stock.get('tea', 0) would give 0."
+    objective: 1
+  - id: q3
+    type: single-choice
+    prompt: "What is len({'x': 1, 'y': 2}.items())?"
+    options: ["1", "2", "4", "an error"]
+    answer: 1
+    explanation: "items() gives one (key, value) pair for each key. The dictionary has two keys, so there are 2 pairs. It does not count keys and values separately (that would be 4), and len() works on items() without an error."
+    objective: 2
+  - id: q4
+    type: single-choice
+    prompt: "What does type({}) give?"
+    options: ["<class 'set'>", "<class 'dict'>", "<class 'list'>", "<class 'tuple'>"]
+    answer: 1
+    explanation: "Empty curly brackets make an empty dictionary, so the type is dict. For an empty set, write set(). Curly brackets make a set only when they contain values without colons, such as {'bread', 'milk'}."
+    objective: 3
+  - id: q5
+    type: single-choice
+    prompt: "A website wants to know which visitor IDs it saw today, each one counted once, even if a visitor came back several times. Which container fits best?"
+    options: ["list", "tuple", "dict", "set"]
+    answer: 3
+    explanation: "A set keeps each value only once, so repeat visits disappear automatically, and len() gives the number of unique visitors. A list or tuple would keep the repeats. A dict would need a value for each key, which this task does not have."
+    objective: 3

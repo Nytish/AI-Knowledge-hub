@@ -1,0 +1,39 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: "M02-L01"
+questions:
+  - id: q1
+    type: single-choice
+    prompt: "What is the shape of `np.zeros((3, 4)).sum(axis=0)`?"
+    options: ["(3,)", "(4,)", "(3, 4)", "()"]
+    answer: 1
+    explanation: "`np.zeros((3, 4))` has 3 rows and 4 columns. `axis=0` adds down the rows, so the 3 rows are combined and one total is left for each of the 4 columns: shape `(4,)`. `(3,)` would be `axis=1`, one total per row. `(3, 4)` would keep every value. `()` is the shape of a single number, which is what `sum()` gives with no axis at all."
+    objective: 3
+  - id: q2
+    type: predict-output
+    prompt: "What does this code print?"
+    code: "import numpy as np\nprint(np.array([1, 2, 3]) * 2)\nprint([1, 2, 3] * 2)"
+    answer: "[2 4 6]\n[1, 2, 3, 1, 2, 3]"
+    explanation: "On a NumPy array, `* 2` multiplies every value (element-wise), and NumPy prints arrays without commas. On a Python list, `* 2` repeats the list, so you get six values. This is why vectorized maths needs an array, not a list."
+    objective: 3
+  - id: q3
+    type: single-choice
+    prompt: "`temps` is a NumPy array of temperatures. Which expression selects the values that are above 30 and below 35?"
+    options: ["temps[temps > 30 and temps < 35]", "temps[(temps > 30) & (temps < 35)]", "temps[temps > 30 & temps < 35]", "temps[(temps > 30) | (temps < 35)]"]
+    answer: 1
+    explanation: "Each comparison makes a True/False array, and `&` combines two such arrays value by value. Python's `and` works only on single True/False values, so the first option stops with a ValueError. Without brackets, `&` is applied before the comparisons (`30 & temps` is worked out first), which also fails. `|` means 'or': every temperature is either above 30 or below 35, so the last option selects everything."
+    objective: 2
+  - id: q4
+    type: predict-output
+    prompt: "What does this code print?"
+    code: "import numpy as np\na = np.arange(5)\nb = a[1:3]\nb[0] = 99\nprint(a)"
+    answer: "[ 0 99  2  3  4]"
+    explanation: "A slice of a NumPy array is a view: `b` shows part of the same numbers as `a`, it is not a separate copy. Changing `b[0]` therefore changes `a[1]`. (NumPy adds spaces so the numbers line up.) Use `a[1:3].copy()` if you need an independent copy. Python lists behave differently: a list slice is a copy."
+    objective: 2
+  - id: q5
+    type: single-choice
+    prompt: "What is the dtype of `np.array([1, 2.5, 3])`?"
+    options: ["int64", "float64", "a mix: int64 for 1 and 3, float64 for 2.5", "object"]
+    answer: 1
+    explanation: "An array holds values of one type only. Because `2.5` needs a decimal point, NumPy converts all three values to decimal numbers, `float64` (64-bit floats), and stores `1.0`, `2.5`, `3.0`. A mix of types inside one array is not possible. `object` is used for general Python objects (for example a mix that includes `None`), not for ordinary numbers."
+    objective: 1

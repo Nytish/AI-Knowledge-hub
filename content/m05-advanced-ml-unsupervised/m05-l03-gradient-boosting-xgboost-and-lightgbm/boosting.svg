@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="bo-title bo-desc">
+  <title id="bo-title">The boosting loop</title>
+  <desc id="bo-desc">Five boxes joined by arrows: 1 predict the average; 2 residuals equal truth minus prediction; 3 fit a small tree to the residuals; 4 prediction equals prediction plus learning rate times tree; an arrow from box 4 back to box 2 is labelled repeat for many rounds, stop early when validation stops improving.</desc>
+  <style>
+    .b { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .t { font: 15px sans-serif; fill: #1a1a1a; text-anchor: middle; }
+    .n { font: 14px sans-serif; fill: #1a1a1a; }
+    .a { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#ah); }
+    .d { stroke: #1a1a1a; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#ah); }
+  </style>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker></defs>
+  <rect width="640" height="400" fill="#ffffff"/>
+  <rect x="160" y="14" width="320" height="44" class="b"/><text x="320" y="42" class="t">1. predict the average</text>
+  <path d="M320,58 L320,96" class="a"/>
+  <rect x="160" y="98" width="320" height="44" class="b"/><text x="320" y="126" class="t">2. residuals = truth - prediction</text>
+  <path d="M320,142 L320,180" class="a"/>
+  <rect x="160" y="182" width="320" height="44" class="b"/><text x="320" y="210" class="t">3. fit a small tree to the residuals</text>
+  <path d="M320,226 L320,264" class="a"/>
+  <rect x="120" y="266" width="400" height="44" class="b"/><text x="320" y="294" class="t">4. prediction = prediction + learning rate x tree</text>
+  <path d="M520,288 L596,288 L596,120 L482,120" class="d"/>
+  <text x="326" y="350" class="n">Dashed arrow: repeat from box 2 for many rounds;</text>
+  <text x="326" y="372" class="n">stop early when the validation score stops improving.</text>
+</svg>

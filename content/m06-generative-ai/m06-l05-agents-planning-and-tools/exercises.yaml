@@ -1,0 +1,58 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+# `kb test-exercises M06-L05` proves: the starter FAILS its check, and the solution PASSES.
+lesson_id: "M06-L05"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "A tool registry and call by name"
+    objective: 2
+    solution: |
+      TOOLS = {"add": add, "convert": convert, "lookup_price": lookup_price}
+
+      def call_tool(name, args):
+          function = TOOLS[name]
+          return {"result": function(**args)}
+  - id: practice-1
+    level: practice
+    title: "Return errors as messages"
+    objective: 2
+    solution: |
+      TOOLS = {"add": add, "convert": convert, "lookup_price": lookup_price}
+
+      SPECS = {
+          "add": {"numbers": list},
+          "convert": {"amount": (int, float), "from_currency": str, "to_currency": str},
+          "lookup_price": {"item": str},
+      }
+
+      def call_tool(name, args):
+          if name not in TOOLS:
+              return {"error": f"{name}: unknown tool"}
+          for arg, allowed in SPECS[name].items():
+              if arg not in args:
+                  return {"error": f"{name}: missing argument '{arg}'"}
+              if not isinstance(args[arg], allowed):
+                  return {"error": f"{name}: argument '{arg}' has the wrong type"}
+          try:
+              return {"result": TOOLS[name](**args)}
+          except Exception as exc:
+              return {"error": f"{name} failed: {exc}"}
+  - id: challenge-1
+    level: challenge
+    title: "A bounded agent loop with a trace"
+    objective: 3
+    solution: |
+      def run_agent(task, planner, tools, max_steps):
+          trace = []
+          for step in range(1, max_steps + 1):
+              decision = planner(task, trace)
+              if "final" in decision:
+                  return {"status": "done", "answer": decision["final"], "trace": trace}
+              if trace and decision == trace[-1]["call"]:
+                  result = {"error": "repeated call"}
+              else:
+                  result = dispatch(tools, decision)
+              trace.append({"step": step, "call": decision, "result": result})
+              print(step, decision["tool"], decision["args"], "->", result)
+          return {"status": "stopped", "answer": None, "trace": trace}

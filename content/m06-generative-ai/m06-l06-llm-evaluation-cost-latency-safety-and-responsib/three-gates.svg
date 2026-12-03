@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" role="img" aria-labelledby="tg-title tg-desc">
+  <title id="tg-title">Three gates before an LLM feature ships: quality, cost and latency, safety</title>
+  <desc id="tg-desc">On the left, a box of recorded answers from the bot, with questions and reference answers. An arrow leads through three gates in a row. Gate 1, Quality: exact match, token F1 and error examples on a small labelled set, also split by group. Gate 2, Cost and latency: monthly cost from token counts and prices kept as inputs, and the p50 and p95 response times. Gate 3, Safety: a red-team checklist with prompt injection, personal data, harmful content, bias and overreliance. After the three gates, the feature either goes to people with human oversight, or goes back to be fixed. A dashed arrow from every gate leads back to "fix and test again".</desc>
+  <style>
+    .box { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .gate { fill: #f2f2f2; stroke: #1a1a1a; stroke-width: 2; }
+    .t { font: bold 15px sans-serif; fill: #1a1a1a; }
+    .s { font: 13px sans-serif; fill: #1a1a1a; }
+    .arrow { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#ah); }
+    .back { stroke: #1a1a1a; stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; marker-end: url(#ah); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect width="680" height="330" fill="#ffffff"/>
+  <rect x="10" y="60" width="110" height="110" rx="8" class="box"/>
+  <text x="20" y="90" class="t">Recorded</text>
+  <text x="20" y="110" class="t">answers</text>
+  <text x="20" y="135" class="s">questions +</text>
+  <text x="20" y="153" class="s">references</text>
+  <path d="M120 115 L143 115" class="arrow"/>
+
+  <rect x="145" y="40" width="150" height="150" rx="8" class="gate"/>
+  <text x="155" y="65" class="t">1. Quality</text>
+  <text x="155" y="90" class="s">exact match</text>
+  <text x="155" y="110" class="s">token F1</text>
+  <text x="155" y="130" class="s">error examples</text>
+  <text x="155" y="150" class="s">split by group</text>
+  <path d="M295 115 L318 115" class="arrow"/>
+
+  <rect x="320" y="40" width="150" height="150" rx="8" class="gate"/>
+  <text x="330" y="65" class="t">2. Cost, latency</text>
+  <text x="330" y="90" class="s">tokens x prices</text>
+  <text x="330" y="110" class="s">(prices as inputs)</text>
+  <text x="330" y="130" class="s">p50 and p95</text>
+  <text x="330" y="150" class="s">response time</text>
+  <path d="M470 115 L493 115" class="arrow"/>
+
+  <rect x="495" y="40" width="175" height="150" rx="8" class="gate"/>
+  <text x="505" y="65" class="t">3. Safety</text>
+  <text x="505" y="90" class="s">prompt injection</text>
+  <text x="505" y="110" class="s">personal data</text>
+  <text x="505" y="130" class="s">harmful content</text>
+  <text x="505" y="150" class="s">bias, overreliance</text>
+  <path d="M582 190 L582 238" class="arrow"/>
+  <rect x="470" y="240" width="200" height="60" rx="8" class="box"/>
+  <text x="480" y="265" class="t">Ship to people,</text>
+  <text x="480" y="285" class="s">with human oversight</text>
+
+  <rect x="145" y="240" width="250" height="60" rx="8" class="box"/>
+  <text x="160" y="275" class="t">Fix, then test again</text>
+  <path d="M220 190 L220 238" class="back"/>
+  <path d="M395 190 L330 238" class="back"/>
+  <path d="M530 190 L397 250" class="back"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="km-title" aria-describedby="km-desc">
+  <title id="km-title">The k-means loop</title>
+  <desc id="km-desc">Box 1 choose k starting centroids leads to box 2 assign each point to its nearest centroid, then box 3 move each centroid to the mean of its points, then box 4 did any assignment change. Yes goes back to box 2; no leads to stop.</desc>
+  <style>
+    .b { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .t { font: 15px sans-serif; fill: #1a1a1a; text-anchor: middle; }
+    .n { font: bold 14px sans-serif; fill: #1a1a1a; }
+    .a { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#ah); }
+  </style>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker></defs>
+  <rect width="640" height="380" fill="#ffffff"/>
+  <rect x="150" y="14" width="340" height="44" class="b"/><text x="320" y="42" class="t">1. choose k starting centroids</text>
+  <path d="M320,58 L320,92" class="a"/>
+  <rect x="150" y="94" width="340" height="44" class="b"/><text x="320" y="122" class="t">2. assign each point to its nearest centroid</text>
+  <path d="M320,138 L320,172" class="a"/>
+  <rect x="150" y="174" width="340" height="44" class="b"/><text x="320" y="202" class="t">3. move each centroid to the mean of its points</text>
+  <path d="M320,218 L320,252" class="a"/>
+  <rect x="150" y="254" width="340" height="44" class="b"/><text x="320" y="282" class="t">4. did any assignment change?</text>
+  <path d="M490,276 L580,276 L580,116 L492,116" class="a"/>
+  <text x="530" y="268" class="n">yes</text>
+  <path d="M320,298 L320,336" class="a"/>
+  <text x="332" y="322" class="n">no</text>
+  <text x="320" y="360" class="t">stop: the groups are final</text>
+</svg>

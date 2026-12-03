@@ -1,0 +1,39 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: "M02-L02"
+questions:
+  - id: q1
+    type: single-choice
+    prompt: "A DataFrame `df` has 100 rows and the default index 0, 1, 2, ... How many rows do `df.loc[0:5]` and `df.iloc[0:5]` return?"
+    options: ["6 and 5", "5 and 5", "5 and 6", "6 and 6"]
+    answer: 0
+    explanation: "`.loc` selects by label, and a label slice includes its end: labels 0, 1, 2, 3, 4 and 5 are 6 rows. `.iloc` selects by position, like a list or NumPy slice, and stops before the end: positions 0 to 4 are 5 rows. With the default index, labels and positions look the same, which is exactly why this difference is easy to miss."
+    objective: 3
+  - id: q2
+    type: single-choice
+    prompt: "A file uses `;` between its values. What does `pd.read_csv(path)` with no other options give?"
+    options: ["An error message, because the file is not a CSV file", "A DataFrame with one column; each line stays in one piece, semicolons included", "A correct table, because pandas finds the separator by itself", "An empty DataFrame"]
+    answer: 1
+    explanation: "By default `read_csv` splits each line at commas only. There are no commas, so it reads every line as one long value, in one column (the column name is the whole header line, such as `'station;state;platforms'`). It does not stop with an error, which is why `shape` and `head()` are worth checking. The fix is `pd.read_csv(path, sep=\";\")`."
+    objective: 1
+  - id: q3
+    type: predict-output
+    prompt: "What does this code print?"
+    code: "import pandas as pd\ndf = pd.DataFrame({\"city\": [\"Pune\", \"Agra\", \"Patna\"], \"platforms\": [6, 6, 10]})\nprint(df.shape)"
+    answer: "(3, 2)"
+    explanation: "`shape` is (rows, columns). The table has 3 rows (one per city) and 2 columns (`city` and `platforms`). `shape` has no brackets after it: it is a stored fact, not a method, so `df.shape()` would stop with a `TypeError`."
+    objective: 2
+  - id: q4
+    type: single-choice
+    prompt: "Which call shows, for every column, how many values are not missing and what its dtype is?"
+    options: ["df.info()", "df.describe()", "df.head()", "df.shape"]
+    answer: 0
+    explanation: "`info()` prints one line per column with its non-null count and dtype (it prints; it does not return a table). `describe()` gives statistics such as mean and quartiles, by default only for the numeric columns. `head()` shows the first rows, and `shape` only the numbers of rows and columns."
+    objective: 2
+  - id: q5
+    type: single-choice
+    prompt: "A CSV column contains the values `12`, `7` and `no data`. After `pd.read_csv` with default options, what is the column's dtype, and how do you fix it?"
+    options: ["float64, with no data read as NaN; nothing to fix", "Text (str in pandas 3, object in pandas 2); fix it with na_values=[\"no data\"] or pd.to_numeric(..., errors=\"coerce\")", "int64; the text value is dropped automatically", "Text; fix it with astype(float)"]
+    answer: 1
+    explanation: "One value that is not a number makes the whole column text. pandas already treats a few markers such as an empty cell, `NA` or `n/a` as missing, but `no data` is not one of them. `na_values=[\"no data\"]` while reading, or `pd.to_numeric(column, errors=\"coerce\")` afterwards, turns it into `NaN`, and the column becomes `float64`. `astype(float)` stops with a `ValueError`, because the text `no data` cannot become a number."
+    objective: 3

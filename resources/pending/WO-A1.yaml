@@ -1,0 +1,225 @@
+# WO-A1 proposed resources (Curriculum Researcher, 2026-11-20). PROPOSALS ONLY -- none of these is verified.
+# Each URL answered HTTP 200 to a single unauthenticated curl from the research container on 2026-11-20;
+# that is NOT a url-and-licence verification (no browser check, no licence evidence recorded).
+# Licences in `notes` are expectations to be checked. Existing catalogue IDs reused by the briefs (not repeated here):
+# RES-PYDOCS-TUTORIAL-INTRO, RES-GOOGLE-COLAB, RES-NUMPY-DOCS.
+- id: RES-PY4E-BOOK-CH01
+  title: "Python for Everybody, Chapter 1: Why should you learn to write programs?"
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/01-intro
+  kind: book
+  topics: [programming-basics, how-programs-run]
+  level: beginner
+  languages: [en]
+  lessons: [M00-L01]
+  notes: "expected licence CC BY-NC-SA 3.0 per book source (same book as RES-PY4E-BOOK-CH02, D-042); link only"
+- id: RES-JUPYTER-TRY
+  title: "Try Jupyter (JupyterLite in the browser)"
+  provider: Project Jupyter
+  url: https://jupyter.org/try
+  kind: tool
+  topics: [jupyter, notebooks, environment-setup, no-account]
+  level: beginner
+  languages: [en]
+  lessons: [M00-L01]
+  notes: "expected: free, no account; site content licence not checked (Jupyter software is BSD-3-Clause, the site terms are separate); tool, link only"
+- id: RES-PYDOCS-OPERATOR-PRECEDENCE
+  title: "The Python Language Reference: Expressions -- Operator precedence"
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/reference/expressions.html#operator-precedence
+  kind: documentation
+  topics: [python, operators, precedence, arithmetic]
+  level: beginner
+  languages: [en]
+  lessons: [M00-L02]
+  notes: "expected licence PSF-2.0 (same documentation licence as RES-PYDOCS-TUTORIAL-INTRO)"
+- id: RES-NUMPY-QUICKSTART
+  title: "NumPy quickstart"
+  provider: NumPy Developers
+  url: https://numpy.org/doc/stable/user/quickstart.html
+  kind: documentation
+  topics: [numpy, arrays, vectors, matrices, linear-algebra]
+  level: beginner
+  languages: [en]
+  lessons: [M00-L03]
+  notes: "expected licence BSD-3-Clause (repository-level, as RES-NUMPY-DOCS); link only until a docs-specific statement is checked"
+- id: RES-PYDOCS-RANDOM-MODULE
+  title: "Python documentation: random -- Generate pseudo-random numbers"
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/library/random.html
+  kind: documentation
+  topics: [python, random, simulation, probability]
+  level: intermediate
+  languages: [en]
+  lessons: [M00-L04]
+  notes: "expected licence PSF-2.0"
+- id: RES-THINKBAYES2-CH01
+  title: "Think Bayes, 2nd edition, Chapter 1: Probability"
+  provider: Allen B. Downey
+  url: https://allendowney.github.io/ThinkBayes2/chap01.html
+  kind: book
+  topics: [probability, conditional-probability]
+  level: intermediate
+  languages: [en]
+  lessons: [M00-L04]
+  notes: "expected licence CC BY-NC-SA 4.0 (not observed on this page; a CC BY-NC-SA 4.0 statement was seen on a Think Stats page by the same author, which is a different book); link only. Uses pandas."
+- id: RES-PYDOCS-TUTORIAL-FLOAT
+  title: "The Python Tutorial: Floating-Point Arithmetic: Issues and Limitations"
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/tutorial/floatingpoint.html
+  kind: documentation
+  topics: [python, floating-point, rounding]
+  level: beginner
+  languages: [en]
+  lessons: [M00-L05]
+  notes: "expected licence PSF-2.0"
+- id: RES-NUMPY-GRADIENT
+  title: "NumPy reference: numpy.gradient"
+  provider: NumPy Developers
+  url: https://numpy.org/doc/stable/reference/generated/numpy.gradient.html
+  kind: documentation
+  topics: [numpy, derivatives, numerical-differentiation]
+  level: intermediate
+  languages: [en]
+  lessons: [M00-L05]
+  notes: "expected licence BSD-3-Clause (repository-level); link only, look-ahead"
+- id: RES-PY4E-BOOK-CH06
+  title: "Python for Everybody, Chapter 6: Strings"
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/06-strings
+  kind: book
+  topics: [python, strings, slicing, string-methods]
+  level: beginner
+  languages: [en]
+  lessons: [M01-L02]
+  notes: "expected licence CC BY-NC-SA 3.0 per book source (D-042); link only"
+- id: RES-PYDOCS-TUTORIAL-DATASTRUCTURES
+  title: "The Python Tutorial: Data Structures"
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/tutorial/datastructures.html
+  kind: documentation
+  topics: [python, lists, tuples, sets, dictionaries]
+  level: beginner
+  languages: [en]
+  lessons: [M01-L03, M01-L04]
+  notes: "expected licence PSF-2.0"
+- id: RES-PY4E-BOOK-CH08
+  title: "Python for Everybody, Chapter 8: Lists"
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/08-lists
+  kind: book
+  topics: [python, lists, aliasing]
+  level: beginner
+  languages: [en]
+  lessons: [M01-L03]
+  notes: "expected licence CC BY-NC-SA 3.0 per book source (D-042); link only"
+- id: RES-PY4E-BOOK-CH10
+  title: "Python for Everybody, Chapter 10: Tuples"
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/10-tuples
+  kind: book
+  topics: [python, tuples, unpacking]
+  level: beginner
+  languages: [en]
+  lessons: [M01-L03]
+  notes: "expected licence CC BY-NC-SA 3.0 per book source (D-042); link only"
+- id: RES-PY4E-BOOK-CH09
+  title: "Python for Everybody, Chapter 9: Dictionaries"
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/09-dictionaries
+  kind: book
+  topics: [python, dictionaries]
+  level: beginner
+  languages: [en]
+  lessons: [M01-L04]
+  notes: "expected licence CC BY-NC-SA 3.0 per book source (D-042); link only"
+- id: RES-PYDOCS-TUTORIAL-CONTROLFLOW
+  title: "The Python Tutorial: More Control Flow Tools"
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/tutorial/controlflow.html
+  kind: documentation
+  topics: [python, if, for, range, while, break, functions, default-arguments, docstrings]
+  level: beginner
+  languages: [en]
+  lessons: [M01-L05, M01-L06]
+  notes: "expected licence PSF-2.0"
+- id: RES-PY4E-BOOK-CH03
+  title: "Python for Everybody, Chapter 3: Conditional execution"
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/03-conditional
+  kind: book
+  topics: [python, conditionals, boolean-expressions]
+  level: beginner
+  languages: [en]
+  lessons: [M01-L05]
+  notes: "expected licence CC BY-NC-SA 3.0 per book source (D-042); link only"
+- id: RES-PY4E-BOOK-CH05
+  title: "Python for Everybody, Chapter 5: Iteration"
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/05-iterations
+  kind: book
+  topics: [python, loops, while, for]
+  level: beginner
+  languages: [en]
+  lessons: [M01-L05]
+  notes: "expected licence CC BY-NC-SA 3.0 per book source (D-042); link only"
+- id: RES-PY4E-BOOK-CH04
+  title: "Python for Everybody, Chapter 4: Functions"
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/04-functions
+  kind: book
+  topics: [python, functions, parameters, return]
+  level: beginner
+  languages: [en]
+  lessons: [M01-L06]
+  notes: "expected licence CC BY-NC-SA 3.0 per book source (D-042); link only"
+- id: RES-PYDOCS-TUTORIAL-ERRORS
+  title: "The Python Tutorial: Errors and Exceptions"
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/tutorial/errors.html
+  kind: documentation
+  topics: [python, exceptions, try-except, tracebacks]
+  level: beginner
+  languages: [en]
+  lessons: [M01-L07]
+  notes: "expected licence PSF-2.0"
+- id: RES-PYDOCS-TUTORIAL-INPUTOUTPUT
+  title: "The Python Tutorial: Input and Output (Reading and Writing Files)"
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/tutorial/inputoutput.html
+  kind: documentation
+  topics: [python, files, f-strings, with-statement]
+  level: beginner
+  languages: [en]
+  lessons: [M01-L07]
+  notes: "expected licence PSF-2.0"
+- id: RES-PY4E-BOOK-CH07
+  title: "Python for Everybody, Chapter 7: Files"
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/07-files
+  kind: book
+  topics: [python, files, reading-lines]
+  level: beginner
+  languages: [en]
+  lessons: [M01-L07]
+  notes: "expected licence CC BY-NC-SA 3.0 per book source (D-042); link only"
+- id: RES-PYDOCS-TUTORIAL-MODULES
+  title: "The Python Tutorial: Modules"
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/tutorial/modules.html
+  kind: documentation
+  topics: [python, modules, import, __main__]
+  level: beginner
+  languages: [en]
+  lessons: [M01-L08]
+  notes: "expected licence PSF-2.0"
+- id: RES-PYDOCS-TUTORIAL-STDLIB
+  title: "The Python Tutorial: Brief Tour of the Standard Library"
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/tutorial/stdlib.html
+  kind: documentation
+  topics: [python, standard-library, math, random, statistics, datetime]
+  level: beginner
+  languages: [en]
+  lessons: [M01-L08]
+  notes: "expected licence PSF-2.0"

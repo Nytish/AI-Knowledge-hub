@@ -1,0 +1,334 @@
+# WO-A3 proposed catalogue entries (Curriculum Researcher, 2026-11-20).
+# NOT verified. Each URL returned HTTP 200 to a plain curl request from the build container on 2026-11-20
+# (the page <title> was read to confirm the topic); this is not a URL-and-licence verification (C2/D-041).
+# Licences below are EXPECTED from the projects' source repositories and must be checked before use.
+- id: RES-SKLEARN-LINEAR-MODELS
+  title: "scikit-learn User Guide 1.1: Linear Models"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/linear_model.html
+  kind: documentation
+  topics: [linear-regression, logistic-regression, regularisation]
+  level: intermediate
+  languages: [en]
+  lessons: [M04-L01, M04-L02, M04-L04]
+  notes: "expected licence BSD-3-Clause (scikit-learn repository COPYING, as for RES-SKLEARN-DOCS); unverified."
+- id: RES-SKLEARN-EX-OLS-RIDGE
+  title: "scikit-learn example: Ordinary Least Squares and Ridge Regression"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/auto_examples/linear_model/plot_ols_ridge.html
+  kind: documentation
+  topics: [linear-regression, least-squares]
+  level: beginner
+  languages: [en]
+  lessons: [M04-L01]
+  notes: "expected licence BSD-3-Clause; unverified. The older URL .../plot_ols.html redirects here (observed with curl)."
+- id: RES-SKLEARN-MODEL-EVALUATION
+  title: "scikit-learn User Guide 3.4: Metrics and scoring: quantifying the quality of predictions"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/model_evaluation.html
+  kind: documentation
+  topics: [mse, r-squared, confusion-matrix, precision, recall, f1, scoring]
+  level: intermediate
+  languages: [en]
+  lessons: [M04-L02, M04-L07, M05-L04]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-SKLEARN-SGD
+  title: "scikit-learn User Guide 1.5: Stochastic Gradient Descent"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/sgd.html
+  kind: documentation
+  topics: [gradient-descent, optimisation, learning-rate]
+  level: intermediate
+  languages: [en]
+  lessons: [M04-L03]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-NUMPY-BROADCASTING
+  title: "NumPy user guide: Broadcasting"
+  provider: NumPy developers
+  url: https://numpy.org/doc/stable/user/basics.broadcasting.html
+  kind: documentation
+  topics: [numpy, broadcasting, vectorisation]
+  level: beginner
+  languages: [en]
+  lessons: [M04-L03]
+  notes: "expected licence BSD-3-Clause (numpy repository LICENSE.txt, as for RES-NUMPY-DOCS); unverified."
+- id: RES-SKLEARN-LOGREG-API
+  title: "scikit-learn API reference: LogisticRegression"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html
+  kind: documentation
+  topics: [logistic-regression, classification, api]
+  level: intermediate
+  languages: [en]
+  lessons: [M04-L04]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-SKLEARN-TREES
+  title: "scikit-learn User Guide 1.10: Decision Trees"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/tree.html
+  kind: documentation
+  topics: [decision-trees, gini, overfitting]
+  level: intermediate
+  languages: [en]
+  lessons: [M04-L05]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-SKLEARN-EX-TREE-STRUCTURE
+  title: "scikit-learn example: Understanding the decision tree structure"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/auto_examples/tree/plot_unveil_tree_structure.html
+  kind: documentation
+  topics: [decision-trees, interpretation]
+  level: intermediate
+  languages: [en]
+  lessons: [M04-L05]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-SKLEARN-NEIGHBORS
+  title: "scikit-learn User Guide 1.6: Nearest Neighbors"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/neighbors.html
+  kind: documentation
+  topics: [knn, distance, classification]
+  level: intermediate
+  languages: [en]
+  lessons: [M04-L06]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-SKLEARN-SVM
+  title: "scikit-learn User Guide 1.4: Support Vector Machines"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/svm.html
+  kind: documentation
+  topics: [svm, kernels, margin]
+  level: intermediate
+  languages: [en]
+  lessons: [M04-L06]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-SKLEARN-EX-CLASSIFIER-COMPARISON
+  title: "scikit-learn example: Classifier comparison"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html
+  kind: documentation
+  topics: [classification, decision-boundaries, knn, svm]
+  level: beginner
+  languages: [en]
+  lessons: [M04-L06]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-SKLEARN-EX-CONFUSION-MATRIX
+  title: "scikit-learn example: Evaluate the performance of a classifier with Confusion Matrix"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/auto_examples/model_selection/plot_confusion_matrix.html
+  kind: documentation
+  topics: [confusion-matrix, classification-metrics]
+  level: beginner
+  languages: [en]
+  lessons: [M04-L07]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-SKLEARN-CROSS-VALIDATION
+  title: "scikit-learn User Guide 3.1: Cross-validation: evaluating estimator performance"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/cross_validation.html
+  kind: documentation
+  topics: [cross-validation, kfold, model-selection]
+  level: intermediate
+  languages: [en]
+  lessons: [M05-L01]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-SKLEARN-EX-UNDERFIT-OVERFIT
+  title: "scikit-learn example: Underfitting vs. Overfitting"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html
+  kind: documentation
+  topics: [bias-variance, overfitting, polynomial-regression]
+  level: beginner
+  languages: [en]
+  lessons: [M05-L01]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-SKLEARN-VALIDATION-CURVES
+  title: "scikit-learn User Guide 3.5: Validation curves: plotting scores to evaluate models"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/learning_curve.html
+  kind: documentation
+  topics: [validation-curve, learning-curve, bias-variance]
+  level: intermediate
+  languages: [en]
+  lessons: [M05-L01]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-SKLEARN-ENSEMBLE
+  title: "scikit-learn User Guide 1.11: Ensembles: Gradient boosting, random forests, bagging, voting, stacking"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/ensemble.html
+  kind: documentation
+  topics: [random-forest, bagging, gradient-boosting]
+  level: intermediate
+  languages: [en]
+  lessons: [M05-L02, M05-L03]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-SKLEARN-PERMUTATION-IMPORTANCE
+  title: "scikit-learn User Guide 5.2: Permutation feature importance"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/permutation_importance.html
+  kind: documentation
+  topics: [feature-importance, interpretation]
+  level: intermediate
+  languages: [en]
+  lessons: [M05-L02]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-XGBOOST-BOOSTED-TREES-INTRO
+  title: "XGBoost documentation: Introduction to Boosted Trees"
+  provider: XGBoost developers (DMLC)
+  url: https://xgboost.readthedocs.io/en/stable/tutorials/model.html
+  kind: documentation
+  topics: [gradient-boosting, xgboost, trees]
+  level: intermediate
+  languages: [en]
+  lessons: [M05-L03]
+  notes: "expected licence Apache-2.0 (dmlc/xgboost repository LICENSE); docs licence to be confirmed; unverified."
+- id: RES-LIGHTGBM-PYTHON-INTRO
+  title: "LightGBM documentation: Python-package Introduction"
+  provider: LightGBM developers (Microsoft)
+  url: https://lightgbm.readthedocs.io/en/stable/Python-Intro.html
+  kind: documentation
+  topics: [gradient-boosting, lightgbm, python-api]
+  level: intermediate
+  languages: [en]
+  lessons: [M05-L03]
+  notes: "expected licence MIT (microsoft/LightGBM repository LICENSE); docs licence to be confirmed; unverified."
+- id: RES-SKLEARN-GRID-SEARCH
+  title: "scikit-learn User Guide 3.2: Tuning the hyper-parameters of an estimator"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/grid_search.html
+  kind: documentation
+  topics: [hyperparameter-tuning, grid-search, randomized-search]
+  level: intermediate
+  languages: [en]
+  lessons: [M05-L04]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-SKLEARN-CLUSTERING
+  title: "scikit-learn User Guide 2.3: Clustering"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/clustering.html
+  kind: documentation
+  topics: [clustering, k-means, unsupervised]
+  level: intermediate
+  languages: [en]
+  lessons: [M05-L05]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-SKLEARN-EX-KMEANS-SILHOUETTE
+  title: "scikit-learn example: Selecting the number of clusters with silhouette analysis on KMeans clustering"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_silhouette_analysis.html
+  kind: documentation
+  topics: [k-means, silhouette, choosing-k]
+  level: intermediate
+  languages: [en]
+  lessons: [M05-L05]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-SKLEARN-DECOMPOSITION
+  title: "scikit-learn User Guide 2.5: Decomposing signals in components (matrix factorization problems)"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/decomposition.html
+  kind: documentation
+  topics: [pca, dimensionality-reduction]
+  level: intermediate
+  languages: [en]
+  lessons: [M05-L06]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-SKLEARN-EX-PCA-IRIS
+  title: "scikit-learn example: Principal Component Analysis (PCA) on Iris Dataset"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/auto_examples/decomposition/plot_pca_iris.html
+  kind: documentation
+  topics: [pca, visualisation]
+  level: beginner
+  languages: [en]
+  lessons: [M05-L06]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-SKLEARN-NEURAL-NETWORKS
+  title: "scikit-learn User Guide 1.17: Neural network models (supervised)"
+  provider: scikit-learn developers
+  url: https://scikit-learn.org/stable/modules/neural_networks_supervised.html
+  kind: documentation
+  topics: [mlp, perceptron, backpropagation]
+  level: intermediate
+  languages: [en]
+  lessons: [M05B-L01]
+  notes: "expected licence BSD-3-Clause; unverified."
+- id: RES-PYTORCH-BUILD-MODEL
+  title: "PyTorch Tutorials: Build the Neural Network"
+  provider: PyTorch contributors
+  url: https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html
+  kind: documentation
+  topics: [pytorch, nn-module, mlp]
+  level: beginner
+  languages: [en]
+  lessons: [M05B-L02]
+  notes: "expected licence BSD-3-Clause (pytorch/tutorials repository LICENSE, as for RES-PYTORCH-TUTORIALS); unverified."
+- id: RES-PYTORCH-OPTIMIZATION
+  title: "PyTorch Tutorials: Optimizing Model Parameters"
+  provider: PyTorch contributors
+  url: https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html
+  kind: documentation
+  topics: [pytorch, training-loop, optimiser, loss]
+  level: beginner
+  languages: [en]
+  lessons: [M05B-L02]
+  notes: "expected licence BSD-3-Clause (pytorch/tutorials repository); unverified."
+- id: RES-PYTORCH-WORD-EMBEDDINGS
+  title: "PyTorch Tutorials: Word Embeddings: Encoding Lexical Semantics"
+  provider: PyTorch contributors
+  url: https://docs.pytorch.org/tutorials/beginner/nlp/word_embeddings_tutorial.html
+  kind: documentation
+  topics: [embeddings, nlp, pytorch]
+  level: intermediate
+  languages: [en]
+  lessons: [M05B-L03]
+  notes: "expected licence BSD-3-Clause (pytorch/tutorials repository); unverified."
+- id: RES-PYTORCH-NN-EMBEDDING
+  title: "PyTorch documentation: torch.nn.Embedding"
+  provider: PyTorch contributors
+  url: https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html
+  kind: documentation
+  topics: [embeddings, pytorch, api]
+  level: intermediate
+  languages: [en]
+  lessons: [M05B-L03]
+  notes: "expected licence BSD-3-Clause-style (pytorch/pytorch repository LICENSE); unverified. The stable URL redirected (meta refresh) to the versioned page docs/2.15/generated/torch.nn.Embedding.html when fetched with curl."
+- id: RES-HF-LLM-COURSE-SEMANTIC-SEARCH
+  title: "Hugging Face LLM Course, chapter 5: Semantic search with FAISS"
+  provider: Hugging Face
+  url: https://huggingface.co/learn/llm-course/chapter5/6
+  kind: course
+  topics: [embeddings, semantic-search, retrieval]
+  level: intermediate
+  languages: [en]
+  lessons: [M05B-L03]
+  notes: "expected licence Apache-2.0 (huggingface/course repository, as for RES-HF-LLM-COURSE); unverified. Page code downloads models; link only, not executed."
+- id: RES-HF-LLM-COURSE-HOW-TRANSFORMERS-WORK
+  title: "Hugging Face LLM Course, chapter 1: How do Transformers work?"
+  provider: Hugging Face
+  url: https://huggingface.co/learn/llm-course/chapter1/4
+  kind: course
+  topics: [transformers, attention, language-models]
+  level: intermediate
+  languages: [en]
+  lessons: [M05B-L04]
+  notes: "expected licence Apache-2.0 (huggingface/course repository); unverified."
+- id: RES-NUMPY-MATMUL
+  title: "NumPy reference: numpy.matmul"
+  provider: NumPy developers
+  url: https://numpy.org/doc/stable/reference/generated/numpy.matmul.html
+  kind: documentation
+  topics: [numpy, matrix-multiplication]
+  level: intermediate
+  languages: [en]
+  lessons: [M05B-L04]
+  notes: "expected licence BSD-3-Clause (numpy repository); unverified."
+- id: RES-PYTORCH-MULTIHEAD-ATTENTION
+  title: "PyTorch documentation: torch.nn.MultiheadAttention"
+  provider: PyTorch contributors
+  url: https://docs.pytorch.org/docs/stable/generated/torch.nn.MultiheadAttention.html
+  kind: documentation
+  topics: [attention, transformers, pytorch, api]
+  level: advanced
+  languages: [en]
+  lessons: [M05B-L04]
+  notes: "expected licence BSD-3-Clause-style (pytorch/pytorch repository LICENSE); unverified. The stable URL redirected (meta refresh) to docs/2.15/generated/torch.nn.MultiheadAttention.html when fetched with curl."

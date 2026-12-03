@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="vn-title vn-desc">
+  <title id="vn-title">Union, intersection and difference of two sets</title>
+  <desc id="vn-desc">Two overlapping circles. The left circle, labelled Monday, is the set of items sold on Monday; the right circle, labelled Tuesday, the set of items sold on Tuesday. Left part only: eggs. Overlap: bread and milk. Right part only: butter. Text under the circles: union (|) is all three parts: bread, butter, eggs, milk. Intersection (&amp;) is the overlap: bread, milk. Monday minus Tuesday (-) is the left part only: eggs.</desc>
+  <style>
+    .c { fill: none; stroke: #1a1a1a; stroke-width: 2.5; }
+    .c2 { fill: none; stroke: #1a1a1a; stroke-width: 2.5; stroke-dasharray: 8 5; }
+    .head { font: bold 17px sans-serif; fill: #1a1a1a; text-anchor: middle; }
+    .item { font: 17px monospace; fill: #1a1a1a; text-anchor: middle; }
+    .reg { font: italic 14px sans-serif; fill: #1a1a1a; text-anchor: middle; }
+    .note { font: 15px sans-serif; fill: #1a1a1a; }
+  </style>
+  <rect width="640" height="330" fill="#ffffff"/>
+  <circle cx="250" cy="130" r="105" class="c"/>
+  <circle cx="390" cy="130" r="105" class="c2"/>
+  <text x="210" y="18" class="head">Monday</text>
+  <text x="430" y="18" class="head">Tuesday</text>
+  <text x="195" y="125" class="item">eggs</text>
+  <text x="195" y="147" class="reg">Monday only</text>
+  <text x="320" y="115" class="item">bread</text>
+  <text x="320" y="140" class="item">milk</text>
+  <text x="320" y="162" class="reg">both</text>
+  <text x="447" y="125" class="item">butter</text>
+  <text x="447" y="147" class="reg">Tuesday only</text>
+  <text x="40" y="268" class="note">union  monday | tuesday  = all three parts: bread, butter, eggs, milk</text>
+  <text x="40" y="292" class="note">intersection  monday &amp; tuesday  = the overlap: bread, milk</text>
+  <text x="40" y="316" class="note">difference  monday - tuesday  = Monday only: eggs</text>
+</svg>

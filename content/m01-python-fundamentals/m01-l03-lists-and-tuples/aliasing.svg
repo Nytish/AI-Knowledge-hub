@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-labelledby="al-title al-desc">
+  <title id="al-title">Aliasing compared with copying a list</title>
+  <desc id="al-desc">Two panels. Left panel, headed "same = week": the name tags week and same both have arrows to one list box containing 6500, 7300, 4800, 9100; a note says one list, two names, so a change through same is seen through week. Right panel, headed "saved = week.copy()": the tag week points to one list box and the tag saved points to a second, separate list box; both contain 6500, 7300, 4800, 9100, but they are two lists, so changing one does not change the other.</desc>
+  <style>
+    .tag { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .val { fill: #f2f2f2; stroke: #1a1a1a; stroke-width: 2; }
+    .name { font: bold 17px monospace; fill: #1a1a1a; }
+    .value { font: 15px monospace; fill: #1a1a1a; }
+    .head { font: bold 16px monospace; fill: #1a1a1a; }
+    .note { font: italic 15px sans-serif; fill: #1a1a1a; }
+    .arrow { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#ah); }
+    .sep { stroke: #1a1a1a; stroke-width: 1; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect width="680" height="300" fill="#ffffff"/>
+  <!-- left: alias -->
+  <text x="20" y="30" class="head">same = week</text>
+  <rect x="20" y="70" width="90" height="36" rx="8" class="tag"/>
+  <text x="34" y="94" class="name">week</text>
+  <rect x="20" y="170" width="90" height="36" rx="8" class="tag"/>
+  <text x="34" y="194" class="name">same</text>
+  <path d="M110 88 L178 128" class="arrow"/>
+  <path d="M110 188 L178 148" class="arrow"/>
+  <rect x="180" y="110" width="140" height="56" rx="4" class="val"/>
+  <text x="190" y="133" class="value">[6500, 7300,</text>
+  <text x="190" y="155" class="value"> 4800, 9100]</text>
+  <text x="20" y="250" class="note">One list, two names:</text>
+  <text x="20" y="272" class="note">a change through same is seen through week.</text>
+  <line x1="340" y1="15" x2="340" y2="285" class="sep"/>
+  <!-- right: copy -->
+  <text x="360" y="30" class="head">saved = week.copy()</text>
+  <rect x="360" y="70" width="90" height="36" rx="8" class="tag"/>
+  <text x="374" y="94" class="name">week</text>
+  <rect x="360" y="170" width="90" height="36" rx="8" class="tag"/>
+  <text x="374" y="194" class="name">saved</text>
+  <path d="M450 88 L508 88" class="arrow"/>
+  <path d="M450 188 L508 188" class="arrow"/>
+  <rect x="510" y="60" width="140" height="56" rx="4" class="val"/>
+  <text x="520" y="83" class="value">[6500, 7300,</text>
+  <text x="520" y="105" class="value"> 4800, 9100]</text>
+  <rect x="510" y="160" width="140" height="56" rx="4" class="val"/>
+  <text x="520" y="183" class="value">[6500, 7300,</text>
+  <text x="520" y="205" class="value"> 4800, 9100]</text>
+  <text x="360" y="250" class="note">Two separate lists with the same items:</text>
+  <text x="360" y="272" class="note">changing one does not change the other.</text>
+</svg>

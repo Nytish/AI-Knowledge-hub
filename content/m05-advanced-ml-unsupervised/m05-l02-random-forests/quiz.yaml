@@ -1,0 +1,56 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in lesson.md and notebook.ipynb with answers inside <details> blocks.
+lesson_id: M05-L02
+questions:
+- id: q1
+  type: multiple-choice
+  prompt: Which two things make the trees in a random forest different from each other? (choose two)
+  options:
+  - Each tree is trained on its own bootstrap sample of the rows
+  - At each split a tree may only consider a random subset of the columns
+  - Each tree uses a different learning rate
+  - Each tree is trained on different class labels
+  answer:
+  - 0
+  - 1
+  explanation: Bagging (bootstrap rows) and random column choice at each split are the two sources of randomness. Random forests have no learning rate (that belongs to boosting), and all trees learn the same labels.
+  objective: 1
+- id: q2
+  type: single-choice
+  prompt: Roughly what fraction of the distinct training rows does one bootstrap sample contain?
+  options:
+  - About 37%
+  - About 63%
+  - 100%
+  - About 90%
+  answer: 1
+  explanation: Drawing n rows with replacement from n rows leaves out about 37% of them, so a sample holds about 63% of the distinct rows (the 5000-draw experiment in Step 1 gave 0.631).
+  objective: 1
+- id: q3
+  type: predict-output
+  prompt: Three trees give these predictions for four rows (one row per tree). What does the majority vote print?
+  code: 'import numpy as np
+
+    votes = np.array([[1, 0, 1, 1], [0, 0, 1, 1], [1, 0, 0, 1]])
+
+    print((votes.sum(axis=0) >= 2).astype(int).tolist())'
+  answer: '[1, 0, 1, 1]'
+  explanation: The column sums are 2, 0, 2 and 3. A row is predicted as class 1 when at least two of the three trees say 1, giving [1, 0, 1, 1].
+  objective: 2
+- id: q4
+  type: true-false
+  prompt: 'True or false: raising n_estimators from 100 to 500 is a main cause of overfitting in a random forest.'
+  answer: false
+  explanation: More trees average more votes, which stabilises the forest. Accuracy usually levels off rather than getting worse; the extra trees cost only time and memory. Overfitting in a forest is controlled by things like tree depth and leaf size.
+  objective: 2
+- id: q5
+  type: single-choice
+  prompt: A random ID column gets impurity importance 0.02 but permutation importance (on test data) of 0.00. Which should you trust, and why?
+  options:
+  - 'The impurity value: it uses more rows'
+  - 'The permutation value: it measures the drop in score on held-out rows, where a random column cannot help'
+  - 'Neither: importances are always random'
+  - Both are equally reliable
+  answer: 1
+  explanation: Impurity importance is computed from the training rows, where a random column can look useful by chance. Permutation importance on held-out data asks whether shuffling the column hurts predictions on unseen rows; for a random ID it does not.
+  objective: 3

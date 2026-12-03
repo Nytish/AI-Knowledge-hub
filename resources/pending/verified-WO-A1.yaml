@@ -1,0 +1,878 @@
+- id: RES-PYDOCS-OPERATOR-PRECEDENCE
+  title: 'The Python Language Reference: Expressions -- Operator precedence'
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/reference/expressions.html#operator-precedence
+  kind: documentation
+  topics:
+  - python
+  - operators
+  - precedence
+  - arithmetic
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M00-L02
+  cost_access: public-documentation
+  requires_account: false
+  license: PSF-2.0
+  license_url: https://docs.python.org/3/license.html
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Python documentation, (c) 2001 Python Software Foundation, used under
+    the PSF License Version 2.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://docs.python.org/3/reference/expressions.html#operator-precedence,
+    title "6. Expressions — Python 3.15.2 documentation", h1 "6. Expressions", no sign-in/paywall/cookie
+    wall seen. Page footer (verbatim): "(c) Copyright 2001 Python Software Foundation. This page is licensed
+    under the Python Software Foundation License Version 2. Examples, recipes, and other code in the documentation
+    are additionally licensed under the Zero Clause BSD License." Licence page https://docs.python.org/3/license.html
+    (HTTP 200): "Python software and documentation are licensed under the Python Software Foundation License
+    Version 2."'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: 'Free public documentation; PSF-2.0 stated in the page footer (examples/code additionally 0BSD).
+    Anchor #operator-precedence verified: section "6.17. Operator precedence" present.'
+- id: RES-PYDOCS-RANDOM-MODULE
+  title: 'Python documentation: random -- Generate pseudo-random numbers'
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/library/random.html
+  kind: documentation
+  topics:
+  - python
+  - random
+  - simulation
+  - probability
+  level: intermediate
+  languages:
+  - en
+  lessons:
+  - M00-L04
+  cost_access: public-documentation
+  requires_account: false
+  license: PSF-2.0
+  license_url: https://docs.python.org/3/license.html
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Python documentation, (c) 2001 Python Software Foundation, used under
+    the PSF License Version 2.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://docs.python.org/3/library/random.html,
+    title "random — Generate pseudo-random numbers — Python 3.15.2 documentation", h1 "random — Generate
+    pseudo-random numbers", no sign-in/paywall/cookie wall seen. Page footer (verbatim): "(c) Copyright
+    2001 Python Software Foundation. This page is licensed under the Python Software Foundation License
+    Version 2. Examples, recipes, and other code in the documentation are additionally licensed under
+    the Zero Clause BSD License." Licence page https://docs.python.org/3/license.html (HTTP 200): "Python
+    software and documentation are licensed under the Python Software Foundation License Version 2."'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: Free public documentation; PSF-2.0 stated in the page footer (examples/code additionally 0BSD).
+- id: RES-PYDOCS-TUTORIAL-FLOAT
+  title: 'The Python Tutorial: Floating-Point Arithmetic: Issues and Limitations'
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/tutorial/floatingpoint.html
+  kind: documentation
+  topics:
+  - python
+  - floating-point
+  - rounding
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M00-L05
+  cost_access: public-documentation
+  requires_account: false
+  license: PSF-2.0
+  license_url: https://docs.python.org/3/license.html
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Python documentation, (c) 2001 Python Software Foundation, used under
+    the PSF License Version 2.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://docs.python.org/3/tutorial/floatingpoint.html,
+    title "15. Floating-Point Arithmetic: Issues and Limitations — Python 3.15.2 documentation", h1 "15.
+    Floating-Point Arithmetic: Issues and Limitations", no sign-in/paywall/cookie wall seen. Page footer
+    (verbatim): "(c) Copyright 2001 Python Software Foundation. This page is licensed under the Python
+    Software Foundation License Version 2. Examples, recipes, and other code in the documentation are
+    additionally licensed under the Zero Clause BSD License." Licence page https://docs.python.org/3/license.html
+    (HTTP 200): "Python software and documentation are licensed under the Python Software Foundation License
+    Version 2."'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: Free public documentation; PSF-2.0 stated in the page footer (examples/code additionally 0BSD).
+- id: RES-PYDOCS-TUTORIAL-DATASTRUCTURES
+  title: 'The Python Tutorial: Data Structures'
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/tutorial/datastructures.html
+  kind: documentation
+  topics:
+  - python
+  - lists
+  - tuples
+  - sets
+  - dictionaries
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M01-L03
+  - M01-L04
+  cost_access: public-documentation
+  requires_account: false
+  license: PSF-2.0
+  license_url: https://docs.python.org/3/license.html
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Python documentation, (c) 2001 Python Software Foundation, used under
+    the PSF License Version 2.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://docs.python.org/3/tutorial/datastructures.html,
+    title "5. Data Structures — Python 3.15.2 documentation", h1 "5. Data Structures", no sign-in/paywall/cookie
+    wall seen. Page footer (verbatim): "(c) Copyright 2001 Python Software Foundation. This page is licensed
+    under the Python Software Foundation License Version 2. Examples, recipes, and other code in the documentation
+    are additionally licensed under the Zero Clause BSD License." Licence page https://docs.python.org/3/license.html
+    (HTTP 200): "Python software and documentation are licensed under the Python Software Foundation License
+    Version 2."'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: Free public documentation; PSF-2.0 stated in the page footer (examples/code additionally 0BSD).
+- id: RES-PYDOCS-TUTORIAL-CONTROLFLOW
+  title: 'The Python Tutorial: More Control Flow Tools'
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/tutorial/controlflow.html
+  kind: documentation
+  topics:
+  - python
+  - if
+  - for
+  - range
+  - while
+  - break
+  - functions
+  - default-arguments
+  - docstrings
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M01-L05
+  - M01-L06
+  cost_access: public-documentation
+  requires_account: false
+  license: PSF-2.0
+  license_url: https://docs.python.org/3/license.html
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Python documentation, (c) 2001 Python Software Foundation, used under
+    the PSF License Version 2.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://docs.python.org/3/tutorial/controlflow.html,
+    title "4. More Control Flow Tools — Python 3.15.2 documentation", h1 "4. More Control Flow Tools",
+    no sign-in/paywall/cookie wall seen. Page footer (verbatim): "(c) Copyright 2001 Python Software Foundation.
+    This page is licensed under the Python Software Foundation License Version 2. Examples, recipes, and
+    other code in the documentation are additionally licensed under the Zero Clause BSD License." Licence
+    page https://docs.python.org/3/license.html (HTTP 200): "Python software and documentation are licensed
+    under the Python Software Foundation License Version 2."'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: Free public documentation; PSF-2.0 stated in the page footer (examples/code additionally 0BSD).
+- id: RES-PYDOCS-TUTORIAL-ERRORS
+  title: 'The Python Tutorial: Errors and Exceptions'
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/tutorial/errors.html
+  kind: documentation
+  topics:
+  - python
+  - exceptions
+  - try-except
+  - tracebacks
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M01-L07
+  cost_access: public-documentation
+  requires_account: false
+  license: PSF-2.0
+  license_url: https://docs.python.org/3/license.html
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Python documentation, (c) 2001 Python Software Foundation, used under
+    the PSF License Version 2.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://docs.python.org/3/tutorial/errors.html,
+    title "8. Errors and Exceptions — Python 3.15.2 documentation", h1 "8. Errors and Exceptions", no
+    sign-in/paywall/cookie wall seen. Page footer (verbatim): "(c) Copyright 2001 Python Software Foundation.
+    This page is licensed under the Python Software Foundation License Version 2. Examples, recipes, and
+    other code in the documentation are additionally licensed under the Zero Clause BSD License." Licence
+    page https://docs.python.org/3/license.html (HTTP 200): "Python software and documentation are licensed
+    under the Python Software Foundation License Version 2."'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: Free public documentation; PSF-2.0 stated in the page footer (examples/code additionally 0BSD).
+- id: RES-PYDOCS-TUTORIAL-INPUTOUTPUT
+  title: 'The Python Tutorial: Input and Output (Reading and Writing Files)'
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/tutorial/inputoutput.html
+  kind: documentation
+  topics:
+  - python
+  - files
+  - f-strings
+  - with-statement
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M01-L07
+  cost_access: public-documentation
+  requires_account: false
+  license: PSF-2.0
+  license_url: https://docs.python.org/3/license.html
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Python documentation, (c) 2001 Python Software Foundation, used under
+    the PSF License Version 2.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://docs.python.org/3/tutorial/inputoutput.html,
+    title "7. Input and output — Python 3.15.2 documentation", h1 "7. Input and output", no sign-in/paywall/cookie
+    wall seen. Page footer (verbatim): "(c) Copyright 2001 Python Software Foundation. This page is licensed
+    under the Python Software Foundation License Version 2. Examples, recipes, and other code in the documentation
+    are additionally licensed under the Zero Clause BSD License." Licence page https://docs.python.org/3/license.html
+    (HTTP 200): "Python software and documentation are licensed under the Python Software Foundation License
+    Version 2."'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: Free public documentation; PSF-2.0 stated in the page footer (examples/code additionally 0BSD).
+- id: RES-PYDOCS-TUTORIAL-MODULES
+  title: 'The Python Tutorial: Modules'
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/tutorial/modules.html
+  kind: documentation
+  topics:
+  - python
+  - modules
+  - import
+  - __main__
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M01-L08
+  cost_access: public-documentation
+  requires_account: false
+  license: PSF-2.0
+  license_url: https://docs.python.org/3/license.html
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Python documentation, (c) 2001 Python Software Foundation, used under
+    the PSF License Version 2.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://docs.python.org/3/tutorial/modules.html,
+    title "6. Modules — Python 3.15.2 documentation", h1 "6. Modules", no sign-in/paywall/cookie wall
+    seen. Page footer (verbatim): "(c) Copyright 2001 Python Software Foundation. This page is licensed
+    under the Python Software Foundation License Version 2. Examples, recipes, and other code in the documentation
+    are additionally licensed under the Zero Clause BSD License." Licence page https://docs.python.org/3/license.html
+    (HTTP 200): "Python software and documentation are licensed under the Python Software Foundation License
+    Version 2."'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: Free public documentation; PSF-2.0 stated in the page footer (examples/code additionally 0BSD).
+- id: RES-PYDOCS-TUTORIAL-STDLIB
+  title: 'The Python Tutorial: Brief Tour of the Standard Library'
+  provider: Python Software Foundation
+  url: https://docs.python.org/3/tutorial/stdlib.html
+  kind: documentation
+  topics:
+  - python
+  - standard-library
+  - math
+  - random
+  - statistics
+  - datetime
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M01-L08
+  cost_access: public-documentation
+  requires_account: false
+  license: PSF-2.0
+  license_url: https://docs.python.org/3/license.html
+  reuse: adapt-with-attribution
+  attribution: Adapted from the Python documentation, (c) 2001 Python Software Foundation, used under
+    the PSF License Version 2.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://docs.python.org/3/tutorial/stdlib.html,
+    title "10. Brief tour of the standard library — Python 3.15.2 documentation", h1 "10. Brief tour of
+    the standard library", no sign-in/paywall/cookie wall seen. Page footer (verbatim): "(c) Copyright
+    2001 Python Software Foundation. This page is licensed under the Python Software Foundation License
+    Version 2. Examples, recipes, and other code in the documentation are additionally licensed under
+    the Zero Clause BSD License." Licence page https://docs.python.org/3/license.html (HTTP 200): "Python
+    software and documentation are licensed under the Python Software Foundation License Version 2."'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: Free public documentation; PSF-2.0 stated in the page footer (examples/code additionally 0BSD).
+- id: RES-PY4E-BOOK-CH01
+  title: 'Python for Everybody, Chapter 1: Why should you learn to write programs?'
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/01-intro
+  kind: book
+  topics:
+  - programming-basics
+  - how-programs-run
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M00-L01
+  cost_access: free-to-access
+  requires_account: false
+  license: CC-BY-NC-SA-3.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+  reuse: link-only
+  attribution: Python for Everybody by Charles R. Severance, licensed under CC BY-NC-SA 3.0.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://www.py4e.com/html3/01-intro, title
+    "PY4E - Python for Everybody", h1 "Why should you learn to write programs?", no sign-in/paywall/cookie
+    wall seen. Licence not visible on the chapter page itself. Source repository: curl of https://raw.githubusercontent.com/csev/py4e/master/book3/A0-preface.mkd
+    (HTTP 200): "Copyright 2009- Dr. Charles R. Severance. This work is licensed under a Creative Commons
+    Attribution-NonCommercial-ShareAlike 3.0 Unported License." Note: the py4e.com home page footer says
+    "Copyright Creative Commons Attribution 4.0 - Charles R. Severance" (rendered text, browser-observed);
+    the book source says NC-SA 3.0, so the stricter book-source licence is recorded (D-042) and the entry
+    stays link-only.'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: Free to read, no account for reading (site login is optional). Chapter-level licence line is
+    not visible on the page (see evidence); NC-SA 3.0 from the book source. Link only (NC/SA).
+- id: RES-PY4E-BOOK-CH03
+  title: 'Python for Everybody, Chapter 3: Conditional execution'
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/03-conditional
+  kind: book
+  topics:
+  - python
+  - conditionals
+  - boolean-expressions
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M01-L05
+  cost_access: free-to-access
+  requires_account: false
+  license: CC-BY-NC-SA-3.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+  reuse: link-only
+  attribution: Python for Everybody by Charles R. Severance, licensed under CC BY-NC-SA 3.0.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://www.py4e.com/html3/03-conditional,
+    title "PY4E - Python for Everybody", h1 "Conditional execution", no sign-in/paywall/cookie wall seen.
+    Licence not visible on the chapter page itself. Source repository: curl of https://raw.githubusercontent.com/csev/py4e/master/book3/A0-preface.mkd
+    (HTTP 200): "Copyright 2009- Dr. Charles R. Severance. This work is licensed under a Creative Commons
+    Attribution-NonCommercial-ShareAlike 3.0 Unported License." Note: the py4e.com home page footer says
+    "Copyright Creative Commons Attribution 4.0 - Charles R. Severance" (rendered text, browser-observed);
+    the book source says NC-SA 3.0, so the stricter book-source licence is recorded (D-042) and the entry
+    stays link-only.'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: Free to read, no account for reading (site login is optional). Chapter-level licence line is
+    not visible on the page (see evidence); NC-SA 3.0 from the book source. Link only (NC/SA).
+- id: RES-PY4E-BOOK-CH04
+  title: 'Python for Everybody, Chapter 4: Functions'
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/04-functions
+  kind: book
+  topics:
+  - python
+  - functions
+  - parameters
+  - return
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M01-L06
+  cost_access: free-to-access
+  requires_account: false
+  license: CC-BY-NC-SA-3.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+  reuse: link-only
+  attribution: Python for Everybody by Charles R. Severance, licensed under CC BY-NC-SA 3.0.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://www.py4e.com/html3/04-functions, title
+    "PY4E - Python for Everybody", h1 "Functions", no sign-in/paywall/cookie wall seen. Licence not visible
+    on the chapter page itself. Source repository: curl of https://raw.githubusercontent.com/csev/py4e/master/book3/A0-preface.mkd
+    (HTTP 200): "Copyright 2009- Dr. Charles R. Severance. This work is licensed under a Creative Commons
+    Attribution-NonCommercial-ShareAlike 3.0 Unported License." Note: the py4e.com home page footer says
+    "Copyright Creative Commons Attribution 4.0 - Charles R. Severance" (rendered text, browser-observed);
+    the book source says NC-SA 3.0, so the stricter book-source licence is recorded (D-042) and the entry
+    stays link-only.'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: Free to read, no account for reading (site login is optional). Chapter-level licence line is
+    not visible on the page (see evidence); NC-SA 3.0 from the book source. Link only (NC/SA).
+- id: RES-PY4E-BOOK-CH05
+  title: 'Python for Everybody, Chapter 5: Iteration'
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/05-iterations
+  kind: book
+  topics:
+  - python
+  - loops
+  - while
+  - for
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M01-L05
+  cost_access: free-to-access
+  requires_account: false
+  license: CC-BY-NC-SA-3.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+  reuse: link-only
+  attribution: Python for Everybody by Charles R. Severance, licensed under CC BY-NC-SA 3.0.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://www.py4e.com/html3/05-iterations, title
+    "PY4E - Python for Everybody", h1 "Iteration", no sign-in/paywall/cookie wall seen. Licence not visible
+    on the chapter page itself. Source repository: curl of https://raw.githubusercontent.com/csev/py4e/master/book3/A0-preface.mkd
+    (HTTP 200): "Copyright 2009- Dr. Charles R. Severance. This work is licensed under a Creative Commons
+    Attribution-NonCommercial-ShareAlike 3.0 Unported License." Note: the py4e.com home page footer says
+    "Copyright Creative Commons Attribution 4.0 - Charles R. Severance" (rendered text, browser-observed);
+    the book source says NC-SA 3.0, so the stricter book-source licence is recorded (D-042) and the entry
+    stays link-only.'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: Free to read, no account for reading (site login is optional). Chapter-level licence line is
+    not visible on the page (see evidence); NC-SA 3.0 from the book source. Link only (NC/SA).
+- id: RES-PY4E-BOOK-CH06
+  title: 'Python for Everybody, Chapter 6: Strings'
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/06-strings
+  kind: book
+  topics:
+  - python
+  - strings
+  - slicing
+  - string-methods
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M01-L02
+  cost_access: free-to-access
+  requires_account: false
+  license: CC-BY-NC-SA-3.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+  reuse: link-only
+  attribution: Python for Everybody by Charles R. Severance, licensed under CC BY-NC-SA 3.0.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://www.py4e.com/html3/06-strings, title
+    "PY4E - Python for Everybody", h1 "Strings", no sign-in/paywall/cookie wall seen. Licence not visible
+    on the chapter page itself. Source repository: curl of https://raw.githubusercontent.com/csev/py4e/master/book3/A0-preface.mkd
+    (HTTP 200): "Copyright 2009- Dr. Charles R. Severance. This work is licensed under a Creative Commons
+    Attribution-NonCommercial-ShareAlike 3.0 Unported License." Note: the py4e.com home page footer says
+    "Copyright Creative Commons Attribution 4.0 - Charles R. Severance" (rendered text, browser-observed);
+    the book source says NC-SA 3.0, so the stricter book-source licence is recorded (D-042) and the entry
+    stays link-only.'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: Free to read, no account for reading (site login is optional). Chapter-level licence line is
+    not visible on the page (see evidence); NC-SA 3.0 from the book source. Link only (NC/SA).
+- id: RES-PY4E-BOOK-CH07
+  title: 'Python for Everybody, Chapter 7: Files'
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/07-files
+  kind: book
+  topics:
+  - python
+  - files
+  - reading-lines
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M01-L07
+  cost_access: free-to-access
+  requires_account: false
+  license: CC-BY-NC-SA-3.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+  reuse: link-only
+  attribution: Python for Everybody by Charles R. Severance, licensed under CC BY-NC-SA 3.0.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://www.py4e.com/html3/07-files, title
+    "PY4E - Python for Everybody", h1 "Files", no sign-in/paywall/cookie wall seen. Licence not visible
+    on the chapter page itself. Source repository: curl of https://raw.githubusercontent.com/csev/py4e/master/book3/A0-preface.mkd
+    (HTTP 200): "Copyright 2009- Dr. Charles R. Severance. This work is licensed under a Creative Commons
+    Attribution-NonCommercial-ShareAlike 3.0 Unported License." Note: the py4e.com home page footer says
+    "Copyright Creative Commons Attribution 4.0 - Charles R. Severance" (rendered text, browser-observed);
+    the book source says NC-SA 3.0, so the stricter book-source licence is recorded (D-042) and the entry
+    stays link-only.'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: Free to read, no account for reading (site login is optional). Chapter-level licence line is
+    not visible on the page (see evidence); NC-SA 3.0 from the book source. Link only (NC/SA).
+- id: RES-PY4E-BOOK-CH08
+  title: 'Python for Everybody, Chapter 8: Lists'
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/08-lists
+  kind: book
+  topics:
+  - python
+  - lists
+  - aliasing
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M01-L03
+  cost_access: free-to-access
+  requires_account: false
+  license: CC-BY-NC-SA-3.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+  reuse: link-only
+  attribution: Python for Everybody by Charles R. Severance, licensed under CC BY-NC-SA 3.0.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://www.py4e.com/html3/08-lists, title
+    "PY4E - Python for Everybody", h1 "Lists", no sign-in/paywall/cookie wall seen. Licence not visible
+    on the chapter page itself. Source repository: curl of https://raw.githubusercontent.com/csev/py4e/master/book3/A0-preface.mkd
+    (HTTP 200): "Copyright 2009- Dr. Charles R. Severance. This work is licensed under a Creative Commons
+    Attribution-NonCommercial-ShareAlike 3.0 Unported License." Note: the py4e.com home page footer says
+    "Copyright Creative Commons Attribution 4.0 - Charles R. Severance" (rendered text, browser-observed);
+    the book source says NC-SA 3.0, so the stricter book-source licence is recorded (D-042) and the entry
+    stays link-only.'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: Free to read, no account for reading (site login is optional). Chapter-level licence line is
+    not visible on the page (see evidence); NC-SA 3.0 from the book source. Link only (NC/SA).
+- id: RES-PY4E-BOOK-CH09
+  title: 'Python for Everybody, Chapter 9: Dictionaries'
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/09-dictionaries
+  kind: book
+  topics:
+  - python
+  - dictionaries
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M01-L04
+  cost_access: free-to-access
+  requires_account: false
+  license: CC-BY-NC-SA-3.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+  reuse: link-only
+  attribution: Python for Everybody by Charles R. Severance, licensed under CC BY-NC-SA 3.0.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://www.py4e.com/html3/09-dictionaries,
+    title "PY4E - Python for Everybody", h1 "Dictionaries", no sign-in/paywall/cookie wall seen. Licence
+    not visible on the chapter page itself. Source repository: curl of https://raw.githubusercontent.com/csev/py4e/master/book3/A0-preface.mkd
+    (HTTP 200): "Copyright 2009- Dr. Charles R. Severance. This work is licensed under a Creative Commons
+    Attribution-NonCommercial-ShareAlike 3.0 Unported License." Note: the py4e.com home page footer says
+    "Copyright Creative Commons Attribution 4.0 - Charles R. Severance" (rendered text, browser-observed);
+    the book source says NC-SA 3.0, so the stricter book-source licence is recorded (D-042) and the entry
+    stays link-only.'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: Free to read, no account for reading (site login is optional). Chapter-level licence line is
+    not visible on the page (see evidence); NC-SA 3.0 from the book source. Link only (NC/SA).
+- id: RES-PY4E-BOOK-CH10
+  title: 'Python for Everybody, Chapter 10: Tuples'
+  provider: Charles R. Severance (py4e.com)
+  url: https://www.py4e.com/html3/10-tuples
+  kind: book
+  topics:
+  - python
+  - tuples
+  - unpacking
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M01-L03
+  cost_access: free-to-access
+  requires_account: false
+  license: CC-BY-NC-SA-3.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+  reuse: link-only
+  attribution: Python for Everybody by Charles R. Severance, licensed under CC BY-NC-SA 3.0.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://www.py4e.com/html3/10-tuples, title
+    "PY4E - Python for Everybody", h1 "Tuples", no sign-in/paywall/cookie wall seen. Licence not visible
+    on the chapter page itself. Source repository: curl of https://raw.githubusercontent.com/csev/py4e/master/book3/A0-preface.mkd
+    (HTTP 200): "Copyright 2009- Dr. Charles R. Severance. This work is licensed under a Creative Commons
+    Attribution-NonCommercial-ShareAlike 3.0 Unported License." Note: the py4e.com home page footer says
+    "Copyright Creative Commons Attribution 4.0 - Charles R. Severance" (rendered text, browser-observed);
+    the book source says NC-SA 3.0, so the stricter book-source licence is recorded (D-042) and the entry
+    stays link-only.'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: Free to read, no account for reading (site login is optional). Chapter-level licence line is
+    not visible on the page (see evidence); NC-SA 3.0 from the book source. Link only (NC/SA).
+- id: RES-NUMPY-QUICKSTART
+  title: NumPy quickstart
+  provider: NumPy Developers
+  url: https://numpy.org/doc/stable/user/quickstart.html
+  kind: documentation
+  topics:
+  - numpy
+  - arrays
+  - vectors
+  - matrices
+  - linear-algebra
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M00-L03
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://numpy.org/doc/stable/license.html
+  reuse: link-only
+  attribution: null
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://numpy.org/doc/stable/user/quickstart.html,
+    title "NumPy quickstart — NumPy v2.5 Manual", h1 "NumPy quickstart", no sign-in/paywall/cookie wall
+    seen. NumPy manual licence page https://numpy.org/doc/stable/license.html (HTTP 200): "NumPy license
+    ... Copyright (c) 2005-2025, NumPy Developers. All rights reserved. Redistribution and use in source
+    and binary forms, with or without modification, are permitted provided that the following conditions
+    are met" (BSD-3-Clause text). Page footer: "(c) Copyright 2008-2026, NumPy Developers." Repository
+    LICENSE.txt (raw.githubusercontent.com/numpy/numpy/main) HTTP 200, same BSD text. The statement does
+    not mention documentation explicitly, so reuse stays link-only.'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: 'BSD-3-Clause licence page is part of the NumPy manual but speaks of source/binary forms, not
+    documentation; link only. '
+- id: RES-NUMPY-GRADIENT
+  title: 'NumPy reference: numpy.gradient'
+  provider: NumPy Developers
+  url: https://numpy.org/doc/stable/reference/generated/numpy.gradient.html
+  kind: documentation
+  topics:
+  - numpy
+  - derivatives
+  - numerical-differentiation
+  level: intermediate
+  languages:
+  - en
+  lessons:
+  - M00-L05
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://numpy.org/doc/stable/license.html
+  reuse: link-only
+  attribution: null
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://numpy.org/doc/stable/reference/generated/numpy.gradient.html,
+    title "numpy.gradient — NumPy v2.5 Manual", h1 "numpy.gradient", no sign-in/paywall/cookie wall seen.
+    NumPy manual licence page https://numpy.org/doc/stable/license.html (HTTP 200): "NumPy license ...
+    Copyright (c) 2005-2025, NumPy Developers. All rights reserved. Redistribution and use in source and
+    binary forms, with or without modification, are permitted provided that the following conditions are
+    met" (BSD-3-Clause text). Page footer: "(c) Copyright 2008-2026, NumPy Developers." Repository LICENSE.txt
+    (raw.githubusercontent.com/numpy/numpy/main) HTTP 200, same BSD text. The statement does not mention
+    documentation explicitly, so reuse stays link-only.'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: BSD-3-Clause licence page is part of the NumPy manual but speaks of source/binary forms, not
+    documentation; link only. Reference page (look-ahead); it opens with no h2 sections, only the function
+    reference.
+- id: RES-NUMPY-DOCS
+  title: 'NumPy documentation: the absolute basics for beginners'
+  provider: NumPy Developers
+  url: https://numpy.org/doc/stable/user/absolute_beginners.html
+  kind: documentation
+  topics:
+  - numpy
+  - arrays
+  - vectorization
+  level: beginner
+  languages:
+  - en
+  cost_access: public-documentation
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://numpy.org/doc/stable/license.html
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M02-L01
+  license_checked: '2026-11-20'
+  status: url-and-licence-verified
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://numpy.org/doc/stable/user/absolute_beginners.html,
+    title "NumPy: the absolute basics for beginners — NumPy v2.5 Manual", h1 "NumPy: the absolute basics
+    for beginners", no sign-in/paywall/cookie wall seen. NumPy manual licence page https://numpy.org/doc/stable/license.html
+    (HTTP 200): "NumPy license ... Copyright (c) 2005-2025, NumPy Developers. All rights reserved. Redistribution
+    and use in source and binary forms, with or without modification, are permitted provided that the
+    following conditions are met" (BSD-3-Clause text). Page footer: "(c) Copyright 2008-2026, NumPy Developers."
+    Repository LICENSE.txt (raw.githubusercontent.com/numpy/numpy/main) HTTP 200, same BSD text. The statement
+    does not mention documentation explicitly, so reuse stays link-only.'
+  notes: BSD-3-Clause licence page is part of the NumPy manual but speaks of source/binary forms, not
+    documentation; link only.  Upgraded from licence-source-verified by the browser check.
+- id: RES-THINKBAYES2-CH01
+  title: 'Think Bayes, 2nd edition, Chapter 1: Probability'
+  provider: Allen B. Downey
+  url: https://allendowney.github.io/ThinkBayes2/chap01.html
+  kind: book
+  topics:
+  - probability
+  - conditional-probability
+  level: intermediate
+  languages:
+  - en
+  lessons:
+  - M00-L04
+  cost_access: free-to-access
+  requires_account: false
+  license: CC-BY-NC-SA-4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+  reuse: link-only
+  attribution: Think Bayes (2nd edition) by Allen B. Downey, licensed under CC BY-NC-SA 4.0.
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://allendowney.github.io/ThinkBayes2/chap01.html,
+    title "1. Probability — Think Bayes", h1 "1. Probability", no sign-in/paywall/cookie wall seen. Chapter
+    page text (verbatim): "Copyright 2020 Allen B. Downey" and "License: Attribution-NonCommercial-ShareAlike
+    4.0 International (CC BY-NC-SA 4.0)" linking https://creativecommons.org/licenses/by-nc-sa/4.0/ (HTTP
+    200, deed observed). Book home page https://allendowney.github.io/ThinkBayes2/: "Think Bayes is a
+    Free Book. It is available under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+    (CC BY-NC-SA 4.0)". Repo README (raw.githubusercontent.com/AllenDowney/ThinkBayes2/master/README.md)
+    says the same.'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: 'Intermediate; uses pandas and Python Fractions-style probability tables (h2 list: Linda the
+    Banker, Probability, Fraction of Bankers, ...). Link only (NC-SA). The earlier note about a Think
+    Stats page is superseded by the observation on this book.'
+- id: RES-JUPYTER-TRY
+  title: Try Jupyter (JupyterLite in the browser)
+  provider: Project Jupyter
+  url: https://jupyter.org/try
+  kind: tool
+  topics:
+  - jupyter
+  - notebooks
+  - environment-setup
+  - no-account
+  level: beginner
+  languages:
+  - en
+  lessons:
+  - M00-L01
+  cost_access: free-to-access
+  requires_account: false
+  license: BSD-3-Clause
+  license_url: https://github.com/jupyter/jupyter.github.io/blob/main/LICENSE
+  reuse: link-only
+  attribution: null
+  status: url-and-licence-verified
+  evidence: 'Browser check 2026-11-20: HTTP 200, final URL https://jupyter.org/try, title "Project Jupyter
+    | Try Jupyter", h1 "Try Jupyter", no sign-in/paywall/cookie wall seen. Page text: "Use our tools without
+    installing anything ... interactive demos that allow you to try some of our tools for free online,
+    thanks to JupyterLite, a distribution of Jupyter that runs entirely in the Web browser, and mybinder.org".
+    Opened the JupyterLab demo https://jupyter.org/try-jupyter/lab/?path=notebooks%2FIntro.ipynb (HTTP
+    200, file browser and notebook Intro.ipynb shown, no sign-in). Site source repository: curl of https://raw.githubusercontent.com/jupyter/jupyter.github.io/main/LICENSE
+    (HTTP 200) "BSD 3-Clause License Copyright (c) 2017, Project Jupyter Contributors"; its README: "This
+    is the source to Jupyter.org". The page footer itself carries only a trademark notice ("The Jupyter(R)
+    and Jupyter Logo(R) trademarks are registered ... LF Charities"), no content licence line. Kernel
+    execution in the demo was not tested.'
+  license_checked: '2026-11-20'
+  url_checked: '2026-11-20'
+  url_check_method: automated headless browser (Playwright Chromium), no sign-in, independent agent (D-041);
+    not a human check
+  url_scope: page
+  notes: 'Tool page; the repository licence covers the website source. Not tested: running cells or the
+    mybinder.org demos. Offered as the no-account alternative to Colab. Link only.'
+- id: RES-GOOGLE-COLAB
+  title: Google Colaboratory (Colab)
+  provider: Google
+  url: https://colab.research.google.com/
+  kind: tool
+  topics:
+  - jupyter
+  - notebooks
+  - environment-setup
+  level: beginner
+  languages:
+  - en
+  cost_access: free-with-account
+  requires_account: true
+  license: unknown
+  license_url: null
+  reuse: link-only
+  attribution: null
+  lessons:
+  - M00-L01
+  license_checked: null
+  status: unverified
+  url_checked: null
+  url_check_method: null
+  url_scope: page
+  evidence: 'Not fetched: colab.research.google.com not reachable. Access terms (free tier limits, Google
+    account requirement) not observed in this task; recorded from common knowledge and must be re-checked.
+    Browser attempt 2026-11-20: navigation to https://colab.research.google.com/ failed with net::ERR_TUNNEL_CONNECTION_FAILED
+    (host not reachable from this container), so nothing was observed; status stays unverified.'
+  notes: Hosted service (a tool, not content); terms of service not observed, so licence left 'unknown'.
+    Account requirement conflicts with the project rule 'no mandatory accounts' -- offer a no-account
+    alternative (local Python / JupyterLite) in M00-L01. Free-tier compute limits change over time.

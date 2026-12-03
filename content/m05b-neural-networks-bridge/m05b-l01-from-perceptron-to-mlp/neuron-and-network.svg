@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-labelledby="t d">
+  <title id="t">One neuron, then a network with one hidden layer</title>
+  <desc id="d">Left: inputs x1 and x2 enter a neuron with weights w1 and w2. The neuron adds the weighted inputs and a bias b, then applies an activation to produce the output. Right: a network where two inputs feed three hidden neurons and the hidden neurons feed one output neuron.</desc>
+  <style>
+    text{font-family:sans-serif;font-size:13px;fill:#111}
+    .box{fill:#fff;stroke:#111;stroke-width:2}
+    .line{stroke:#444;stroke-width:1.5;fill:none}
+    .dash{stroke:#444;stroke-width:1.5;fill:none;stroke-dasharray:5 3}
+  </style>
+  <rect width="640" height="300" fill="#fff"/>
+  <text x="20" y="24" style="font-weight:bold">One neuron</text>
+  <circle cx="45" cy="95" r="18" class="box"/><text x="36" y="100">x1</text>
+  <circle cx="45" cy="195" r="18" class="box"/><text x="36" y="200">x2</text>
+  <line x1="63" y1="95" x2="125" y2="140" class="line"/><text x="75" y="102">w1</text>
+  <line x1="63" y1="195" x2="125" y2="150" class="line"/><text x="75" y="196">w2</text>
+  <circle cx="145" cy="145" r="22" class="box"/><text x="137" y="150" style="font-size:18px">&#931;</text>
+  <text x="125" y="188">+ bias b</text>
+  <line x1="167" y1="145" x2="195" y2="145" class="line"/>
+  <rect x="195" y="125" width="60" height="40" class="box"/><text x="203" y="150">f(z)</text>
+  <line x1="255" y1="145" x2="285" y2="145" class="line"/><text x="288" y="150">out</text>
+  <text x="20" y="260">z = w1*x1 + w2*x2 + b, out = f(z)</text>
+  <line x1="320" y1="20" x2="320" y2="280" class="dash"/>
+  <text x="340" y="24" style="font-weight:bold">One hidden layer</text>
+  <circle cx="370" cy="105" r="16" class="box"/><text x="362" y="110">x1</text>
+  <circle cx="370" cy="195" r="16" class="box"/><text x="362" y="200">x2</text>
+  <circle cx="490" cy="70" r="16" class="box"/><circle cx="490" cy="150" r="16" class="box"/><circle cx="490" cy="230" r="16" class="box"/>
+  <circle cx="590" cy="150" r="16" class="box"/><text x="578" y="154">out</text>
+  <g class="line">
+    <line x1="386" y1="105" x2="474" y2="70"/><line x1="386" y1="105" x2="474" y2="150"/><line x1="386" y1="105" x2="474" y2="230"/>
+    <line x1="386" y1="195" x2="474" y2="70"/><line x1="386" y1="195" x2="474" y2="150"/><line x1="386" y1="195" x2="474" y2="230"/>
+    <line x1="506" y1="70" x2="574" y2="150"/><line x1="506" y1="150" x2="574" y2="150"/><line x1="506" y1="230" x2="574" y2="150"/>
+  </g>
+  <text x="440" y="275">hidden layer</text>
+</svg>

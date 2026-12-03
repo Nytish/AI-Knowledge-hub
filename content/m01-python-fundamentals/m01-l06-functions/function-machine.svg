@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-labelledby="fm-title fm-desc">
+  <title id="fm-title">A function is a machine with inputs and one output</title>
+  <desc id="fm-desc">On the left, the call km_to_miles(5) sends the argument 5 into the machine. Inside the machine, the parameter km now refers to 5 and the body works out km * 0.621371. On the right, the machine sends back the return value 3.106855, which the caller can store in a variable, here miles. Below the machine, a note says that the names inside the machine (its local variables) are not visible outside it, and that print only shows a value on the screen while return hands it back to the caller.</desc>
+  <style>
+    .box { fill: #f2f2f2; stroke: #1a1a1a; stroke-width: 2; }
+    .io { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .t { font: 14px sans-serif; fill: #1a1a1a; }
+    .c { font: 14px monospace; fill: #1a1a1a; }
+    .h { font: bold 15px sans-serif; fill: #1a1a1a; }
+    .lab { font: italic 13px sans-serif; fill: #1a1a1a; }
+    .ln { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#fm-ah); }
+  </style>
+  <defs>
+    <marker id="fm-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect width="680" height="300" fill="#ffffff"/>
+  <text x="20" y="30" class="h">Call (input)</text>
+  <text x="250" y="30" class="h">Function body (inside)</text>
+  <text x="510" y="30" class="h">Return value (output)</text>
+
+  <rect x="20" y="70" width="170" height="50" rx="6" class="io"/>
+  <text x="32" y="100" class="c">km_to_miles(5)</text>
+  <text x="32" y="145" class="lab">argument: 5</text>
+  <path d="M190 95 L238 95" class="ln"/>
+
+  <rect x="240" y="50" width="240" height="120" rx="10" class="box"/>
+  <text x="252" y="80" class="c">def km_to_miles(km):</text>
+  <text x="252" y="108" class="c">    km is 5 here</text>
+  <text x="252" y="136" class="c">    return km * 0.621371</text>
+  <text x="252" y="160" class="lab">parameter: km (local)</text>
+
+  <path d="M480 95 L528 95" class="ln"/>
+  <rect x="530" y="70" width="130" height="50" rx="6" class="io"/>
+  <text x="542" y="100" class="c">3.106855</text>
+  <text x="530" y="145" class="c">miles = ...</text>
+  <text x="530" y="165" class="lab">the caller keeps it</text>
+
+  <text x="20" y="215" class="t">Names created inside the body (like km) are local: they do not exist outside the call.</text>
+  <text x="20" y="240" class="t">return hands the value back to the caller; print only shows it on the screen.</text>
+  <text x="20" y="265" class="t">The body runs only when the function is called with parentheses.</text>
+</svg>

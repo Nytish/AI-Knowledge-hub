@@ -1,0 +1,68 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+# `kb test-exercises M07-L02` proves: the starter FAILS its check, and the solution PASSES.
+lesson_id: "M07-L02"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "The baseline score"
+    objective: 1
+    solution: |
+      dummy = DummyClassifier(strategy="most_frequent")
+
+      baseline_acc = cross_val_score(dummy, X_train, y_train, cv=cv, scoring="accuracy").mean()
+      baseline_f1 = cross_val_score(dummy, X_train, y_train, cv=cv, scoring=F1).mean()
+      print(baseline_acc, baseline_f1)
+  - id: practice-1
+    level: practice
+    title: "Compare two models with cross-validation"
+    objective: 1
+    solution: |
+      models = {
+          "logistic regression": Pipeline([("prep", make_preprocess(True)),
+                                           ("model", LogisticRegression(max_iter=1000, class_weight="balanced"))]),
+          "random forest": Pipeline([("prep", make_preprocess(False)),
+                                     ("model", RandomForestClassifier(n_estimators=100, min_samples_leaf=5,
+                                                                      class_weight="balanced", random_state=42))]),
+      }
+
+      results = {}
+      for name, model in models.items():
+          scores = cross_val_score(model, X_train, y_train, cv=cv, scoring=F1)
+          results[name] = (scores.mean(), scores.std())
+      print(results)
+  - id: practice-2
+    level: practice
+    title: "Is one model clearly better?"
+    objective: 3
+    solution: |
+      def verdict(scores_a, scores_b):
+          diff = np.mean(scores_a) - np.mean(scores_b)
+          spread = max(np.std(scores_a), np.std(scores_b))
+          if diff > spread:
+              return "A"
+          if -diff > spread:
+              return "B"
+          return "no clear difference"
+
+      team_one = [0.58, 0.64, 0.55, 0.61, 0.57]
+      team_two = [0.59, 0.66, 0.52, 0.63, 0.55]
+      print(verdict(team_one, team_two))
+  - id: challenge-1
+    level: challenge
+    title: "Tune on the training data, test once"
+    objective: 2
+    solution: |
+      C_GRID = [0.01, 0.1, 1, 10]
+
+      def select_and_test(X_train, y_train, X_test, y_test):
+          pipe = Pipeline([("prep", make_preprocess(True)),
+                           ("model", LogisticRegression(max_iter=1000, class_weight="balanced"))])
+          grid = GridSearchCV(pipe, {"model__C": C_GRID}, cv=cv, scoring=F1)
+          grid.fit(X_train, y_train)
+          predictions = grid.predict(X_test)
+          return {"best_C": grid.best_params_["model__C"], "cv_f1": grid.best_score_,
+                  "test_f1": f1_score(y_test, predictions), "confusion": confusion_matrix(y_test, predictions)}
+
+      report = select_and_test(X_train, y_train, X_test, y_test)
+      print(report)

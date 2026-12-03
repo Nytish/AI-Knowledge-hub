@@ -1,0 +1,51 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in notebook.ipynb and lesson.md with answers inside <details> blocks.
+lesson_id: "M07-L01"
+questions:
+  - id: q1
+    type: single-choice
+    prompt: "A project scope says only: \"Predict late orders with high accuracy.\" Which set of items is still missing?"
+    options:
+      - "The programming language and the library"
+      - "The decision the prediction supports, who uses it, a baseline number to beat and the possible harms"
+      - "Only the model type, for example a random forest"
+      - "Only a bigger dataset"
+    answer: 1
+    explanation: "A scope answers why and for whom before it says how. \"High accuracy\" names no decision, no user, no baseline (what a trivial rule already scores), no constraints and no harms. The language, the library and the model type are choices you make later, and more data does not fix a missing question."
+    objective: 1
+  - id: q2
+    type: predict-output
+    prompt: "A shop has 500 orders and 50 of them are late. A rule that always predicts \"on time\" is the baseline. What does this code print?"
+    code: "n_orders = 500\nn_late = 50\nprint((n_orders - n_late) / n_orders)"
+    answer: "0.9"
+    explanation: "The do-nothing rule is right for every order that is not late: 450 of 500, which is 0.9. A model with 90% accuracy has therefore learned nothing yet. This is why a scope must state the baseline, and why accuracy is a poor metric when one class is rare."
+    objective: 1
+  - id: q3
+    type: multiple-choice
+    prompt: "Which of these should a dataset's datasheet record? (choose three)"
+    options:
+      - "Where the data comes from (its origin)"
+      - "Its licence: what you may do with it"
+      - "Whether it contains personal data"
+      - "The accuracy your favourite model will reach"
+    answer: [0, 1, 2]
+    explanation: "A datasheet describes the data, not a model: origin, licence, personal data, how it was collected and what it cannot tell you. A model score belongs in the results, and it depends on the model you choose later."
+    objective: 2
+  - id: q4
+    type: true-false
+    prompt: "True or false: it is fine to fit a scaler on the whole dataset first and split into train and test afterwards."
+    answer: false
+    explanation: "The scaler would learn the mean and spread of the test rows too, so information from the test set leaks into the preparation and the test score becomes too optimistic. Split first, fit the scaler on the train rows only, then apply it to the test rows."
+    objective: 3
+  - id: q5
+    type: single-choice
+    prompt: "At the start of each month, you want to predict whether an existing customer will cancel during that month. Which column is a leakage column?"
+    options:
+      - "plan_type"
+      - "months_as_customer"
+      - "support_tickets_last_year"
+      - "cancellation_reason"
+      - "monthly_fee"
+    answer: 3
+    explanation: "A cancellation reason is only recorded after the customer has cancelled, so it does not exist at the moment we want to predict. A model would look excellent in testing and fail in real use. The other columns are known at the start of the month."
+    objective: 3

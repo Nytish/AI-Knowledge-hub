@@ -1,0 +1,45 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: "M05-L01"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "Label three models"
+    objective: 1
+    solution: |
+
+      # Scores for models A, B and C: (training R2, validation R2)
+      model_scores = [(0.58, 0.55), (0.96, 0.71), (0.88, 0.84)]
+
+      labels = ["underfit", "overfit", "good"]
+  - id: practice-1
+    level: practice
+    title: "Cross-validate a linear model on a farm table"
+    objective: 2
+    solution: |
+
+      rng_farm = np.random.default_rng(0)
+      X_farm = rng_farm.standard_normal((300, 8))           # eight standardised field measurements
+      y_farm = (100 + 25 * X_farm[:, 0] + 15 * X_farm[:, 1] + 10 * X_farm[:, 2]
+                + 8 * X_farm[:, 4] - 9 * X_farm[:, 7] + rng_farm.normal(0, 40, 300))
+
+      farm_scores = cross_val_score(LinearRegression(), X_farm, y_farm, cv=cv, scoring="r2")
+      farm_mean = farm_scores.mean()
+      farm_std = farm_scores.std()
+  - id: challenge-1
+    level: challenge
+    title: "Choose the degree, then look at the test set once"
+    objective: 3
+    solution: |
+
+      rng_w = np.random.default_rng(1)
+      nitrogen = rng_w.uniform(0, 10, 100)
+      wheat_yield = 20 + 6 * nitrogen - 1.2 * nitrogen**2 + 0.07 * nitrogen**3 + rng_w.normal(0, 1, 100)
+      Xw_train, Xw_test, yw_train, yw_test = train_test_split(nitrogen.reshape(-1, 1), wheat_yield, test_size=0.25, random_state=0)
+
+      cv_mse = {}
+      for degree in range(1, 11):
+          cv_mse[degree] = -cross_val_score(make_poly(degree), Xw_train, yw_train, cv=cv, scoring="neg_mean_squared_error").mean()
+      best_degree = min(cv_mse, key=cv_mse.get)
+      final_w = make_poly(best_degree).fit(Xw_train, yw_train)
+      test_mse = mean_squared_error(yw_test, final_w.predict(Xw_test))

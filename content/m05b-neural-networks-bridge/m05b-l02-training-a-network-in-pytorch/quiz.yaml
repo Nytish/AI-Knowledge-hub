@@ -1,0 +1,64 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in notebook.ipynb with answers inside <details> blocks.
+lesson_id: M05B-L02
+questions:
+- id: q1
+  type: predict-output
+  prompt: What does this code print?
+  code: 'import torch.nn as nn
+
+    layer = nn.Linear(4, 3)
+
+    print(layer.weight.numel() + layer.bias.numel())'
+  answer: '15'
+  explanation: A Linear(4, 3) layer has a 3 x 4 weight matrix (12 numbers) and 3 biases, so 12 + 3 = 15 parameters.
+  objective: 1
+- id: q2
+  type: single-choice
+  prompt: Which dtype should the class labels have when you use nn.CrossEntropyLoss?
+  options:
+  - float32, like the inputs
+  - int64, holding class indices such as 0 to 9
+  - float64, like numpy's default
+  - a string naming the class
+  answer: 1
+  explanation: CrossEntropyLoss expects the labels as integer class indices (int64), and the inputs as float32 raw
+    scores (logits). Float labels or float64 inputs raise errors or change the meaning.
+  objective: 1
+- id: q3
+  type: single-choice
+  prompt: Which order is right inside the training loop for one mini-batch?
+  options:
+  - backward, forward pass, loss, zero_grad, step
+  - forward pass and loss, step, backward, zero_grad
+  - zero_grad, forward pass and loss, backward, optimiser step
+  - step, zero_grad, forward pass, backward, loss
+  answer: 2
+  explanation: Clear the old gradients, compute predictions and the loss, backpropagate to get fresh gradients,
+    then step. The step needs gradients to exist, and backward needs a loss.
+  objective: 2
+- id: q4
+  type: single-choice
+  prompt: What goes wrong if you forget optimizer.zero_grad()?
+  options:
+  - 'Nothing: PyTorch clears gradients automatically.'
+  - The weights stay at their starting values.
+  - The loss becomes negative.
+  - The gradients of earlier batches add up with the new ones, so the updates are wrong.
+  answer: 3
+  explanation: backward() adds to the .grad values already stored. Without zeroing, every update mixes in the gradients
+    of all earlier batches, and training usually goes badly (the exercise check would catch it).
+  objective: 2
+- id: q5
+  type: single-choice
+  prompt: Why evaluate with model.eval() and torch.no_grad()?
+  options:
+  - It is required to get any output at all.
+  - It makes the model learn faster on the test set.
+  - PyTorch does not record gradient history, which saves memory and time, and layers that behave differently in
+    training switch to evaluation behaviour.
+  - It randomly drops half of the test images.
+  answer: 2
+  explanation: no_grad stops PyTorch from recording operations for backpropagation, which you do not need when only
+    predicting. eval() puts layers such as dropout into evaluation behaviour. Neither changes the weights.
+  objective: 3

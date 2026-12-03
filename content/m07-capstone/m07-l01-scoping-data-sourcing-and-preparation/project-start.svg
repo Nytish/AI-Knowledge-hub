@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" role="img" aria-labelledby="ps-title ps-desc">
+  <title id="ps-title">The start of a machine-learning project: scope, data, clean, split, then fit</title>
+  <desc id="ps-desc">Five steps from left to right. 1: write the scope (decision, user, target, metric with a baseline number, constraints, harms). 2: choose the data and write its datasheet (origin, licence, personal data, limitations). 3: look for missing values, duplicate rows and leakage columns. 4: split into train and test with a fixed seed. 5: fit preprocessing and models on the train rows only. A thick vertical bar between steps 4 and 5 is labelled "test set sealed". A dashed arrow from step 5 back to step 1 says that a surprise in later steps may change the scope.</desc>
+  <style>
+    .box { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .alt { fill: #ececec; stroke: #1a1a1a; stroke-width: 2; }
+    .num { font-family: sans-serif; font-size: 14px; font-weight: bold; fill: #1a1a1a; }
+    .body { font-family: sans-serif; font-size: 12px; fill: #1a1a1a; }
+    .arrow { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#ps-ah); }
+    .back { stroke: #1a1a1a; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#ps-ah); }
+    .seal { stroke: #1a1a1a; stroke-width: 6; }
+  </style>
+  <defs>
+    <marker id="ps-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect width="720" height="270" fill="#ffffff"/>
+  <rect x="8" y="30" width="124" height="130" rx="8" class="alt"/>
+  <text x="16" y="52" class="num">1. Scope</text>
+  <text x="16" y="74" class="body">decision, user,</text>
+  <text x="16" y="90" class="body">target, metric,</text>
+  <text x="16" y="106" class="body">baseline number,</text>
+  <text x="16" y="122" class="body">constraints, harms</text>
+  <path d="M134 95 L150 95" class="arrow"/>
+  <rect x="152" y="30" width="124" height="130" rx="8" class="box"/>
+  <text x="160" y="52" class="num">2. Data</text>
+  <text x="160" y="74" class="body">choose a source,</text>
+  <text x="160" y="90" class="body">write the datasheet:</text>
+  <text x="160" y="106" class="body">origin, licence,</text>
+  <text x="160" y="122" class="body">personal data, limits</text>
+  <path d="M278 95 L294 95" class="arrow"/>
+  <rect x="296" y="30" width="124" height="130" rx="8" class="alt"/>
+  <text x="304" y="52" class="num">3. Check</text>
+  <text x="304" y="74" class="body">missing values,</text>
+  <text x="304" y="90" class="body">duplicate rows,</text>
+  <text x="304" y="106" class="body">leakage columns</text>
+  <path d="M422 95 L438 95" class="arrow"/>
+  <rect x="440" y="30" width="124" height="130" rx="8" class="box"/>
+  <text x="448" y="52" class="num">4. Split</text>
+  <text x="448" y="74" class="body">train and test,</text>
+  <text x="448" y="90" class="body">stratified, with a</text>
+  <text x="448" y="106" class="body">fixed seed, before</text>
+  <text x="448" y="122" class="body">anything is fitted</text>
+  <line x1="578" y1="20" x2="578" y2="175" class="seal"/>
+  <text x="578" y="195" text-anchor="middle" class="num">test set sealed</text>
+  <path d="M566 95 L592 95" class="arrow"/>
+  <rect x="594" y="30" width="118" height="130" rx="8" class="alt"/>
+  <text x="602" y="52" class="num">5. Fit</text>
+  <text x="602" y="74" class="body">scalers, imputers</text>
+  <text x="602" y="90" class="body">and models learn</text>
+  <text x="602" y="106" class="body">from the TRAIN</text>
+  <text x="602" y="122" class="body">rows only</text>
+  <path d="M653 164 L653 235 L70 235 L70 166" class="back"/>
+  <text x="360" y="257" text-anchor="middle" class="body">a surprise later (for example a leak) may send you back to the scope</text>
+</svg>

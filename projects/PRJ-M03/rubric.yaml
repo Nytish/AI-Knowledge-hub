@@ -1,0 +1,62 @@
+# Self-assessment rubric (schemas/rubric.schema.json). Score each criterion 0-3; pass at the threshold.
+project_id: PRJ-M03
+tier: guided
+pass_threshold: 9
+criteria:
+- id: description
+  name: Data description
+  levels:
+  - score: 0
+    descriptor: Data not described or described incorrectly.
+  - score: 1
+    descriptor: Basic size and class counts given; spread or missing values not examined.
+  - score: 2
+    descriptor: Size, classes, missing values and spread are described correctly, noting that standard deviation depends on
+      units.
+  - score: 3
+    descriptor: As level 2, and you describe skew or outliers and what they mean for later steps.
+- id: charts
+  name: Charts and clarity
+  levels:
+  - score: 0
+    descriptor: Charts lack titles, labels or legends, or mislead (for example truncated or unlabelled axes).
+  - score: 1
+    descriptor: Charts are readable but have generic titles or too many colours.
+  - score: 2
+    descriptor: Every chart has a message-style title, labelled axes (with units where the data documents them), a legend where needed,
+      a suitable chart type and alt text (chart type, variables, key finding with numbers).
+  - score: 3
+    descriptor: As level 2, with direct labels, colour used on purpose and a chart you simplified after a first draft.
+- id: method
+  name: Method and leakage
+  levels:
+  - score: 0
+    descriptor: Scaler or split used incorrectly (fit on all data, no held-out test).
+  - score: 1
+    descriptor: Split done correctly but scaling or baseline comparison is missing.
+  - score: 2
+    descriptor: Stratified split, scaler fitted on training data only, pipeline compared against a baseline on the test set.
+  - score: 3
+    descriptor: As level 2, and you explain in your own words what leakage would have changed and show or estimate it.
+- id: findings
+  name: Findings backed by evidence
+  levels:
+  - score: 0
+    descriptor: Findings are vague or unsupported by numbers.
+  - score: 1
+    descriptor: Findings stated but only some include numbers or charts.
+  - score: 2
+    descriptor: Three different findings, each tied to a number and chart from the analysis; correlation is not called causation.
+  - score: 3
+    descriptor: As level 2, and each finding says what a reader should do or ask next.
+- id: honesty
+  name: Limitations, licence and privacy
+  levels:
+  - score: 0
+    descriptor: No limitations; licence and attribution missing.
+  - score: 1
+    descriptor: A limitation or licence line exists but is generic.
+  - score: 2
+    descriptor: A specific limitation (sample size, single source, test-set size) and data attribution with licence are included.
+  - score: 3
+    descriptor: As level 2, and you note how the conclusions might change with different data.

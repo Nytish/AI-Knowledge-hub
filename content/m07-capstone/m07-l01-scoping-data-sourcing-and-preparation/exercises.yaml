@@ -1,0 +1,55 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+# `kb test-exercises M07-L01` proves: the starter FAILS its check, and the solution PASSES.
+lesson_id: "M07-L01"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "A scope checker"
+    objective: 1
+    solution: |
+      REQUIRED = ["decision", "user", "target", "metric", "baseline", "constraints", "harms"]
+
+      def check_scope(scope):
+          problems = []
+          for key in REQUIRED:
+              value = scope.get(key)
+              if not isinstance(value, str) or not value.strip():
+                  problems.append("missing: " + key)
+              elif key == "baseline" and not any(ch.isdigit() for ch in value):
+                  problems.append("vague: baseline")
+          return problems
+
+      weak = {"decision": "warn customers early", "user": "customer service team", "target": "late",
+              "metric": "accuracy", "baseline": "the usual rate", "constraints": "  "}
+      print(check_scope(weak))
+  - id: practice-1
+    level: practice
+    title: "A cleaning report"
+    objective: 3
+    solution: |
+      def clean(df):
+          cleaned = df.drop_duplicates()
+          missing = cleaned.isna().sum()
+          report = {col: int(n) for col, n in missing.items() if n > 0}
+          return cleaned, report
+
+      result = clean(orders)
+      print(type(result).__name__)
+  - id: challenge-1
+    level: challenge
+    title: "Remove the leak, then split"
+    objective: 3
+    solution: |
+      from sklearn.model_selection import train_test_split
+
+      orders_clean = orders.drop_duplicates()      # 1,000 rows
+
+      leak_col = "refund_issued"
+
+      def make_split(df, target, drop_cols, seed):
+          kept = df.drop(columns=drop_cols)
+          train, test = train_test_split(kept, test_size=0.2, stratify=kept[target], random_state=seed)
+          return train, test
+
+      print(leak_col)

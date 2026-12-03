@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="sl-title sl-desc">
+  <title id="sl-title">Slopes between two points of a curve approach the slope of the tangent</title>
+  <desc id="sl-desc">The U-shaped curve f(x) = x ** 2 for x from -1 to 2.2. At the point (1, 1) three straight lines are drawn. A thin line through (1, 1) and (2, 4), labelled "h = 1: slope 3". A dashed line through (1, 1) and (1.5, 2.25), labelled "h = 0.5: slope 2.5". A thick line that just touches the curve at (1, 1), the tangent, labelled "tangent: slope 2 (the derivative at x = 1)". As h gets smaller, the slope of the line through the two points gets closer to 2. At the lowest point of the curve, (0, 0), a short flat line is labelled "slope 0 at the bottom".</desc>
+  <style>
+    .axis { stroke: #1a1a1a; stroke-width: 1.5; fill: none; }
+    .curve { stroke: #1a1a1a; stroke-width: 3; fill: none; }
+    .sec1 { stroke: #1a1a1a; stroke-width: 1.5; fill: none; }
+    .sec2 { stroke: #1a1a1a; stroke-width: 2; fill: none; stroke-dasharray: 7 5; }
+    .tan { stroke: #1a1a1a; stroke-width: 4; fill: none; }
+    .flat { stroke: #1a1a1a; stroke-width: 2.5; fill: none; }
+    .s { font-size: 13px; font-family: sans-serif; fill: #1a1a1a; }
+    .l { font-size: 14px; font-family: sans-serif; fill: #1a1a1a; }
+    .b { font-weight: bold; font-size: 14px; font-family: sans-serif; fill: #1a1a1a; }
+  </style>
+  <rect width="680" height="420" fill="#ffffff"/>
+  <path d="M40.0 360 L516.0 360" class="axis"/>
+  <path d="M180.0 390.0 L180.0 48" class="axis"/>
+  <text x="502.0" y="380" class="s">x</text>
+  <text x="186.6" y="54" class="s">f(x) = x ** 2</text>
+  <text x="316.7" y="378" class="s">1</text>
+  <text x="456.7" y="378" class="s">2</text>
+  <text x="36.7" y="378" class="s">-1</text>
+  <path d="M40.0 300.0 L47.0 305.9 L54.0 311.4 L61.0 316.6 L68.0 321.6 L75.0 326.2 L82.0 330.6 L89.0 334.6 L96.0 338.4 L103.0 341.9 L110.0 345.0 L117.0 347.9 L124.0 350.4 L131.0 352.6 L138.0 354.6 L145.0 356.2 L152.0 357.6 L159.0 358.6 L166.0 359.4 L173.0 359.9 L180.0 360.0 L187.0 359.9 L194.0 359.4 L201.0 358.6 L208.0 357.6 L215.0 356.2 L222.0 354.6 L229.0 352.6 L236.0 350.4 L243.0 347.8 L250.0 345.0 L257.0 341.9 L264.0 338.4 L271.0 334.6 L278.0 330.6 L285.0 326.2 L292.0 321.6 L299.0 316.6 L306.0 311.4 L313.0 305.8 L320.0 300.0 L327.0 293.8 L334.0 287.4 L341.0 280.6 L348.0 273.6 L355.0 266.2 L362.0 258.6 L369.0 250.6 L376.0 242.4 L383.0 233.8 L390.0 225.0 L397.0 215.8 L404.0 206.4 L411.0 196.6 L418.0 186.6 L425.0 176.2 L432.0 165.6 L439.0 154.6 L446.0 143.4 L453.0 131.8 L460.0 120.0 L467.0 107.8 L474.0 95.4 L481.0 82.6 L488.0 69.6" class="curve"/>
+  <path d="M285.0 345.0 L481.0 93.0" class="sec1"/>
+  <path d="M278.0 345.0 L488.0 120.0" class="sec2"/>
+  <path d="M257.0 354.0 L495.0 150.0" class="tan"/>
+  <path d="M131.0 360.0 L229.0 360.0" class="flat"/>
+  <circle cx="320.0" cy="300" r="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.5"/>
+  <circle cx="460.0" cy="120" r="4" fill="#1a1a1a"/>
+  <circle cx="390.0" cy="225.0" r="4" fill="#1a1a1a"/>
+  <text x="329.9" y="322" class="b">(1, 1)</text>
+  <text x="489" y="97" class="l">h = 1: slope 3</text>
+  <text x="492.9" y="124" class="l">h = 0.5:</text>
+  <text x="492.9" y="142" class="l">slope 2.5</text>
+  <text x="499.5" y="154" class="b">tangent:</text>
+  <text x="499.5" y="172" class="b">slope 2</text>
+  <text x="499.5" y="190" class="l">(the derivative</text>
+  <text x="499.5" y="208" class="l">at x = 1)</text>
+  <text x="110" y="402" class="l">flat line: slope 0 at the bottom (x = 0)</text>
+</svg>

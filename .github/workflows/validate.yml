@@ -1,0 +1,136 @@
+# Pull-request and main-branch validation (decision D-009: changed-file checks; weekly full run is separate).
+# Read-only token; no secrets are used, so pull requests from forks are safe to run.
+# NOTE: actions are pinned to major-version tags because commit SHAs could not be looked up offline (D-021).
+# Run scripts/pin_actions.sh once online to rewrite them to full commit SHAs before the repository goes public (P1-16).
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONPATH: tools
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            requirements-notebooks.txt
+
+      - name: Install pinned dependencies (tools + notebook libraries, CPU torch)
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pip install -r requirements-notebooks.txt --extra-index-url https://download.pytorch.org/whl/cpu
+
+      - name: Unit tests
+        run: python -m pytest
+
+      - name: Static validation (curriculum, resources, templates, lessons, secrets, privacy)
+        run: python -m kb validate-all
+
+      - name: Choose comparison base
+        id: base
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            echo "ref=origin/$BASE_REF" >> "$GITHUB_OUTPUT"
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE" 2>/dev/null; then
+            echo "ref=$BEFORE" >> "$GITHUB_OUTPUT"
+          elif git rev-parse -q --verify HEAD~1 >/dev/null; then
+            echo "ref=HEAD~1" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=HEAD" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Lesson status transitions are legal
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ steps.base.outputs.ref }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then strict=--strict; else strict=; fi
+          python -m kb check-transitions --base "$BASE_REF" $strict
+
+      - name: Changed-file plan
+        env:
+          BASE_REF: ${{ steps.base.outputs.ref }}
+        run: python -m kb changed --base "$BASE_REF" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Execute changed notebooks and test their exercises
+        env:
+          BASE_REF: ${{ steps.base.outputs.ref }}
+        run: python -m kb run-lessons --base "$BASE_REF"
+
+      - name: Execute project notebooks (starter + reference solution)
+        run: |
+          shopt -s nullglob
+          nbs=(projects/*/*.ipynb)
+          if [ ${#nbs[@]} -gt 0 ]; then python -m kb validate-notebooks "${nbs[@]}" --execute; fi
+
+  site:
+    # Builds the static site when the generator exists (tools/sitegen is written in parallel); otherwise skipped.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Detect site generator
+        id: gen
+        run: |
+          if [ -d tools/sitegen ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; echo "tools/sitegen not found; site build skipped" >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - uses: actions/setup-python@v5
+        if: steps.gen.outputs.present == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            requirements-site.txt
+
+      - name: Install site dependencies
+        if: steps.gen.outputs.present == 'true'
+        run: python -m pip install -r requirements-dev.txt -r requirements-site.txt
+
+      - name: System libraries for the PDF builder (WeasyPrint needs Pango)
+        if: steps.gen.outputs.present == 'true'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0
+
+      - uses: actions/setup-node@v4
+        if: steps.gen.outputs.present == 'true'
+        with:
+          node-version: "22"
+
+      - name: Fetch the Pyodide runtime (checksum-verified)
+        if: steps.gen.outputs.present == 'true'
+        run: bash prototypes/browser-runner/fetch_vendor.sh
+
+      - name: Build site
+        if: steps.gen.outputs.present == 'true'
+        run: python -m sitegen --build-dir build build --require-runtime

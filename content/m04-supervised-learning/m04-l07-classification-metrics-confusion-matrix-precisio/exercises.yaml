@@ -1,0 +1,50 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# `kb test-exercises` proves: the starter FAILS its check, and the solution PASSES.
+lesson_id: M04-L07
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: Metrics from four counts
+  objective: 1
+  solution: |
+    tp, fp, fn, tn = 40, 10, 20, 930
+
+    precision = tp / (tp + fp)
+    recall = tp / (tp + fn)
+    f1 = 2 * precision * recall / (precision + recall)
+    accuracy = (tp + tn) / (tp + fp + fn + tn)
+- id: practice-1
+  level: practice
+  title: The accuracy trap on loan data
+  objective: 2
+  solution: |
+    X_loans, y_loans = make_classification(n_samples=2000, weights=[0.95], random_state=0)
+    X_tr, X_te, y_tr, y_te = train_test_split(X_loans, y_loans, test_size=0.3, random_state=0, stratify=y_loans)
+
+    dummy = DummyClassifier(strategy="most_frequent").fit(X_tr, y_tr)
+    logit = LogisticRegression(max_iter=1000).fit(X_tr, y_tr)
+    acc_dummy = accuracy_score(y_te, dummy.predict(X_te))
+    recall_dummy = recall_score(y_te, dummy.predict(X_te))
+    acc_logit = accuracy_score(y_te, logit.predict(X_te))
+    recall_logit = recall_score(y_te, logit.predict(X_te))
+    cm_logit = confusion_matrix(y_te, logit.predict(X_te))
+- id: challenge-1
+  level: challenge
+  title: Find a threshold that catches 80% of defaulters
+  objective: 3
+  solution: |
+    X_loans, y_loans = make_classification(n_samples=2000, weights=[0.95], random_state=0)
+    X_rest, _, y_rest, _ = train_test_split(X_loans, y_loans, test_size=0.3, random_state=0, stratify=y_loans)
+    X_tr, X_va, y_tr, y_va = train_test_split(X_rest, y_rest, test_size=0.25, random_state=0, stratify=y_rest)
+    model = LogisticRegression(max_iter=1000).fit(X_tr, y_tr)
+    thresholds = np.linspace(0.05, 0.95, 19)
+
+    val_scores = model.predict_proba(X_va)[:, 1]
+    meets_target = [t for t in thresholds if recall_score(y_va, (val_scores >= t).astype(int)) >= 0.8]
+    best_threshold = max(meets_target)
+    best_flags = (val_scores >= best_threshold).astype(int)
+    recall_at_best = recall_score(y_va, best_flags)
+    precision_at_best = precision_score(y_va, best_flags)
+    n_false_alarms = int(confusion_matrix(y_va, best_flags)[0, 1])
+    lowest = min(meets_target)
+    n_false_alarms_lowest = int(confusion_matrix(y_va, (val_scores >= lowest).astype(int))[0, 1])

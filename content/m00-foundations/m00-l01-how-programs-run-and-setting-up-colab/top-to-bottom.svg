@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="tb-title tb-desc">
+  <title id="tb-title">A program runs one instruction at a time, from top to bottom</title>
+  <desc id="tb-desc">Five lines of Python in a column, joined by downward arrows. Line 1, print("Boil water"), produces output: Boil water. Line 2, cups = 2 * 3, produces a stored result: the name cups now refers to 6. Line 3, print(cups), produces output: 6. Line 4, print(cup), has a typing mistake and produces an error: NameError, name 'cup' is not defined; the program stops here. Line 5, print("Serve"), is drawn dashed because it never runs.</desc>
+  <style>
+    .box { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .err { fill: #ffffff; stroke: #1a1a1a; stroke-width: 4; }
+    .skip { fill: #ffffff; stroke: #1a1a1a; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .code { font-size: 16px; font-family: monospace; fill: #1a1a1a; }
+    .lab { font-weight: bold; font-size: 14px; font-family: sans-serif; fill: #1a1a1a; }
+    .res { font-size: 14px; font-family: sans-serif; fill: #1a1a1a; }
+    .num { font-weight: bold; font-size: 15px; font-family: sans-serif; fill: #1a1a1a; }
+    .arrow { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#tb-ah); }
+    .side { stroke: #1a1a1a; stroke-width: 1.5; fill: none; marker-end: url(#tb-ah); }
+  </style>
+  <defs>
+    <marker id="tb-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect width="680" height="400" fill="#ffffff"/>
+  <text x="20" y="26" class="lab">Instructions (run in this order)</text>
+  <text x="390" y="26" class="lab">What each one produces</text>
+
+  <text x="20" y="66" class="num">1</text>
+  <rect x="40" y="42" width="260" height="38" rx="6" class="box"/>
+  <text x="52" y="67" class="code">print("Boil water")</text>
+  <path d="M300 61 L385 61" class="side"/>
+  <text x="390" y="57" class="lab">OUTPUT</text>
+  <text x="390" y="75" class="res">Boil water</text>
+  <path d="M170 80 L170 108" class="arrow"/>
+
+  <text x="20" y="134" class="num">2</text>
+  <rect x="40" y="110" width="260" height="38" rx="6" class="box"/>
+  <text x="52" y="135" class="code">cups = 2 * 3</text>
+  <path d="M300 129 L385 129" class="side"/>
+  <text x="390" y="125" class="lab">STORED RESULT</text>
+  <text x="390" y="143" class="res">the name cups now refers to 6</text>
+  <path d="M170 148 L170 176" class="arrow"/>
+
+  <text x="20" y="202" class="num">3</text>
+  <rect x="40" y="178" width="260" height="38" rx="6" class="box"/>
+  <text x="52" y="203" class="code">print(cups)</text>
+  <path d="M300 197 L385 197" class="side"/>
+  <text x="390" y="193" class="lab">OUTPUT</text>
+  <text x="390" y="211" class="res">6</text>
+  <path d="M170 216 L170 244" class="arrow"/>
+
+  <text x="20" y="270" class="num">4</text>
+  <rect x="40" y="246" width="260" height="38" rx="6" class="err"/>
+  <text x="52" y="271" class="code">print(cup)</text>
+  <path d="M300 265 L385 265" class="side"/>
+  <text x="390" y="261" class="lab">ERROR -- the program stops here</text>
+  <text x="390" y="279" class="res">NameError: name 'cup' is not defined</text>
+  <text x="180" y="312" class="res">(nothing below this line runs)</text>
+
+  <text x="20" y="352" class="num">5</text>
+  <rect x="40" y="328" width="260" height="38" rx="6" class="skip"/>
+  <text x="52" y="353" class="code">print("Serve")</text>
+  <text x="390" y="353" class="res">never runs</text>
+</svg>

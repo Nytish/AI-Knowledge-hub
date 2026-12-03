@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="sv-title sv-desc">
+  <title id="sv-title">A support vector machine draws the widest street between two classes</title>
+  <desc id="sv-desc">Two groups of points on a plane: round white dots below a solid diagonal line and grey squares above it. Two dashed lines run parallel to the solid line, one on each side, touching the nearest points of each class; the gap between the dashed lines is the margin, the street. The nearest points, two dots and two squares, have a thick ring around them: these are the support vectors. Only they decide where the line goes.</desc>
+  <style>
+    .mid { stroke: #1a1a1a; stroke-width: 3; fill: none; }
+    .edge { stroke: #1a1a1a; stroke-width: 1.5; stroke-dasharray: 8 5; fill: none; }
+    .dot { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .sq { fill: #6b6b6b; stroke: #1a1a1a; stroke-width: 1.5; }
+    .ring { fill: none; stroke: #1a1a1a; stroke-width: 3; }
+    .t { font-family: sans-serif; font-size: 15px; fill: #1a1a1a; }
+    .b { font-family: sans-serif; font-size: 15px; font-weight: bold; fill: #1a1a1a; }
+  </style>
+  <rect width="640" height="380" fill="#ffffff"/>
+  <clipPath id="clip"><rect x="0" y="40" width="640" height="300"/></clipPath>
+  <g clip-path="url(#clip)">
+    <path class="edge" d="M85 293 L522 31"/>
+    <path class="edge" d="M118 349 L555 87"/>
+    <path class="mid" d="M101 321 L539 59"/>
+  </g>
+  <circle class="dot" cx="241" cy="307" r="8"/>
+  <circle class="dot" cx="318" cy="285" r="8"/>
+  <circle class="dot" cx="382" cy="227" r="8"/>
+  <circle class="dot" cx="451" cy="210" r="8"/>
+  <circle class="dot" cx="304" cy="328" r="8"/>
+  <circle class="dot" cx="474" cy="167" r="8"/>
+  <circle class="dot" cx="322" cy="226" r="8"/>
+  <circle class="dot" cx="402" cy="178" r="8"/>
+  <circle class="ring" cx="322" cy="226" r="15"/>
+  <circle class="ring" cx="402" cy="178" r="15"/>
+  <rect class="sq" x="155" y="202" width="16" height="16"/>
+  <rect class="sq" x="214" y="151" width="16" height="16"/>
+  <rect class="sq" x="303" y="118" width="16" height="16"/>
+  <rect class="sq" x="351" y="65" width="16" height="16"/>
+  <rect class="sq" x="405" y="57" width="16" height="16"/>
+  <rect class="sq" x="233" y="100" width="16" height="16"/>
+  <rect class="sq" x="295" y="154" width="16" height="16"/>
+  <rect class="sq" x="383" y="102" width="16" height="16"/>
+  <circle class="ring" cx="303" cy="162" r="16"/>
+  <circle class="ring" cx="391" cy="110" r="16"/>
+  <text class="b" x="20" y="366">Round white dots: class A</text>
+  <text class="b" x="230" y="366">Grey squares: class B</text>
+  <text class="b" x="430" y="366">Ringed: support vectors</text>
+  <text class="t" x="20" y="26">Solid line: the boundary. Gap between the dashed lines: the margin (the "street").</text>
+</svg>

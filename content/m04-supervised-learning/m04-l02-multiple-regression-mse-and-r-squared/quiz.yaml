@@ -1,0 +1,52 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which objective it assesses.
+# The same questions appear in notebook.ipynb with answers inside <details> blocks.
+lesson_id: M04-L02
+questions:
+- id: q1
+  type: single-choice
+  prompt: A model predicts flat price in lakh rupees. Its metro_km coefficient is -3. What does that mean?
+  options:
+  - Each extra kilometre from the metro lowers the predicted price by about 3 lakh, for flats with the same area and bedrooms
+  - Every flat is 3 lakh cheaper than the average flat
+  - Each extra kilometre lowers the predicted price by 3 per cent
+  - Metro distance explains 3 per cent of the price
+  answer: 0
+  explanation: A coefficient is the change in the prediction when that feature rises by one unit and the other features stay fixed. Its unit is lakh per kilometre, so -3 means 3 lakh less for each extra kilometre. It is not a percentage and it does not compare a flat with the average flat.
+  objective: 1
+- id: q2
+  type: predict-output
+  prompt: What does this code print?
+  code: |-
+    from sklearn.metrics import mean_squared_error
+    print(mean_squared_error([2, 4], [3, 4]))
+  answer: '0.5'
+  explanation: The misses are 2 - 3 = -1 and 4 - 4 = 0. Squared they are 1 and 0, and the average of 1 and 0 is 0.5.
+  objective: 2
+- id: q3
+  type: single-choice
+  prompt: Flat prices are in lakh rupees. In which units are the MSE and the RMSE?
+  options:
+  - MSE in lakh, RMSE in lakh
+  - MSE in lakh squared, RMSE in lakh
+  - MSE in lakh, RMSE in lakh squared
+  - Both are plain numbers without units
+  answer: 1
+  explanation: Squaring the misses squares the unit, so MSE is in lakh squared. Taking the square root puts RMSE back into lakh, which is why RMSE is easier to read as a typical miss.
+  objective: 2
+- id: q4
+  type: true-false
+  prompt: 'True or false: on test data, R-squared can be negative.'
+  answer: true
+  explanation: R-squared compares your model with the lazy model that always predicts the average. If your model misses by more than the lazy one on the test data, R-squared drops below 0. (Without a test set a fitted line cannot be worse than the average on its own training data, which is why many people believe R-squared is always between 0 and 1.)
+  objective: 3
+- id: q5
+  type: single-choice
+  prompt: You add twenty columns of random numbers to the features. The training R-squared goes up. Which number shows that the new columns are useless?
+  options:
+  - The training R-squared of the bigger model
+  - The test R-squared, which does not improve
+  - The number of columns
+  - The size of the largest coefficient
+  answer: 1
+  explanation: Adding features never lowers the training R-squared, even useless ones, so the training score cannot tell you. The test R-squared uses flats the model could not memorise, so useless features do not help there (and often hurt).
+  objective: 3

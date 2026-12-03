@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="pc-title pc-desc">
+  <title id="pc-title">Principal components of a stretched cloud</title>
+  <desc id="pc-desc">A tilted elongated cloud of dots rising from lower left to upper right. A long arrow along the long direction is labelled component 1, most spread. A shorter arrow at right angles is labelled component 2, what is left.</desc>
+  <style>
+    .dot { fill: #6b6b6b; }
+    .a1 { stroke: #1a1a1a; stroke-width: 3; marker-end: url(#ah); }
+    .a2 { stroke: #1a1a1a; stroke-width: 3; stroke-dasharray: 8 5; marker-end: url(#ah); }
+    .t { font: bold 15px sans-serif; fill: #1a1a1a; }
+  </style>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker></defs>
+  <rect width="640" height="360" fill="#ffffff"/>
+  <g class="dot">
+    <circle cx="150" cy="270" r="4"/><circle cx="180" cy="255" r="4"/><circle cx="195" cy="285" r="4"/><circle cx="220" cy="240" r="4"/><circle cx="240" cy="262" r="4"/>
+    <circle cx="262" cy="225" r="4"/><circle cx="280" cy="205" r="4"/><circle cx="295" cy="238" r="4"/><circle cx="315" cy="195" r="4"/><circle cx="330" cy="220" r="4"/>
+    <circle cx="350" cy="180" r="4"/><circle cx="365" cy="205" r="4"/><circle cx="385" cy="165" r="4"/><circle cx="400" cy="190" r="4"/><circle cx="420" cy="150" r="4"/>
+    <circle cx="440" cy="172" r="4"/><circle cx="460" cy="135" r="4"/><circle cx="480" cy="125" r="4"/>
+  </g>
+  <line x1="130" y1="290" x2="500" y2="110" class="a1"/>
+  <line x1="315" y1="200" x2="365" y2="290" class="a2"/>
+  <text x="440" y="100" class="t">component 1: most spread</text>
+  <text x="372" y="312" class="t">component 2: what is left</text>
+</svg>

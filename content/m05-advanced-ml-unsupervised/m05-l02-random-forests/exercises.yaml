@@ -1,0 +1,48 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: "M05-L02"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "One bootstrap sample"
+    objective: 1
+    solution: |
+
+      rng_b = np.random.default_rng(0)
+
+      bootstrap = rng_b.integers(0, 1000, 1000)
+      frac_unique = len(np.unique(bootstrap)) / 1000
+  - id: practice-1
+    level: practice
+    title: "Tree against forest with the same folds"
+    objective: 2
+    solution: |
+
+      X_bc, y_bc = load_breast_cancer(return_X_y=True)
+      skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
+
+      tree_cv = cross_val_score(DecisionTreeClassifier(random_state=0), X_bc, y_bc, cv=skf).mean()
+      forest_cv = cross_val_score(RandomForestClassifier(n_estimators=200, random_state=0), X_bc, y_bc, cv=skf).mean()
+  - id: challenge-1
+    level: challenge
+    title: "Which crop columns matter? Permutation importance on held-out plots"
+    objective: 3
+    solution: |
+
+      rng_c = np.random.default_rng(0)
+      crop_cols = ["rainfall_mm", "fertiliser_kg", "temp_c", "noise"]
+      rain_c = rng_c.uniform(300, 1200, 500)
+      fert_c = rng_c.uniform(0, 200, 500)
+      temp_c = rng_c.uniform(15, 35, 500)
+      noise_c = rng_c.standard_normal(500)
+      yield_c = 0.01 * rain_c + 0.02 * fert_c - 0.05 * (temp_c - 25) ** 2 + rng_c.normal(0, 1, 500)
+      Xc = np.column_stack([rain_c, fert_c, temp_c, noise_c])
+      Xc_train, Xc_test, yc_train, yc_test = train_test_split(Xc, yield_c, test_size=0.25, random_state=0)
+
+      crop_rf = RandomForestRegressor(n_estimators=200, random_state=0).fit(Xc_train, yc_train)
+      perm_c = permutation_importance(crop_rf, Xc_test, yc_test, n_repeats=10, random_state=0)
+      perm_mean = perm_c.importances_mean
+      order = np.argsort(perm_mean)[::-1]
+      ranking = [crop_cols[i] for i in order]
+      impurity_noise = crop_rf.feature_importances_[3]
+      perm_noise = perm_mean[3]

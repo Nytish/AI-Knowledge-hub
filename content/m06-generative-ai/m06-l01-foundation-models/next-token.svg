@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-labelledby="nt-title nt-desc">
+  <title id="nt-title">Tokens in, a probability for every possible next token out</title>
+  <desc id="nt-desc">On the left, five tokens in boxes: the, moon, is, made, of. An arrow leads to a box labelled "model", which outputs one score (logit) per possible next token. A second arrow labelled softmax leads to a bar chart on the right: cheese has probability 0.667 (a long bar) and rock has probability 0.333 (a bar half as long). A note under the chart says: sampling picks one token using these probabilities; then the chosen token is added to the input and the step repeats.</desc>
+  <style>
+    .box { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .model { fill: #e6e6e6; stroke: #1a1a1a; stroke-width: 2; }
+    .bar { fill: #4d4d4d; }
+    .t { font: 16px monospace; fill: #1a1a1a; }
+    .l { font: 15px sans-serif; fill: #1a1a1a; }
+    .h { font: bold 15px sans-serif; fill: #1a1a1a; }
+    .arrow { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#ah); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect width="680" height="300" fill="#ffffff"/>
+  <text x="20" y="30" class="h">Input tokens</text>
+  <rect x="20" y="50" width="80" height="30" class="box"/><text x="32" y="71" class="t">the</text>
+  <rect x="20" y="88" width="80" height="30" class="box"/><text x="32" y="109" class="t">moon</text>
+  <rect x="20" y="126" width="80" height="30" class="box"/><text x="32" y="147" class="t">is</text>
+  <rect x="20" y="164" width="80" height="30" class="box"/><text x="32" y="185" class="t">made</text>
+  <rect x="20" y="202" width="80" height="30" class="box"/><text x="32" y="223" class="t">of</text>
+  <path d="M110 140 L178 140" class="arrow"/>
+  <rect x="180" y="100" width="130" height="80" rx="8" class="model"/>
+  <text x="222" y="137" class="h">model</text>
+  <text x="192" y="160" class="l">one logit per token</text>
+  <path d="M312 140 L398 140" class="arrow"/>
+  <text x="325" y="130" class="l">softmax</text>
+  <text x="400" y="30" class="h">Next-token probabilities</text>
+  <text x="400" y="100" class="t">cheese</text>
+  <rect x="470" y="84" width="160" height="22" class="bar"/>
+  <text x="470" y="125" class="l">0.667</text>
+  <text x="400" y="170" class="t">rock</text>
+  <rect x="470" y="154" width="80" height="22" class="bar"/>
+  <text x="470" y="195" class="l">0.333</text>
+  <text x="20" y="270" class="l">Sampling picks one token with these probabilities; it is added to the input and the step repeats.</text>
+</svg>

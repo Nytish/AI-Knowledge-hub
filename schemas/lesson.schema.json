@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb:lesson",
+  "title": "Lesson Markdown front matter",
+  "type": "object",
+  "required": ["id", "title", "module", "objectives", "duration_minutes", "difficulty", "prerequisites", "outcomes",
+               "context_example", "resources", "notebook", "license_content", "license_code"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"$ref": "kb:common#/$defs/lesson_id"},
+    "title": {"$ref": "kb:common#/$defs/nonempty"},
+    "module": {"$ref": "kb:common#/$defs/module_id"},
+    "objectives": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "string", "pattern": "^You will be able to "}},
+    "duration_minutes": {"type": "integer", "minimum": 45, "maximum": 90},
+    "difficulty": {"$ref": "kb:common#/$defs/difficulty"},
+    "prerequisites": {"type": "array", "items": {"$ref": "kb:common#/$defs/lesson_id"}},
+    "outcomes": {"type": "array", "minItems": 1, "items": {"$ref": "kb:common#/$defs/outcome_id"}},
+    "context_example": {"type": "object", "required": ["region", "description"],
+      "properties": {"region": {"enum": ["india", "global", "other-region"]}, "description": {"type": "string"}}},
+    "resources": {"type": "array", "minItems": 2, "maxItems": 3, "items": {"$ref": "kb:common#/$defs/resource_id"}},
+    "notebook": {"type": "string", "pattern": "\\.ipynb$"},
+    "gpu": {"enum": ["none", "optional"]},
+    "license_content": {"const": "CC-BY-SA-4.0"},
+    "license_code": {"const": "MIT"}
+  }
+}

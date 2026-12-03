@@ -1,0 +1,43 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# `kb test-exercises` proves: the starter FAILS its check, and the solution PASSES.
+lesson_id: M04-L06
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: Three nearest neighbours by hand
+  objective: 1
+  solution: |
+    points = np.array([[1.0, 1.0], [2.0, 3.0], [3.0, 5.0], [5.0, 4.0], [6.0, 6.0]])
+    labels = np.array(["A", "A", "B", "B", "A"])
+    query = np.array([3.0, 3.0])
+
+    dists = np.linalg.norm(points - query, axis=1)
+    nearest = np.argsort(dists)[:3]
+    knn_label = Counter(labels[nearest].tolist()).most_common(1)[0][0]
+- id: practice-1
+  level: practice
+  title: Scaled and unscaled KNN on wine
+  objective: 2
+  solution: |
+    wine_data = load_wine()
+    Xw_train, Xw_test, yw_train, yw_test = train_test_split(wine_data.data, wine_data.target, test_size=0.3, random_state=0, stratify=wine_data.target)
+
+    unscaled_model = KNeighborsClassifier(n_neighbors=5).fit(Xw_train, yw_train)
+    scaled_model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5)).fit(Xw_train, yw_train)
+    acc_unscaled = unscaled_model.score(Xw_test, yw_test)
+    acc_scaled = scaled_model.score(Xw_test, yw_test)
+- id: challenge-1
+  level: challenge
+  title: Linear and RBF SVMs on half-moons, and the effect of C
+  objective: 3
+  solution: |
+    X_m, y_m = make_moons(n_samples=300, noise=0.25, random_state=0)
+    Xm_train, Xm_test, ym_train, ym_test = train_test_split(X_m, y_m, test_size=0.3, random_state=0, stratify=y_m)
+
+    acc = {}
+    n_sv = {}
+    for name, svc in [("linear", SVC(kernel="linear")), ("rbf", SVC(kernel="rbf")), ("rbf_small_c", SVC(kernel="rbf", C=0.01))]:
+        pipe = make_pipeline(StandardScaler(), svc).fit(Xm_train, ym_train)
+        acc[name] = pipe.score(Xm_test, ym_test)
+        n_sv[name] = int(pipe[-1].n_support_.sum())
+    best = max(acc, key=acc.get)

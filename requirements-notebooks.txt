@@ -1,0 +1,12 @@
+# Pinned libraries for executing lesson notebooks in CI (CPU only). Learners on Colab use Colab's preinstalled
+# versions; lessons avoid version-specific behaviour. Review monthly (docs/MAINTENANCE.md).
+# PyTorch CPU wheels: pip install -r requirements-notebooks.txt --extra-index-url https://download.pytorch.org/whl/cpu
+numpy==2.5.5
+pandas==3.1.1
+scipy==1.18.1
+matplotlib==3.11.2
+seaborn==0.13.2
+scikit-learn==1.9.1
+xgboost==3.4.1
+lightgbm==4.7.0
+torch==2.15.0

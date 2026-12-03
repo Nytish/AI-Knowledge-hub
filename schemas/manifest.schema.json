@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb:manifest",
+  "title": "Curriculum manifest",
+  "type": "object",
+  "required": ["schema_version", "project", "benchmark", "lesson_rules", "modules", "projects", "outcomes"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "project": {"type": "string"},
+    "benchmark": {"type": "object", "required": ["description", "mapping_status", "affiliation"],
+      "properties": {"mapping_status": {"enum": ["unverified", "verified"]}}},
+    "lesson_rules": {"type": "object", "required": ["duration_minutes", "objectives", "quiz_questions", "mistakes", "resources", "beta_completions_required"]},
+    "modules": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/module"}},
+    "projects": {"type": "array", "items": {"$ref": "#/$defs/project"}},
+    "outcomes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/outcome"}}
+  },
+  "$defs": {
+    "module": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "order", "title", "origin", "summary", "path", "status", "assessment", "lessons"],
+      "properties": {
+        "id": {"$ref": "kb:common#/$defs/module_id"},
+        "order": {"type": "integer", "minimum": 0},
+        "title": {"$ref": "kb:common#/$defs/nonempty"},
+        "origin": {"enum": ["benchmark", "new"]},
+        "summary": {"$ref": "kb:common#/$defs/nonempty"},
+        "path": {"type": "string", "pattern": "^content/[a-z0-9-]+$"},
+        "status": {"enum": ["proposed", "in_progress", "released", "archived"]},
+        "assessment": {"type": "object", "required": ["pre_post_quiz_questions", "status"],
+          "properties": {"pre_post_quiz_questions": {"type": "integer", "minimum": 1},
+                         "status": {"enum": ["planned", "drafted", "approved"]}, "path": {"type": "string"}}},
+        "lessons": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/lesson"}}
+      }
+    },
+    "lesson": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "title", "status", "path", "outcomes", "prerequisites", "recommended", "difficulty", "duration_minutes", "resources"],
+      "properties": {
+        "id": {"$ref": "kb:common#/$defs/lesson_id"},
+        "title": {"$ref": "kb:common#/$defs/nonempty"},
+        "status": {"$ref": "kb:common#/$defs/lesson_status"},
+        "path": {"type": "string", "pattern": "^content/[a-z0-9-]+/[a-z0-9-]+$"},
+        "outcomes": {"type": "array", "minItems": 1, "items": {"$ref": "kb:common#/$defs/outcome_id"}},
+        "prerequisites": {"type": "array", "items": {"$ref": "kb:common#/$defs/lesson_id"}},
+        "recommended": {"type": "array", "items": {"$ref": "kb:common#/$defs/lesson_id"}},
+        "difficulty": {"oneOf": [{"type": "null"}, {"$ref": "kb:common#/$defs/difficulty"}]},
+        "duration_minutes": {"oneOf": [{"type": "null"}, {"type": "integer", "minimum": 1}]},
+        "resources": {"type": "array", "items": {"$ref": "kb:common#/$defs/resource_id"}},
+        "notes": {"type": "string"},
+        "authoring": {"type": "object", "required": ["drafted_by"],
+          "properties": {"drafted_by": {"$ref": "kb:common#/$defs/nonempty"}, "notebook_by": {"type": "string"}}},
+        "evidence": {"$ref": "#/$defs/evidence"}
+      }
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "brief": {"type": "object", "required": ["approved_by", "approved_on"],
+          "properties": {"approved_by": {"type": "string"}, "approved_on": {"$ref": "kb:common#/$defs/date"}}},
+        "automated_checks": {"type": "object", "required": ["date", "result", "command"],
+          "properties": {"date": {"$ref": "kb:common#/$defs/date"}, "result": {"enum": ["pass", "fail"]}, "command": {"type": "string"}, "ci_run": {"type": "string"}}},
+        "educational_review": {"$ref": "#/$defs/review"},
+        "technical_qa": {"$ref": "#/$defs/review"},
+        "owner_review": {"type": "object", "required": ["by", "date", "content_sha256"],
+          "properties": {"by": {"type": "string"}, "date": {"$ref": "kb:common#/$defs/date"}, "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "notes": {"type": "string"}}},
+        "beta": {"type": "object", "required": ["completed_count", "last_date"],
+          "properties": {"completed_count": {"type": "integer", "minimum": 0}, "last_date": {"$ref": "kb:common#/$defs/date"}, "feedback_ref": {"type": "string"}}},
+        "release": {"type": "object", "required": ["approved_by", "date", "version"],
+          "properties": {"approved_by": {"type": "string"}, "date": {"$ref": "kb:common#/$defs/date"}, "version": {"type": "string"}}},
+        "changes_requested": {"type": "object", "required": ["by", "date", "summary"],
+          "properties": {"by": {"type": "string"}, "date": {"$ref": "kb:common#/$defs/date"}, "summary": {"type": "string"}}}
+      }
+    },
+    "review": {"type": "object", "required": ["reviewer", "date", "report", "result"],
+      "properties": {"reviewer": {"$ref": "kb:common#/$defs/nonempty"}, "date": {"$ref": "kb:common#/$defs/date"},
+                     "report": {"type": "string"}, "result": {"enum": ["pass", "changes_requested"]}}},
+    "project": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "module", "title", "tier", "prerequisites", "public_demo", "status"],
+      "properties": {
+        "id": {"$ref": "kb:common#/$defs/project_id"},
+        "module": {"$ref": "kb:common#/$defs/module_id"},
+        "title": {"$ref": "kb:common#/$defs/nonempty"},
+        "tier": {"enum": ["guided", "portfolio"]},
+        "prerequisites": {"type": "array", "minItems": 1, "items": {"$ref": "kb:common#/$defs/lesson_id"}},
+        "public_demo": {"enum": ["optional", "not-applicable"]},
+        "evidence": {"$ref": "#/$defs/evidence"},
+        "authoring": {"type": "object", "properties": {"drafted_by": {"type": "string"}}},
+        "status": {"enum": ["proposed", "brief_draft", "brief_approved", "drafted", "reviewed", "published"]},
+        "path": {"type": "string"}
+      }
+    },
+    "outcome": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "module", "text", "origin", "benchmark_mapping"],
+      "properties": {
+        "id": {"$ref": "kb:common#/$defs/outcome_id"},
+        "module": {"$ref": "kb:common#/$defs/module_id"},
+        "text": {"$ref": "kb:common#/$defs/nonempty"},
+        "origin": {"enum": ["benchmark", "extension"]},
+        "benchmark_mapping": {"enum": ["unverified", "verified", "not-applicable"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="rs-title rs-desc">
+  <title id="rs-title">The parts of a README and who reads each part</title>
+  <desc id="rs-desc">A README drawn as a page with six parts from top to bottom, each joined by a line to the reader it serves. 1: title and one-line purpose, for everyone who lands on the page and decides in seconds whether to read on. 2: installation and usage, with the run command, for a stranger who wants to run the project. 3: an example of input and output, for a user who wants to know what to expect. 4: data and licence, for someone who wants to reuse the code or data. 5: results or status, for a reviewer or employer judging the work. 6: contributing or contact, for someone who wants to help or ask a question.</desc>
+  <style>
+    .page { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .part { fill: #f2f2f2; stroke: #1a1a1a; stroke-width: 1.5; }
+    .head { font-family: sans-serif; font-size: 15px; font-weight: bold; fill: #1a1a1a; }
+    .body { font-family: sans-serif; font-size: 13px; fill: #1a1a1a; }
+    .mono { font-family: monospace; font-size: 13px; fill: #1a1a1a; }
+    .line { stroke: #1a1a1a; stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+  </style>
+  <rect width="640" height="360" fill="#ffffff"/>
+  <text x="20" y="26" class="head">README.md</text>
+  <text x="360" y="26" class="head">Who reads it</text>
+  <rect x="20" y="38" width="290" height="310" rx="6" class="page"/>
+
+  <rect x="32" y="50" width="266" height="40" rx="4" class="part"/>
+  <text x="42" y="75" class="mono"># Title + one-line purpose</text>
+  <path d="M298 70 L356 70" class="line"/>
+  <text x="362" y="66" class="body">everyone: decides in seconds</text>
+  <text x="362" y="82" class="body">whether to read on</text>
+
+  <rect x="32" y="98" width="266" height="40" rx="4" class="part"/>
+  <text x="42" y="123" class="mono">## Installation / Usage</text>
+  <path d="M298 118 L356 118" class="line"/>
+  <text x="362" y="114" class="body">a stranger who wants to</text>
+  <text x="362" y="130" class="body">run it (the run command)</text>
+
+  <rect x="32" y="146" width="266" height="40" rx="4" class="part"/>
+  <text x="42" y="171" class="mono">## Example</text>
+  <path d="M298 166 L356 166" class="line"/>
+  <text x="362" y="162" class="body">a user: what goes in,</text>
+  <text x="362" y="178" class="body">what comes out</text>
+
+  <rect x="32" y="194" width="266" height="40" rx="4" class="part"/>
+  <text x="42" y="219" class="mono">## Data / License</text>
+  <path d="M298 214 L356 214" class="line"/>
+  <text x="362" y="210" class="body">someone who wants to reuse</text>
+  <text x="362" y="226" class="body">the code or the data</text>
+
+  <rect x="32" y="242" width="266" height="40" rx="4" class="part"/>
+  <text x="42" y="267" class="mono">## Results / Status</text>
+  <path d="M298 262 L356 262" class="line"/>
+  <text x="362" y="258" class="body">a reviewer or employer</text>
+  <text x="362" y="274" class="body">judging the work</text>
+
+  <rect x="32" y="290" width="266" height="40" rx="4" class="part"/>
+  <text x="42" y="315" class="mono">## Contributing / Contact</text>
+  <path d="M298 310 L356 310" class="line"/>
+  <text x="362" y="306" class="body">someone who wants to help</text>
+  <text x="362" y="322" class="body">or ask a question</text>
+</svg>

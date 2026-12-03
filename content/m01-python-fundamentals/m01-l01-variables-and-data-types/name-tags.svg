@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="nt-title nt-desc">
+  <title id="nt-title">Variables are name tags attached to values</title>
+  <desc id="nt-desc">Four name tags on the left, each joined by an arrow to one value on the right. The tag city points to the text "Nairobi" (type str). The tag temperature points to the decimal number 24.5 (type float). The tag rainy_days points to the whole number 4 (type int); a dashed arrow labelled "before" shows it used to point to 3. The tag is_raining points to True (type bool). The names are not boxes that hold the values: a name only refers to a value, and assignment can move the tag to a new value.</desc>
+  <style>
+    .tag { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .val { fill: #f2f2f2; stroke: #1a1a1a; stroke-width: 2; }
+    .old { fill: #ffffff; stroke: #1a1a1a; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .name { font: bold 17px monospace; fill: #1a1a1a; }
+    .value { font: 17px monospace; fill: #1a1a1a; }
+    .type { font: italic 16px sans-serif; fill: #1a1a1a; }
+    .head { font: bold 15px sans-serif; fill: #1a1a1a; }
+    .arrow { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#ah); }
+    .dashed { stroke: #1a1a1a; stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; marker-end: url(#ah); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect width="640" height="360" fill="#ffffff"/>
+  <text x="30" y="30" class="head">Names (tags)</text>
+  <text x="390" y="30" class="head">Values (with their type)</text>
+
+  <!-- city -->
+  <rect x="30" y="50" width="160" height="40" rx="8" class="tag"/>
+  <text x="45" y="76" class="name">city</text>
+  <path d="M190 70 L388 70" class="arrow"/>
+  <rect x="390" y="50" width="150" height="40" rx="4" class="val"/>
+  <text x="402" y="76" class="value">"Nairobi"</text>
+  <text x="550" y="76" class="type">str</text>
+
+  <!-- temperature -->
+  <rect x="30" y="115" width="160" height="40" rx="8" class="tag"/>
+  <text x="45" y="141" class="name">temperature</text>
+  <path d="M190 135 L388 135" class="arrow"/>
+  <rect x="390" y="115" width="150" height="40" rx="4" class="val"/>
+  <text x="402" y="141" class="value">24.5</text>
+  <text x="550" y="141" class="type">float</text>
+
+  <!-- rainy_days: old value 3 (dashed), new value 4 (solid) -->
+  <rect x="30" y="195" width="160" height="40" rx="8" class="tag"/>
+  <text x="45" y="221" class="name">rainy_days</text>
+  <path d="M190 207 L388 190" class="dashed"/>
+  <text x="250" y="186" class="type">before</text>
+  <rect x="390" y="172" width="70" height="34" rx="4" class="old"/>
+  <text x="402" y="195" class="value">3</text>
+  <text x="470" y="195" class="type">int (old)</text>
+  <path d="M190 225 L388 240" class="arrow"/>
+  <text x="250" y="252" class="type">now</text>
+  <rect x="390" y="222" width="150" height="40" rx="4" class="val"/>
+  <text x="402" y="248" class="value">4</text>
+  <text x="550" y="248" class="type">int</text>
+
+  <!-- is_raining -->
+  <rect x="30" y="285" width="160" height="40" rx="8" class="tag"/>
+  <text x="45" y="311" class="name">is_raining</text>
+  <path d="M190 305 L388 305" class="arrow"/>
+  <rect x="390" y="285" width="150" height="40" rx="4" class="val"/>
+  <text x="402" y="311" class="value">True</text>
+  <text x="550" y="311" class="type">bool</text>
+</svg>

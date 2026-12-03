@@ -1,0 +1,81 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: "M03-L07"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "Pick the title and the chart type"
+    objective: 1
+    solution: |
+      before = rail[(rail["zone"] == "Zone 3") & (rail["month"] <= 12)]["on_time_pct"].mean()
+      after = rail[(rail["zone"] == "Zone 3") & (rail["month"] > 12)]["on_time_pct"].mean()
+      titles = [
+          "On-time trains by zone and month",
+          f"Zone 3 trains ran on time {before:.0f}% of the time before the timetable change and {after:.0f}% after it",
+          "Five railway zones over 24 months",
+          "Punctuality (%) against month",
+      ]
+      for i, t in enumerate(titles):
+          print(i, "|", t)
+
+      chart_choices = ["line chart of one value over time", "bar chart with the bars sorted by value", "pie chart with ten slices",
+                       "scatter plot of two measured values", "stacked area chart of ten categories"]
+      for i, c in enumerate(chart_choices):
+          print(i, "|", c)
+
+      best_title = titles[1]
+      chart_type = chart_choices[1]
+      print("Cell finished. Now run the check below.")
+  - id: practice-1
+    level: practice
+    title: "Write a story chart function"
+    objective: 2
+    solution: |
+      def story_chart(df, focus):
+          """Story chart of the on-time share by zone: the focus zone in ACCENT, the other zones in grey. Return (fig, ax)."""
+          fig, ax = plt.subplots(figsize=(6.4, 3.6))
+          for zone, rows in df.groupby("zone"):
+              is_focus = zone == focus
+              ax.plot(rows["month"], rows["on_time_pct"], color=ACCENT if is_focus else GREY, linewidth=3 if is_focus else 1.5)
+              ax.text(24.3, rows["on_time_pct"].iloc[-1], zone, va="center", color=ACCENT if is_focus else "#555555")
+          ax.spines[["top", "right"]].set_visible(False)
+          mine = df[df["zone"] == focus]
+          before = mine[mine["month"] <= 12]["on_time_pct"].mean()
+          after = mine[mine["month"] > 12]["on_time_pct"].mean()
+          ax.set_title(f"{focus}: {before:.0f}% of trains on time before the timetable change, {after:.0f}% after it")
+          value_13 = float(mine[mine["month"] == 13]["on_time_pct"].iloc[0])
+          ax.annotate("timetable change", xy=(13, value_13), xytext=(3, value_13 + 6), arrowprops={"arrowstyle": "->"})
+          ax.set_xlim(1, 27)
+          ax.set_xlabel("Month")
+          ax.set_ylabel("Trains on time (%)")
+          return fig, ax
+
+
+      fig, ax = story_chart(rail, "Zone 3")
+      plt.show()
+      print("Cell finished. Now run the check below.")
+  - id: challenge-1
+    level: challenge
+    title: "An honest bar chart function"
+    objective: 3
+    solution: |
+      def honest_bar_chart(df, value_col, label_col, unit):
+          ordered = df.sort_values(value_col, ascending=False)
+          top = ordered[value_col].max()
+          fig, ax = plt.subplots(figsize=(6, 3.4))
+          colours = [ACCENT if v == top else GREY for v in ordered[value_col]]
+          ax.bar(ordered[label_col], ordered[value_col], color=colours)
+          for x, v in enumerate(ordered[value_col]):
+              ax.text(x, v, f"{v:.1f}", ha="center", va="bottom")
+          ax.set_ylim(0, top * 1.15)
+          ax.set_title(f"{ordered[label_col].iloc[0]} has the largest {value_col}")
+          ax.set_ylabel(f"{value_col} ({unit})")
+          alt_text = (f"Bar chart of {value_col} in {unit} for {len(df)} items, sorted from largest to smallest. "
+                      f"{ordered[label_col].iloc[0]} is the largest at about {round(top)} {unit}.")
+          return fig, ax, alt_text
+
+
+      fig, ax, alt_text = honest_bar_chart(delivery, "minutes", "city", "minutes")
+      plt.show()
+      print("alt text:", alt_text)
+      print("Cell finished. Now run the check below.")

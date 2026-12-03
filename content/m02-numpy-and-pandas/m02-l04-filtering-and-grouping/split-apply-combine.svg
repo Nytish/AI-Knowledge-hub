@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-labelledby="sac-title sac-desc">
+  <title id="sac-title">Split, apply, combine: how groupby works</title>
+  <desc id="sac-desc">Three panels from left to right. Panel 1, the table: six rows with city and units: Pune 4, Lima 2, Pune missing, Lima 5, Pune 6, Manila 3. Panel 2, split: the rows are sorted into three groups by city: Lima with 2 and 5; Manila with 3; Pune with 4, missing and 6. Panel 3, apply and combine: the sum is calculated in each group and the results form one small table: Lima 7, Manila 3, Pune 10. The missing value is skipped by the sum. The city names become the row labels (the index) of the result.</desc>
+  <style>
+    .box { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .grp { fill: #f2f2f2; stroke: #1a1a1a; stroke-width: 1.5; }
+    .t { font: 15px monospace; fill: #1a1a1a; }
+    .b { font: bold 15px monospace; fill: #1a1a1a; }
+    .h { font: bold 16px sans-serif; fill: #1a1a1a; }
+    .n { font: italic 13px sans-serif; fill: #1a1a1a; }
+    .arrow { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#sac-ah); }
+  </style>
+  <defs>
+    <marker id="sac-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect width="720" height="340" fill="#ffffff"/>
+  <text class="h" x="20" y="28">1. Table</text>
+  <rect class="box" x="20" y="42" width="170" height="200"/>
+  <text class="b" x="32" y="66">city    units</text>
+  <text class="t" x="32" y="94">Pune      4</text>
+  <text class="t" x="32" y="118">Lima      2</text>
+  <text class="t" x="32" y="142">Pune      NaN</text>
+  <text class="t" x="32" y="166">Lima      5</text>
+  <text class="t" x="32" y="190">Pune      6</text>
+  <text class="t" x="32" y="214">Manila    3</text>
+  <path class="arrow" d="M196,140 L246,140"/>
+  <text class="h" x="256" y="28">2. Split by city</text>
+  <rect class="grp" x="256" y="42" width="190" height="58"/>
+  <text class="t" x="268" y="66">Lima      2</text>
+  <text class="t" x="268" y="88">Lima      5</text>
+  <rect class="grp" x="256" y="110" width="190" height="36"/>
+  <text class="t" x="268" y="134">Manila    3</text>
+  <rect class="grp" x="256" y="156" width="190" height="80"/>
+  <text class="t" x="268" y="180">Pune      4</text>
+  <text class="t" x="268" y="202">Pune      NaN</text>
+  <text class="t" x="268" y="224">Pune      6</text>
+  <path class="arrow" d="M452,140 L502,140"/>
+  <text class="h" x="512" y="28">3. Apply sum, combine</text>
+  <rect class="box" x="512" y="42" width="190" height="130"/>
+  <text class="b" x="524" y="66">city    units</text>
+  <text class="t" x="524" y="94">Lima      7</text>
+  <text class="t" x="524" y="122">Manila    3</text>
+  <text class="t" x="524" y="150">Pune      10</text>
+  <text class="n" x="512" y="196">NaN is skipped by sum.</text>
+  <text class="n" x="512" y="216">City names become the index.</text>
+  <text class="n" x="20" y="290">tiny.groupby("city")["units"].sum()  --  the same data as Steps 5 and 6.</text>
+</svg>

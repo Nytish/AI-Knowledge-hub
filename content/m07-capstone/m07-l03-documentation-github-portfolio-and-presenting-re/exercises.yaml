@@ -1,0 +1,134 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: M07-L03
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: Find the missing sections
+  objective: 1
+  solution: |
+    readme_weak = """# late-delivery
+    Predicts late deliveries.
+
+    ## Problem
+    Shop owners want to know which orders will arrive late.
+
+    ## Method
+    Logistic regression.
+
+    ## results
+    It works well.
+    """
+
+    card_weak = """# Model card: late-delivery model
+
+    ## Model details
+    A logistic regression model.
+
+    ## Intended use
+    Ranking orders by risk of lateness.
+
+    ### Limitations and risks
+    Not tested on other shops.
+    """
+
+    readme_full = """# late-delivery
+
+    ## Problem
+    Predict which orders will arrive late.
+    ## Data and licence
+    Synthetic orders, seed 42. Code MIT, data CC0.
+    ## Method
+    Logistic regression and gradient boosting.
+    ## Results
+    Accuracy 0.84 +/- 0.02 over 5 folds (illustrative).
+    ## Limitations
+    Synthetic data only.
+    ## How to run
+    python train.py
+    """
+
+    readme_required = ["Problem", "Data and licence", "Method", "Results", "Limitations", "How to run"]
+    card_required = ["Model details", "Intended use", "Training data", "Evaluation", "Limitations and risks"]
+
+    def missing_sections(markdown, required):
+        found = [line[3:].strip().lower() for line in markdown.split("\n") if line.startswith("## ")]
+        return [name for name in required if name.lower() not in found]
+
+    print(missing_sections(readme_weak, readme_required))
+    print(missing_sections(card_weak, card_required))
+    print(missing_sections(readme_full, readme_required))
+- id: practice-1
+  level: practice
+  title: Check a repository's file list
+  objective: 2
+  solution: |
+    good_paths = [
+        "README.md", "LICENSE", "requirements.txt", ".gitignore", "train.py",
+        "notebooks/late_delivery.ipynb", "data/processed/orders_small.csv", "config/.env.example",
+    ]
+    flawed_paths = [
+        ".env", "README.md", "notebooks/explore.ipynb", "data/raw/orders.csv",
+        "data/raw_notes.txt", "keys/server.pem", "docs/LICENSE",
+    ]
+
+    def check_repo(paths):
+        required = ["README.md", "LICENSE", "requirements.txt", "notebooks/"]
+        missing = []
+        for item in required:
+            if item.endswith("/"):
+                present = any(path.startswith(item) for path in paths)
+            else:
+                present = item in paths
+            if not present:
+                missing.append(item)
+        forbidden = [path for path in paths
+                     if path.split("/")[-1] == ".env" or path.endswith(".pem") or path.startswith("data/raw/")]
+        return {"missing": missing, "forbidden": forbidden}
+
+    print(check_repo(good_paths))
+    print(check_repo(flawed_paths))
+- id: challenge-1
+  level: challenge
+  title: Results table, overclaim flagger and a talk
+  objective: 3
+  solution: |
+    import re
+    import statistics
+
+    late_results = {
+        "logistic regression": [0.78, 0.80, 0.79, 0.81, 0.77],
+        "gradient boosting": [0.84, 0.83, 0.86, 0.85, 0.82],
+        "baseline (always on time)": [0.70, 0.70, 0.70, 0.70, 0.70],
+    }
+    OVERCLAIM_WORDS = ["proves", "always", "never", "guaranteed", "perfect", "100%"]
+
+    def results_table(results):
+        rows = []
+        for name, scores in results.items():
+            rows.append((statistics.mean(scores), name, statistics.stdev(scores)))
+        rows.sort(key=lambda row: (-row[0], row[1]))
+        lines = ["| Model | Accuracy (mean +/- std) |", "|---|---|"]
+        for mean, name, spread in rows:
+            lines.append(f"| {name} | {mean:.3f} +/- {spread:.3f} |")
+        return "\n".join(lines)
+
+    def overclaims(text):
+        words = re.findall(r"[\w%']+", text.lower())
+        found = []
+        for word in words:
+            if word in OVERCLAIM_WORDS and word not in found:
+                found.append(word)
+        return found
+
+    print(results_table(late_results))
+    print(overclaims("This proves our model is perfect."))
+
+    talk = [
+        ("Problem", "Some shop orders arrive late and the owner cannot plan for them."),
+        ("Data and approach", "We compared three models on invented orders with cross-validation."),
+        ("Result", "The best model scored about 0.84 on average across five folds."),
+        ("Limitation", "The data is invented, so real shops may see a different score."),
+        ("Next step", "We would test the model on real orders from one shop."),
+    ]
+    print(talk[2][1])

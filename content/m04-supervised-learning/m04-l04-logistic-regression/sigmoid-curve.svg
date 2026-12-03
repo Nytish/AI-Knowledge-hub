@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="sg-title sg-desc">
+  <title id="sg-title">The sigmoid S-curve turns any score into a probability</title>
+  <desc id="sg-desc">A smooth S-shaped curve. The horizontal axis is the score z from -6 to 6 and the vertical axis is the probability from 0 to 1. The curve starts near 0 on the far left, passes through the point (0, 0.5), and ends near 1 on the far right. A dashed horizontal line at 0.5 is labelled "threshold 0.5". Two circles mark a score of -3 (probability about 0.05, labelled low risk) and a score of +3 (probability about 0.95, labelled high risk).</desc>
+  <style>text{font:14px sans-serif;fill:#1a1a1a}.small{font:12px sans-serif}</style>
+  <rect width="640" height="360" fill="#ffffff"/>
+  <line x1="20" y1="300" x2="620" y2="300" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="320" y1="300" x2="320" y2="50" stroke="#1a1a1a" stroke-width="1" stroke-dasharray="2 4"/>
+  <line x1="20" y1="300" x2="20" y2="50" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="-10" y="304" class="small">0</text>
+  <text x="-10" y="64" class="small">1</text>
+  <text x="-16" y="184.0" class="small">0.5</text>
+  <text x="20" y="30">probability of default</text>
+  <text x="280" y="335">score z (linear score)</text>
+  <line x1="20" y1="180.0" x2="620" y2="180.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="500.0" y="174.0" class="small">threshold 0.5</text>
+  <polyline points="20.0,299.4 27.6,299.3 35.2,299.2 42.8,299.1 50.4,298.9 58.0,298.7 65.6,298.5 73.2,298.3 80.8,298.0 88.4,297.7 95.9,297.3 103.5,296.9 111.1,296.4 118.7,295.8 126.3,295.1 133.9,294.3 141.5,293.4 149.1,292.4 156.7,291.2 164.3,289.8 171.9,288.2 179.5,286.4 187.1,284.3 194.7,281.9 202.3,279.2 209.9,276.1 217.5,272.6 225.1,268.7 232.7,264.4 240.3,259.5 247.8,254.1 255.4,248.2 263.0,241.8 270.6,234.9 278.2,227.4 285.8,219.5 293.4,211.2 301.0,202.5 308.6,193.6 316.2,184.6 323.8,175.4 331.4,166.4 339.0,157.5 346.6,148.8 354.2,140.5 361.8,132.6 369.4,125.1 377.0,118.2 384.6,111.8 392.2,105.9 399.7,100.5 407.3,95.6 414.9,91.3 422.5,87.4 430.1,83.9 437.7,80.8 445.3,78.1 452.9,75.7 460.5,73.6 468.1,71.8 475.7,70.2 483.3,68.8 490.9,67.6 498.5,66.6 506.1,65.7 513.7,64.9 521.3,64.2 528.9,63.6 536.5,63.1 544.1,62.7 551.6,62.3 559.2,62.0 566.8,61.7 574.4,61.5 582.0,61.3 589.6,61.1 597.2,60.9 604.8,60.8 612.4,60.7 620.0,60.6" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+  <circle cx="170.0" cy="288.6" r="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="182" y="279" class="small">score -3: low risk</text>
+  <circle cx="470.0" cy="71.4" r="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="320" y="89" class="small">score +3: high risk</text>
+</svg>

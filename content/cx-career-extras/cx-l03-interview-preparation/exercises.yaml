@@ -1,0 +1,64 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: CX-L03
+exercises:
+- id: warm-up-1
+  level: warm-up
+  title: Eight concept questions
+  objective: 1
+  solution: |
+    answers = {"w1": "b", "w2": "c", "w3": "b", "w4": "c", "w5": "b", "w6": "a", "w7": "b", "w8": "b"}
+- id: practice-1
+  level: practice
+  title: Precision and recall from two lists
+  objective: 2
+  solution: |
+    def precision_recall(y_true, y_pred, positive):
+        """Return (precision, recall) for the label `positive`."""
+        true_pos = sum(1 for t, p in zip(y_true, y_pred) if t == positive and p == positive)
+        predicted_pos = sum(1 for p in y_pred if p == positive)
+        real_pos = sum(1 for t in y_true if t == positive)
+        precision = true_pos / predicted_pos if predicted_pos else 0.0
+        recall = true_pos / real_pos if real_pos else 0.0
+        return (precision, recall)
+
+    assert precision_recall([1, 0], [1, 0], 1) == (1.0, 1.0)
+    assert precision_recall([1, 1], [1, 0], 1) == (1.0, 0.5)
+- id: challenge-1
+  level: challenge
+  title: Tell your project story with STAR
+  objective: 3
+  solution: |
+    def check_star(star):
+        """Return a list of problems with a STAR story (an empty list means it passes)."""
+        problems = []
+        parts = ["situation", "task", "action", "result", "limitation"]
+        for part in parts:
+            text = star.get(part)
+            if not isinstance(text, str) or not text.strip():
+                problems.append(part + " is empty (write it as text in quotes)")
+        if problems:
+            return problems
+        words = {part: len(star[part].split()) for part in parts}
+        total = sum(words.values())
+        if not 80 <= total <= 160:
+            problems.append(f"total is {total} words; aim for 80 to 160 (about one minute)")
+        if words["situation"] > 35:
+            problems.append("situation is longer than 35 words; keep the background short")
+        if words["action"] < max(words["situation"], words["task"], words["result"]):
+            problems.append("action should be the longest of situation, task, action and result")
+        if not any(ch.isdigit() for ch in star["result"]):
+            problems.append("result has no number")
+        if "I" not in star["action"].replace(",", " ").replace(".", " ").split():
+            problems.append("action never says 'I': say what YOU did")
+        return problems
+
+    star = {
+        "situation": "A small online shop received many complaints because orders arrived late without warning.",
+        "task": "In a team of two, my job was to build a model that flags orders likely to be late.",
+        "action": ("I cleaned the order data and found that the column refund_issued was filled in after "
+                   "complaints, so I removed it as leakage. Then I compared a majority-class baseline, logistic "
+                   "regression and a random forest with 5-fold cross-validation. My teammate wrote the e-mail templates."),
+        "result": "On the test set, the random forest found 68 of every 100 late orders; the baseline found none.",
+        "limitation": "It was trained on 1,000 synthetic orders only, so next I would test it on real orders before anyone uses it.",
+    }

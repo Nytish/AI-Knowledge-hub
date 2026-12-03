@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="va-title va-desc">
+  <title id="va-title">Adding two vectors on a map grid</title>
+  <desc id="va-desc">A grid with east steps along the bottom (0 to 8) and north steps up the side (0 to 5). A solid arrow goes from the corner (0, 0) to the start position (1, 3). A thick arrow then goes from (1, 3) by the movement (4, 1), that is 4 steps east and 1 step north, and ends at (5, 4). A dashed arrow goes straight from (0, 0) to (5, 4): this is the sum (1, 3) + (4, 1) = (1 + 4, 3 + 1) = (5, 4).</desc>
+  <style>
+    .grid { stroke: #c8c8c8; stroke-width: 1; }
+    .axis { stroke: #1a1a1a; stroke-width: 2; fill: none; }
+    .a1 { stroke: #1a1a1a; stroke-width: 2.5; fill: none; marker-end: url(#va-ah); }
+    .a2 { stroke: #1a1a1a; stroke-width: 5; fill: none; marker-end: url(#va-ah2); }
+    .a3 { stroke: #1a1a1a; stroke-width: 2.5; fill: none; stroke-dasharray: 8 5; marker-end: url(#va-ah); }
+    .s { font-size: 13px; font-family: sans-serif; fill: #1a1a1a; }
+    .l { font-size: 15px; font-family: sans-serif; fill: #1a1a1a; }
+    .b { font-weight: bold; font-size: 15px; font-family: sans-serif; fill: #1a1a1a; }
+    .bg { fill: #ffffff; }
+  </style>
+  <defs>
+    <marker id="va-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+    <marker id="va-ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect width="680" height="420" fill="#ffffff"/>
+  <!-- grid: x = 60 + 70*e, y = 360 - 60*n -->
+  <line x1="130" y1="360" x2="130" y2="60" class="grid"/><line x1="200" y1="360" x2="200" y2="60" class="grid"/>
+  <line x1="270" y1="360" x2="270" y2="60" class="grid"/><line x1="340" y1="360" x2="340" y2="60" class="grid"/>
+  <line x1="410" y1="360" x2="410" y2="60" class="grid"/><line x1="480" y1="360" x2="480" y2="60" class="grid"/>
+  <line x1="550" y1="360" x2="550" y2="60" class="grid"/><line x1="620" y1="360" x2="620" y2="60" class="grid"/>
+  <line x1="60" y1="300" x2="620" y2="300" class="grid"/><line x1="60" y1="240" x2="620" y2="240" class="grid"/>
+  <line x1="60" y1="180" x2="620" y2="180" class="grid"/><line x1="60" y1="120" x2="620" y2="120" class="grid"/>
+  <line x1="60" y1="60" x2="620" y2="60" class="grid"/>
+  <path d="M60 360 L630 360" class="axis"/><path d="M60 360 L60 50" class="axis"/>
+  <text x="56" y="380" class="s">0</text><text x="126" y="380" class="s">1</text><text x="196" y="380" class="s">2</text>
+  <text x="266" y="380" class="s">3</text><text x="336" y="380" class="s">4</text><text x="406" y="380" class="s">5</text>
+  <text x="476" y="380" class="s">6</text><text x="546" y="380" class="s">7</text><text x="616" y="380" class="s">8</text>
+  <text x="44" y="304" class="s">1</text><text x="44" y="244" class="s">2</text><text x="44" y="184" class="s">3</text>
+  <text x="44" y="124" class="s">4</text><text x="44" y="64" class="s">5</text>
+  <text x="520" y="405" class="l">east steps</text>
+  <text x="66" y="40" class="l">north steps</text>
+
+  <path d="M60 360 L129 184" class="a1"/>
+  <path d="M130 180 L402 122" class="a2"/>
+  <path d="M60 360 L406 123" class="a3"/>
+  <circle cx="60" cy="360" r="5" fill="#1a1a1a"/>
+  <circle cx="130" cy="180" r="5" fill="#1a1a1a"/>
+  <circle cx="410" cy="120" r="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.5"/>
+
+  <rect x="140" y="188" width="100" height="22" class="bg"/>
+  <text x="144" y="204" class="l">start (1, 3)</text>
+  <rect x="196" y="112" width="120" height="22" class="bg"/>
+  <text x="200" y="128" class="b">move (4, 1)</text>
+  <rect x="266" y="262" width="200" height="22" class="bg"/>
+  <text x="270" y="278" class="l">sum: (1, 3) + (4, 1)</text>
+  <rect x="420" y="96" width="200" height="22" class="bg"/>
+  <text x="424" y="112" class="b">new position (5, 4)</text>
+</svg>

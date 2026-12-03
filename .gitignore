@@ -1,0 +1,27 @@
+# --- Private: never track (owner decision D-008 / D-013) ---
+docs/inputs/
+review-archives/
+.private/
+
+# Python / tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Notebooks
+.ipynb_checkpoints/
+_execution_reports/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+prototypes/browser-runner/vendor/
+
+# Generated site, PDFs and offline bundles
+build/

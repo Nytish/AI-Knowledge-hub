@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 305" role="img" aria-labelledby="ga-title ga-desc">
+  <title id="ga-title">Where your changes live in Git</title>
+  <desc id="ga-desc">Four boxes from left to right. Box 1, the working directory, is the folder with your files as you edit them. An arrow labelled git add goes to box 2, the staging area, which holds the versions chosen for the next snapshot. An arrow labelled git commit goes to box 3, the local repository, which holds a chain of commits c1, c2 and c3; each commit points back to the one before it, and a label main points at the newest commit, c3. Box 4 is a remote repository on GitHub. An arrow labelled git push goes from the local repository to GitHub, and an arrow labelled git pull comes back. Boxes 1 to 3 are on your computer; only box 4 is online.</desc>
+  <style>
+    .box { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+    .remote { fill: #f2f2f2; stroke: #1a1a1a; stroke-width: 2; stroke-dasharray: 7 4; }
+    .commit { fill: #e6e6e6; stroke: #1a1a1a; stroke-width: 1.5; }
+    .label { fill: #ffffff; stroke: #1a1a1a; stroke-width: 1.5; }
+    .head { font-family: sans-serif; font-size: 15px; font-weight: bold; fill: #1a1a1a; }
+    .body { font-family: sans-serif; font-size: 13px; fill: #1a1a1a; }
+    .cmd { font-family: monospace; font-size: 13px; font-weight: bold; fill: #1a1a1a; }
+    .mono { font-family: monospace; font-size: 13px; fill: #1a1a1a; }
+    .arrow { stroke: #1a1a1a; stroke-width: 2; fill: none; marker-end: url(#ga-ah); }
+    .thin { stroke: #1a1a1a; stroke-width: 1.5; fill: none; marker-end: url(#ga-ah); }
+  </style>
+  <defs>
+    <marker id="ga-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect width="800" height="305" fill="#ffffff"/>
+  <text x="20" y="28" class="head">On your computer</text>
+  <text x="692" y="28" class="head">Online</text>
+
+  <rect x="20" y="45" width="130" height="180" rx="8" class="box"/>
+  <text x="30" y="70" class="head">1. Working</text>
+  <text x="30" y="88" class="head">directory</text>
+  <text x="30" y="115" class="body">your folder: the</text>
+  <text x="30" y="133" class="body">files as you edit</text>
+  <text x="30" y="151" class="body">them right now</text>
+
+  <path d="M152 135 L233 135" class="arrow"/>
+  <text x="165" y="125" class="cmd">git add</text>
+
+  <rect x="235" y="45" width="130" height="180" rx="8" class="box"/>
+  <text x="245" y="70" class="head">2. Staging</text>
+  <text x="245" y="88" class="head">area</text>
+  <text x="245" y="115" class="body">the versions you</text>
+  <text x="245" y="133" class="body">chose for the</text>
+  <text x="245" y="151" class="body">next snapshot</text>
+
+  <path d="M367 135 L448 135" class="arrow"/>
+  <text x="369" y="125" class="cmd">git commit</text>
+
+  <rect x="450" y="45" width="160" height="180" rx="8" class="box"/>
+  <text x="460" y="70" class="head">3. Repository</text>
+  <text x="460" y="88" class="body">(history of commits)</text>
+  <rect x="462" y="105" width="36" height="28" rx="4" class="commit"/>
+  <text x="469" y="124" class="mono">c1</text>
+  <rect x="512" y="105" width="36" height="28" rx="4" class="commit"/>
+  <text x="519" y="124" class="mono">c2</text>
+  <rect x="562" y="105" width="36" height="28" rx="4" class="commit"/>
+  <text x="569" y="124" class="mono">c3</text>
+  <path d="M512 119 L500 119" class="thin"/>
+  <path d="M562 119 L550 119" class="thin"/>
+  <rect x="556" y="170" width="48" height="26" rx="4" class="label"/>
+  <text x="563" y="188" class="mono">main</text>
+  <path d="M580 170 L580 135" class="thin"/>
+  <text x="460" y="215" class="body">branch = a label</text>
+
+  <path d="M612 110 L690 110" class="arrow"/>
+  <text x="614" y="100" class="cmd">git push</text>
+  <path d="M690 165 L612 165" class="arrow"/>
+  <text x="614" y="185" class="cmd">git pull</text>
+
+  <rect x="692" y="45" width="100" height="180" rx="8" class="remote"/>
+  <text x="699" y="70" class="head">4. GitHub</text>
+  <text x="699" y="88" class="body">(remote)</text>
+  <text x="699" y="115" class="body">a copy that</text>
+  <text x="699" y="133" class="body">others can</text>
+  <text x="699" y="151" class="body">see and share</text>
+
+  <text x="20" y="265" class="body">Arrows from c2 to c1 and from c3 to c2: every commit remembers the commit before it (its parent).</text>
+  <text x="20" y="288" class="body">git add and git commit work only on your computer. Nothing reaches GitHub until you run git push.</text>
+</svg>

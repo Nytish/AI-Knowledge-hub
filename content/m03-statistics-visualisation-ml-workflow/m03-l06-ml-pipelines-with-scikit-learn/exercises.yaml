@@ -1,0 +1,51 @@
+# Exercises and reference solutions (schemas/exercises.schema.json).
+# Each id matches one notebook starter cell (tag kb:starter:<id>) and one check cell (tag kb:check:<id>).
+lesson_id: "M03-L06"
+exercises:
+  - id: warm-up-1
+    level: warm-up
+    title: "Put the workflow in order"
+    objective: 1
+    solution: |
+      workflow = [("question", "F"), ("data", "E"), ("split", "C"), ("preprocess", "B"),
+                  ("train", "A"), ("evaluate", "G"), ("final test", "D")]
+      print("Cell finished. Now run the check below.")
+  - id: practice-1
+    level: practice
+    title: "Build, fit and score a pipeline"
+    objective: 2
+    solution: |
+      preprocess = ColumnTransformer([
+          ("num", Pipeline([("impute", SimpleImputer(strategy="median")), ("scale", StandardScaler())]), NUMERIC),
+          ("cat", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL),
+      ])
+      model = Pipeline([("preprocess", preprocess), ("clf", LogisticRegression(max_iter=1000))])
+      model.fit(X_train, y_train)
+      test_accuracy = model.score(X_test, y_test)
+      print("Cell finished. Now run the check below.")
+  - id: challenge-1
+    level: challenge
+    title: "Cross-validate and repair a leaky snippet"
+    objective: 3
+    solution: |
+      X_manual = pd.get_dummies(X_train, columns=CATEGORICAL, dtype=float)
+      X_manual["weight_kg"] = X_manual["weight_kg"].fillna(X_manual["weight_kg"].median())
+      X_manual[NUMERIC] = StandardScaler().fit_transform(X_manual[NUMERIC])
+      leaky_scores = cross_val_score(LogisticRegression(max_iter=1000), X_manual, y_train, cv=5)
+      print("leaky: mean", round(leaky_scores.mean(), 3))
+
+      safe_model = Pipeline([("preprocess", preprocess), ("clf", LogisticRegression(max_iter=1000))])
+      scores = cross_val_score(safe_model, X_train, y_train, cv=5)
+      cv_mean = scores.mean()
+      cv_std = scores.std()
+
+      small_model = Pipeline([
+          ("preprocess", ColumnTransformer([
+              ("num", Pipeline([("impute", SimpleImputer(strategy="median")), ("scale", StandardScaler())]), NUMERIC),
+              ("cat", OneHotEncoder(handle_unknown="ignore"), ["city", "courier"]),
+          ])),
+          ("clf", LogisticRegression(max_iter=1000)),
+      ])
+      small_mean = cross_val_score(small_model, X_train, y_train, cv=5).mean()
+      best_model = "all columns" if cv_mean >= small_mean else "no weekday"
+      print("Cell finished. Now run the check below.")

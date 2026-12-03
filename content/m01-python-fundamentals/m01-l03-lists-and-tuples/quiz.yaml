@@ -1,0 +1,39 @@
+# Five-question self-check quiz (schemas/quiz.schema.json). `objective` = which of the 3 objectives it assesses.
+# The same questions appear in notebook.ipynb and lesson.md with answers inside <details> blocks.
+lesson_id: "M01-L03"
+questions:
+  - id: q1
+    type: predict-output
+    prompt: "What does this code print?"
+    code: "a = [1, 2]\nb = a\nb.append(3)\nprint(a)"
+    answer: "[1, 2, 3]"
+    explanation: "b = a does not copy the list. It attaches a second name tag, b, to the same list. b.append(3) changes that one list, so a shows the change too. With b = a.copy(), a would still be [1, 2]."
+    objective: 3
+  - id: q2
+    type: single-choice
+    prompt: "What does print([3, 1, 2].sort()) show?"
+    options: ["[1, 2, 3]", "[3, 1, 2]", "None", "an error"]
+    answer: 2
+    explanation: "The method sort() sorts the list in place and returns None, so print shows None. It is not an error. To get a new sorted list, use sorted([3, 1, 2]), which gives [1, 2, 3]."
+    objective: 2
+  - id: q3
+    type: single-choice
+    prompt: "days is a list with 7 items. Which expression gives its last item?"
+    options: ["days[7]", "days[-1]", "days[0]", "days[-7]"]
+    answer: 1
+    explanation: "Negative indices count from the end, so days[-1] is the last item (days[6] works too). days[7] stops with an IndexError, because the indices of a 7-item list go from 0 to 6. days[0] and days[-7] are both the first item."
+    objective: 1
+  - id: q4
+    type: single-choice
+    prompt: "What is the result of [10, 20, 30, 40][1:3]?"
+    options: ["[10, 20, 30]", "[20, 30]", "[20, 30, 40]", "[10, 20]"]
+    answer: 1
+    explanation: "The slice starts at index 1 (the item 20) and stops before index 3, so it contains the items at index 1 and 2: [20, 30]. Index 0 is 10, because Python counts from 0, and the end index is never included."
+    objective: 1
+  - id: q5
+    type: single-choice
+    prompt: "A program stores the location of a weather station as a latitude and a longitude that should never change by accident. Which is the better choice?"
+    options: ["a list, because it can be changed later", "a tuple, because it is immutable and keeps the pair together", "a str, such as '-1.29,36.82'", "two separate lists"]
+    answer: 1
+    explanation: "A tuple keeps the two values together and cannot be changed, so it cannot be changed by accident; you can unpack it with lat, lon = location. A list can be changed, which is the opposite of what we want here. A str would need to be taken apart and converted before you could calculate with the numbers."
+    objective: 3

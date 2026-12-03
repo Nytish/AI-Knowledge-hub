@@ -1,0 +1,11 @@
+[project]
+name = "free-ai-ml-knowledge-base-tools"
+version = "0.1.0"
+description = "Validation tools for the Free AI/ML Knowledge Base content engine"
+license = "MIT"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["tools", "tests"]
+testpaths = ["tests"]
+addopts = "-q"
